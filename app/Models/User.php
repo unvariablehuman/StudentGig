@@ -21,8 +21,19 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'role',
         'password',
     ];
+
+    public const ROLES = ['mahasiswa', 'perusahaan'];
+
+    /**
+     * Nama route dashboard sesuai role, dipakai untuk redirect setelah login/register.
+     */
+    public function dashboardRoute(): string
+    {
+        return $this->role === 'perusahaan' ? 'perusahaan.dashboard' : 'mahasiswa.dashboard';
+    }
 
     /**
      * The attributes that should be hidden for serialization.
