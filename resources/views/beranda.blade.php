@@ -20,7 +20,7 @@
 
             <x-button
                 variant="secondary"
-                :href="Route::has('pilih-peran') ? route('pilih-peran') : route('login')"
+                :href="route('pilih-peran')"
                 class="w-full max-w-84"
             >
                 Masuk / Daftar

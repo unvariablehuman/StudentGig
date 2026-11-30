@@ -17,8 +17,11 @@ Route::view('/', 'beranda')->name('beranda');
 */
 Auth::routes(['reset' => false, 'confirm' => false, 'verify' => false]);
 
-// Form masuk/daftar per role (Figma: Masuk Mahasiswa 11:106, Masuk Perusahaan 11:107).
+// Halaman untuk tamu. User yang sudah login diarahkan ke dashboard sesuai role.
 Route::middleware('guest')->group(function () {
+    Route::view('/pilih-peran', 'pilih-peran')->name('pilih-peran');
+
+    // Form masuk/daftar per role (Figma: Masuk Mahasiswa 11:106, Masuk Perusahaan 11:107).
     Route::get('/masuk/{role}', [LoginController::class, 'showLoginForm'])
         ->whereIn('role', User::ROLES)->name('login.role');
     Route::get('/daftar/{role}', [RegisterController::class, 'showRegistrationForm'])
@@ -28,6 +31,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
     Route::get('/dashboard', MahasiswaDashboardController::class)->name('dashboard');
 });
+
 
 Route::middleware(['auth', 'role:perusahaan'])->prefix('perusahaan')->name('perusahaan.')->group(function () {
     Route::get('/dashboard', PerusahaanDashboardController::class)->name('dashboard');
