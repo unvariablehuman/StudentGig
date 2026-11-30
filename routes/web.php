@@ -8,9 +8,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::view('/', 'beranda')->name('beranda');
 
 /*
 | Autentikasi bawaan laravel/ui (login, register, logout).

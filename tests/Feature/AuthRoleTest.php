@@ -27,6 +27,11 @@ class AuthRoleTest extends TestCase
         ], $override);
     }
 
+    public function test_beranda_tampil(): void
+    {
+        $this->get('/')->assertOk()->assertSee('StudentGig')->assertSee('Masuk / Daftar');
+    }
+
     public function test_daftar_perusahaan_diarahkan_ke_dashboard_perusahaan(): void
     {
         $this->post('/register', $this->registerData())
