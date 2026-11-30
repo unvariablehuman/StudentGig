@@ -22,3 +22,8 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Database lokal & konfigurasi tool lokal
+database/*.sqlite
+.claude/
+.mcp.json
