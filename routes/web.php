@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Mahasiswa\DashboardController as MahasiswaDashboardController;
+use App\Http\Controllers\Mahasiswa\LowonganController;
 use App\Http\Controllers\Perusahaan\DashboardController as PerusahaanDashboardController;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -32,6 +33,10 @@ Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasi
     Route::get('/dashboard', MahasiswaDashboardController::class)->name('dashboard');
 });
 
+// Cari Lowongan (Figma 11:108), khusus mahasiswa.
+Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
+    Route::get('/lowongan', [LowonganController::class, 'index'])->name('lowongan.index');
+});
 
 Route::middleware(['auth', 'role:perusahaan'])->prefix('perusahaan')->name('perusahaan.')->group(function () {
     Route::get('/dashboard', PerusahaanDashboardController::class)->name('dashboard');

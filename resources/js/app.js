@@ -67,7 +67,98 @@ document.querySelectorAll('[data-spotlight]').forEach((area) => {
     });
 });
 
+/*
+ * Dropdown custom (components/dropdown.blade.php) — pola WAI-ARIA "select-only combobox".
+ * Fokus tetap di tombol; opsi aktif ditandai lewat aria-activedescendant.
+ */
+function initDropdown(root) {
+    const button = root.querySelector('[data-dropdown-button]');
+    const list = root.querySelector('[data-dropdown-list]');
+    const input = root.querySelector('input[type="hidden"]');
+    const valueEl = root.querySelector('[data-dropdown-value]');
+    const options = [...list.querySelectorAll('[role="option"]')];
+    let active = -1;
+
+    const selectedIndex = () => Math.max(0, options.findIndex((o) => o.getAttribute('aria-selected') === 'true'));
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+    const setActive = (index) => {
+        active = Math.min(Math.max(index, 0), options.length - 1);
+        options.forEach((o, i) => o.toggleAttribute('data-active', i === active));
+        button.setAttribute('aria-activedescendant', options[active].id);
+        options[active].scrollIntoView({ block: 'nearest' });
+    };
+
+    const open = () => {
+        list.classList.remove('hidden');
+        button.setAttribute('aria-expanded', 'true');
+        setActive(selectedIndex());
+    };
+
+    const close = () => {
+        list.classList.add('hidden');
+        button.setAttribute('aria-expanded', 'false');
+        button.removeAttribute('aria-activedescendant');
+        options.forEach((o) => o.removeAttribute('data-active'));
+    };
+
+    const select = (index) => {
+        const option = options[index];
+        const changed = input.value !== option.dataset.value;
+        options.forEach((o, i) => o.setAttribute('aria-selected', String(i === index)));
+        input.value = option.dataset.value;
+        valueEl.textContent = option.textContent.trim();
+        close();
+        button.focus();
+        if (changed) input.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+
+    button.addEventListener('click', () => (isOpen() ? close() : open()));
+
+    button.addEventListener('keydown', (event) => {
+        const keys = {
+            ArrowDown: () => (isOpen() ? setActive(active + 1) : open()),
+            ArrowUp: () => (isOpen() ? setActive(active - 1) : open()),
+            Home: () => isOpen() && setActive(0),
+            End: () => isOpen() && setActive(options.length - 1),
+            Enter: () => (isOpen() ? select(active) : open()),
+            ' ': () => (isOpen() ? select(active) : open()),
+            Escape: () => isOpen() && close(),
+        };
+        if (event.key === 'Tab') return close();
+        if (!keys[event.key]) return;
+        event.preventDefault();
+        keys[event.key]();
+    });
+
+    options.forEach((option, index) => {
+        option.addEventListener('click', () => select(index));
+        option.addEventListener('mousemove', () => active !== index && setActive(index));
+    });
+
+    document.addEventListener('click', (event) => {
+        if (isOpen() && !root.contains(event.target)) close();
+    });
+}
+
+document.querySelectorAll('[data-dropdown]').forEach(initDropdown);
+
+/*
+ * Cari Lowongan: filter & urutan langsung diterapkan saat diubah (seperti di Figma).
+ * Di bawah lg, checkbox menunggu tombol "Terapkan filter" supaya panel tidak tertutup tiap klik.
+ */
+document.addEventListener('change', (event) => {
+    const field = event.target.closest('[data-autosubmit]');
+    const form = field?.closest('[data-filter-form]');
+    if (!form) return;
+
+    const isCheckbox = field.type === 'checkbox';
+    if (isCheckbox && !window.matchMedia('(min-width: 1024px)').matches) return;
+
+    form.requestSubmit();
+});
+
 document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    ['navbar-panel', 'sidebar'].forEach((id) => setOpen(id, false));
+    ['navbar-panel', 'sidebar', 'filter-panel'].forEach((id) => setOpen(id, false));
 });
