@@ -161,6 +161,12 @@ return [
         'email' => [
             'unique' => 'Email ini sudah terdaftar. Silakan masuk.',
         ],
+        'phone' => [
+            'regex' => 'Nomor telepon hanya boleh berisi angka, spasi, + dan -, minimal 8 digit.',
+        ],
+        'address' => ['required_if' => 'Alamat perusahaan wajib diisi.'],
+        'industry' => ['required_if' => 'Bidang perusahaan wajib diisi.'],
+        'nib' => ['required_if' => 'Legalitas perusahaan wajib diisi.'],
     ],
 
     /*
@@ -173,5 +179,9 @@ return [
         'password' => 'kata sandi',
         'password_confirmation' => 'konfirmasi kata sandi',
         'role' => 'peran',
+        'phone' => 'nomor telepon',
+        'address' => 'alamat perusahaan',
+        'industry' => 'bidang perusahaan',
+        'nib' => 'legalitas perusahaan',
     ],
 ];

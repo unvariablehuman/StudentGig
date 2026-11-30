@@ -33,6 +33,27 @@ class UserFactory extends Factory
         ];
     }
 
+    /** Akun mahasiswa beserta profilnya. */
+    public function mahasiswa(): static
+    {
+        return $this->state(['role' => 'mahasiswa'])
+            ->afterCreating(fn (User $user) => $user->mahasiswaProfile()->create([
+                'phone' => fake()->numerify('08##########'),
+            ]));
+    }
+
+    /** Akun perusahaan beserta profilnya. */
+    public function perusahaan(): static
+    {
+        return $this->state(fn () => ['role' => 'perusahaan', 'name' => fake()->company()])
+            ->afterCreating(fn (User $user) => $user->perusahaanProfile()->create([
+                'address' => fake()->address(),
+                'industry' => fake()->randomElement(['Desain & teknologi', 'Media & konten', 'Pendidikan', 'Kuliner', 'Pemasaran digital']),
+                'nib' => fake()->numerify('#############'),
+                'phone' => fake()->numerify('08##########'),
+            ]));
+    }
+
     /**
      * Indicate that the model's email address should be unverified.
      */
