@@ -21,6 +21,9 @@
         'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark' => $href,
     ]) }}
 >
-    <span class="flex shrink-0 items-center justify-center bg-ink font-extrabold leading-none! text-mint {{ $symbol }}" aria-hidden="true">s</span>
+    <span class="flex shrink-0 items-center justify-center bg-ink font-extrabold leading-none! text-mint {{ $symbol }}" aria-hidden="true">
+        {{-- Koreksi optik: huruf kecil "s" duduk di bawah titik tengah kotak teks, jadi dinaikkan 0,08em. --}}
+        <span class="-translate-y-[0.08em]">s</span>
+    </span>
     <span class="font-extrabold text-ink {{ $text }}">StudentGig</span>
 </{{ $tag }}>
