@@ -5,7 +5,89 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+/*
+ * Design tokens StudentGig — sumber: Figma "StudentGig_WebProg" (variables + halaman asset).
+ * Jangan tambah warna/ukuran di luar daftar ini tanpa cek Figma dulu.
+ */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Palet default Tailwind dimatikan supaya hanya warna Figma yang bisa dipakai. */
+    --color-*: initial;
+    --color-ink: #163d3a;
+    --color-dark: #246a61;
+    --color-mint: #80cbc4;
+    --color-aqua: #b4ebe6;
+    --color-soft: #eef7f4;
+    --color-cream: #fbf8ef;
+    --color-amber: #ffb433;
+    /* muted digelapkan dari #647b78 (Figma) agar lolos WCAG AA: putih 5,13 · cream 4,83 · soft 4,70 */
+    --color-muted: #5c726f;
+    --color-line: #dfe9e5;
+    --color-white: #ffffff;
+    /* danger: tambahan (tidak ada di Figma) untuk error form. Kontras: putih 5,69 · cream 5,36 · soft 5,21 */
+    --color-danger: #b3402f;
+
+    /* Tipografi: Plus Jakarta Sans, line-height 145%, letter-spacing 0 (sesuai Figma). */
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --text-*: initial;
+    --text-9: 9px;
+    --text-9--line-height: 1.45;
+    --text-10: 10px;
+    --text-10--line-height: 1.45;
+    --text-11: 11px;
+    --text-11--line-height: 1.45;
+    --text-12: 12px;
+    --text-12--line-height: 1.45;
+    --text-13: 13px;
+    --text-13--line-height: 1.45;
+    --text-14: 14px;
+    --text-14--line-height: 1.45;
+    --text-15: 15px;
+    --text-15--line-height: 1.45;
+    --text-16: 16px;
+    --text-16--line-height: 1.45;
+    --text-18: 18px;
+    --text-18--line-height: 1.45;
+    --text-19: 19px;
+    --text-19--line-height: 1.45;
+    --text-20: 20px;
+    --text-20--line-height: 1.45;
+    --text-22: 22px;
+    --text-22--line-height: 1.45;
+    --text-24: 24px;
+    --text-24--line-height: 1.45;
+    --text-30: 30px;
+    --text-30--line-height: 1.45;
+    --text-32: 32px;
+    --text-32--line-height: 1.45;
+    --text-48: 48px;
+    --text-48--line-height: 1.45;
+    --text-54: 54px;
+    --text-54--line-height: 1;
+
+    /*
+     * Spacing: Figma memakai space-0/4/8/12/16/20/24/32/40/48 (px).
+     * Skala bawaan Tailwind (1 unit = 4px) sudah pas: space-4 = p-1, space-8 = p-2,
+     * space-12 = p-3, space-16 = p-4, space-20 = p-5, space-24 = p-6,
+     * space-32 = p-8, space-40 = p-10, space-48 = p-12.
+     */
+
+    /*
+     * Lebar halaman: frame Figma 1512px dengan padding 64px, jadi konten 1384px.
+     * Dipakai sebagai `max-w-page` + `px-6 md:px-16` agar di layar besar tetap center.
+     */
+    --container-page: 1512px;
+
+    /* Radius sesuai Figma: radius-8/12/16/24/32, radius-999 = rounded-full. */
+    --radius-*: initial;
+    --radius-8: 8px;
+    --radius-12: 12px;
+    --radius-16: 16px;
+    --radius-24: 24px;
+    --radius-32: 32px;
+
+    /* Figma tidak memakai shadow sama sekali. */
+    --shadow-*: initial;
+    --inset-shadow-*: initial;
+    --drop-shadow-*: initial;
 }
