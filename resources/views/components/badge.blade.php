@@ -4,6 +4,7 @@
     - 'default' : soft + dark   (Figma: Part-time, Freelance, Remote, skill, Dibuka, Ditinjau)   5,82
     - 'accent'  : amber + ink   (status lamaran "Baru")                                          6,71
     - 'strong'  : dark + white  (status lamaran "Shortlist")                                     6,35
+    - 'mint'    : mint + ink    (status lamaran "Wawancara")                                     6,39
     - 'closed'  : line + ink    (status lowongan "Ditutup")                                      9,60
 --}}
 @props(['tone' => 'default'])
@@ -13,6 +14,7 @@
     match ($tone) {
         'accent' => 'bg-amber text-ink',
         'strong' => 'bg-dark text-white',
+        'mint' => 'bg-mint text-ink',
         'closed' => 'bg-line text-ink',
         default => 'bg-soft text-dark',
     },

@@ -1,0 +1,63 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Application;
+use App\Models\JobPosting;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class MahasiswaDashboardTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withoutVite();
+    }
+
+    public function test_dashboard_menampilkan_statistik_dan_lamaran_dari_database(): void
+    {
+        $jane = User::factory()->mahasiswa()->create(['name' => 'Jane Doe']);
+        $company = User::factory()->perusahaan()->create(['name' => 'Kreasi Studio']);
+        $job = JobPosting::factory()->for($company, 'company')->create(['title' => 'Junior UI/UX Designer']);
+
+        Application::factory()->for($jane, 'student')->for($job)->create(['status' => 'wawancara']);
+        Application::factory()->for($jane, 'student')->count(2)->create(['status' => 'ditinjau']);
+        Application::factory()->for($jane, 'student')->create(['status' => 'baru']);
+        Application::factory()->count(3)->create(); // milik mahasiswa lain, tidak boleh terhitung
+
+        $this->actingAs($jane)->get('/mahasiswa/dashboard')
+            ->assertOk()
+            ->assertSee('Halo, Jane!')
+            ->assertDontSee('👋')
+            ->assertSeeInOrder(['Lamaran terkirim', '4', 'Dalam proses', '2', 'Wawancara', '1', 'Shortlist', '0'])
+            ->assertSee('Junior UI/UX Designer')
+            ->assertSee('Kreasi Studio')
+            ->assertSee('Terkirim')
+            ->assertDontSee('Lowongan disimpan')
+            ->assertSee('100% lengkap');
+    }
+
+    public function test_dashboard_tanpa_lamaran_menampilkan_empty_state(): void
+    {
+        $jane = User::factory()->mahasiswa()->create();
+
+        $this->actingAs($jane)->get('/mahasiswa/dashboard')
+            ->assertOk()
+            ->assertSee('Belum ada lamaran')
+            ->assertSee('Belum ada lamaran minggu ini');
+    }
+
+    public function test_hanya_lima_lamaran_terbaru_yang_tampil(): void
+    {
+        $jane = User::factory()->mahasiswa()->create();
+        $old = JobPosting::factory()->create(['title' => 'Lowongan Paling Lama']);
+        Application::factory()->for($jane, 'student')->for($old)->create(['created_at' => now()->subMonth()]);
+        Application::factory()->for($jane, 'student')->count(5)->create();
+
+        $this->actingAs($jane)->get('/mahasiswa/dashboard')->assertDontSee('Lowongan Paling Lama');
+    }
+}

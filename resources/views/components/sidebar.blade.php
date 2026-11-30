@@ -74,23 +74,36 @@
     <nav class="flex flex-col gap-2">
         <p class="text-12 font-bold text-muted uppercase lg:text-9">{{ $config['label'] }}</p>
         @foreach ($config['items'] as $key => [$label, $route])
-            <a
-                href="{{ $link($route) }}"
-                @if ($key === $active) aria-current="page" @endif
-                @class([
-                    'flex h-12 items-center rounded-12 px-4 text-14 font-semibold text-ink',
-                    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark',
-                    'bg-aqua' => $key === $active,
-                    'hover:bg-soft active:bg-line' => $key !== $active,
-                ])
-            >{{ $label }}</a>
+            @if (\Illuminate\Support\Facades\Route::has($route))
+                <a
+                    href="{{ route($route) }}"
+                    @if ($key === $active) aria-current="page" @endif
+                    @class([
+                        'flex h-12 items-center rounded-12 px-4 text-14 font-semibold text-ink',
+                        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark',
+                        'bg-aqua' => $key === $active,
+                        'hover:bg-soft active:bg-line' => $key !== $active,
+                    ])
+                >{{ $label }}</a>
+            @else
+                {{-- SEMENTARA: halaman belum dibuat, menu tampil nonaktif (bukan link ke #). --}}
+                <span aria-disabled="true" title="Halaman ini belum tersedia" class="flex h-12 cursor-not-allowed items-center rounded-12 px-4 text-14 font-semibold text-muted">
+                    {{ $label }}
+                </span>
+            @endif
         @endforeach
     </nav>
 
-    <div class="flex flex-col gap-3 rounded-16 bg-cream p-4">
+    {{-- Kartu ajakan disembunyikan di desktop kalau tinggi layar < 800px, supaya akun & Keluar tetap terlihat tanpa scroll. --}}
+    <div class="flex flex-col gap-3 rounded-16 bg-cream p-4 lg:short:hidden">
         <p class="text-16 font-bold text-ink">{{ $config['support']['title'] }}</p>
         <p class="text-12 text-muted lg:text-11">{{ $config['support']['text'] }}</p>
-        <x-button variant="secondary" :href="$link($config['support']['route'])" class="w-full">
+        <x-button
+            variant="secondary"
+            :href="$link($config['support']['route'])"
+            :disabled="! \Illuminate\Support\Facades\Route::has($config['support']['route'])"
+            class="w-full"
+        >
             {{ $config['support']['cta'] }}
         </x-button>
     </div>

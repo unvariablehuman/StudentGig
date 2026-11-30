@@ -1,11 +1,16 @@
-{{-- Badge status lamaran. status: 'baru' | 'ditinjau' | 'shortlist' --}}
-@props(['status' => 'baru'])
+{{--
+    Badge status lamaran.
+    status : 'baru' | 'ditinjau' | 'wawancara' | 'shortlist'
+    side   : 'perusahaan' (label "Baru") | 'mahasiswa' (label "Terkirim" untuk status baru)
+--}}
+@props(['status' => 'baru', 'side' => 'perusahaan'])
 
 @php
     [$label, $tone] = match ($status) {
         'ditinjau' => ['Ditinjau', 'default'],
+        'wawancara' => ['Wawancara', 'mint'],
         'shortlist' => ['Shortlist', 'strong'],
-        default => ['Baru', 'accent'],
+        default => [$side === 'mahasiswa' ? 'Terkirim' : 'Baru', 'accent'],
     };
 @endphp
 

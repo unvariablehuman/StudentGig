@@ -5,6 +5,9 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+/* Layar pendek (mis. laptop dengan scaling Windows 125%): dipakai sidebar dashboard. */
+@custom-variant short (@media (max-height: 799px));
+
 /*
  * Design tokens StudentGig — sumber: Figma "StudentGig_WebProg" (variables + halaman asset).
  * Jangan tambah warna/ukuran di luar daftar ini tanpa cek Figma dulu.
