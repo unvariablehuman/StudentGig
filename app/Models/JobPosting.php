@@ -17,9 +17,13 @@ class JobPosting extends Model
 
     public const CATEGORIES = ['desain' => 'Desain & kreatif', 'teknologi' => 'Teknologi', 'marketing' => 'Marketing'];
 
+    public const SALARY_PERIODS = ['jam' => 'per jam', 'bulan' => 'per bulan', 'proyek' => 'per proyek'];
+
+    public const STATUSES = ['dibuka' => 'Dibuka', 'ditutup' => 'Ditutup'];
+
     protected $fillable = [
         'title', 'description', 'responsibilities', 'requirements', 'skills',
-        'type', 'work_mode', 'category', 'location', 'salary_min', 'salary_max', 'hours_per_week', 'status',
+        'type', 'work_mode', 'category', 'location', 'salary_min', 'salary_max', 'salary_period', 'hours_per_week', 'status',
     ];
 
     /** Poin "Yang akan kamu kerjakan" (satu poin per baris). */
@@ -81,7 +85,8 @@ class JobPosting extends Model
             return null;
         }
 
-        $period = $this->type === 'freelance' ? 'proyek' : 'bulan';
+        // Periode pilihan HR; data lama tanpa periode → ditebak dari tipe.
+        $period = $this->salary_period ?: ($this->type === 'freelance' ? 'proyek' : 'bulan');
         $min = $this->salary_min ? self::rupiahShort($this->salary_min) : null;
         $max = $this->salary_max ? self::rupiahShort($this->salary_max) : null;
 

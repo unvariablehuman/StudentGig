@@ -97,36 +97,7 @@
             </section>
 
             {{-- Deskripsi --}}
-            <article class="flex flex-col gap-6 rounded-16 bg-white p-6 md:p-8 xl:col-start-1 xl:row-span-2 xl:row-start-1">
-                <section class="flex flex-col gap-3">
-                    <h2 class="text-20 font-bold text-ink">Tentang pekerjaan ini</h2>
-                    <p class="max-w-170 text-16 text-muted">{{ $job->description ?? 'Belum ada deskripsi untuk lowongan ini.' }}</p>
-                </section>
-
-                @foreach (['Yang akan kamu kerjakan' => $job->responsibilityList(), 'Kamu cocok jika...' => $job->requirementList()] as $heading => $items)
-                    @if (count($items))
-                        <section class="flex flex-col gap-3">
-                            <h3 class="text-16 font-bold text-ink">{{ $heading }}</h3>
-                            <ul class="flex max-w-170 list-disc flex-col gap-1.5 pl-5 text-16 text-muted marker:text-dark">
-                                @foreach ($items as $item)
-                                    <li>{{ $item }}</li>
-                                @endforeach
-                            </ul>
-                        </section>
-                    @endif
-                @endforeach
-
-                @if (count($job->skillList()))
-                    <section class="flex flex-col gap-3">
-                        <h3 class="text-16 font-bold text-ink">Keahlian yang dibutuhkan</h3>
-                        <div class="flex flex-wrap gap-2">
-                            @foreach ($job->skillList() as $skill)
-                                <x-badge>{{ $skill }}</x-badge>
-                            @endforeach
-                        </div>
-                    </section>
-                @endif
-            </article>
+            <x-job-description :job="$job" class="xl:col-start-1 xl:row-span-2 xl:row-start-1" />
 
             {{-- Tentang perusahaan (kredibilitas) --}}
             <section class="flex flex-col gap-4 rounded-16 bg-white p-6 xl:col-start-2 xl:row-start-2" aria-labelledby="perusahaan-heading">

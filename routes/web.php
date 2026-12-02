@@ -9,6 +9,7 @@ use App\Http\Controllers\Mahasiswa\LowonganController;
 use App\Http\Controllers\Mahasiswa\ProfilController;
 use App\Http\Controllers\Mahasiswa\SkillController;
 use App\Http\Controllers\Perusahaan\DashboardController as PerusahaanDashboardController;
+use App\Http\Controllers\Perusahaan\LowonganController as PerusahaanLowonganController;
 use App\Http\Controllers\Perusahaan\ProfilController as PerusahaanProfilController;
 use App\Http\Controllers\ProfilPerusahaanPublikController;
 use App\Models\User;
@@ -74,6 +75,16 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
 
 Route::middleware(['auth', 'role:perusahaan'])->prefix('perusahaan')->name('perusahaan.')->group(function () {
     Route::get('/dashboard', PerusahaanDashboardController::class)->name('dashboard');
+
+    // Kelola & Buat Lowongan (Figma 11:114). Otorisasi: JobPostingPolicy.
+    Route::get('/lowongan', [PerusahaanLowonganController::class, 'index'])->name('lowongan.index');
+    Route::get('/lowongan/buat', [PerusahaanLowonganController::class, 'create'])->name('lowongan.create');
+    Route::post('/lowongan', [PerusahaanLowonganController::class, 'store'])->name('lowongan.store');
+    Route::get('/lowongan/{jobPosting}', [PerusahaanLowonganController::class, 'show'])->whereNumber('jobPosting')->name('lowongan.show');
+    Route::get('/lowongan/{jobPosting}/edit', [PerusahaanLowonganController::class, 'edit'])->whereNumber('jobPosting')->name('lowongan.edit');
+    Route::put('/lowongan/{jobPosting}', [PerusahaanLowonganController::class, 'update'])->whereNumber('jobPosting')->name('lowongan.update');
+    Route::patch('/lowongan/{jobPosting}/status', [PerusahaanLowonganController::class, 'toggle'])->whereNumber('jobPosting')->name('lowongan.toggle');
+    Route::delete('/lowongan/{jobPosting}', [PerusahaanLowonganController::class, 'destroy'])->whereNumber('jobPosting')->name('lowongan.destroy');
 
     // Profil Perusahaan (Figma 11:112). Otorisasi: PerusahaanProfilePolicy.
     Route::get('/profil', [PerusahaanProfilController::class, 'show'])->name('profil');

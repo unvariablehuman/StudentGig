@@ -26,28 +26,7 @@
         @enderror
 
         {{-- Tab status --}}
-        <nav aria-label="Filter status lamaran">
-            <ul class="flex flex-wrap gap-2">
-                @foreach ($tabList as $value => [$label, $count])
-                    @php $active = ($status ?? '') === (string) $value; @endphp
-                    <li>
-                        <a
-                            href="{{ $tabLink($value ?: null) }}"
-                            @if ($active) aria-current="page" @endif
-                            @class([
-                                'inline-flex h-11 items-center gap-2 rounded-full border px-4 text-14 font-semibold',
-                                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark',
-                                'border-aqua bg-aqua text-ink' => $active,
-                                'border-line bg-white text-ink hover:border-dark hover:bg-soft' => ! $active,
-                            ])
-                        >
-                            {{ $label }}
-                            <span @class(['rounded-full px-2 text-13', 'bg-white text-ink' => $active, 'bg-soft text-dark' => ! $active])>{{ $count }}</span>
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-        </nav>
+        <x-filter-tabs :tabs="$tabList" :active="$status" :url="$tabLink" label="Filter status lamaran" />
 
         <section class="flex flex-col rounded-16 bg-white p-6" aria-label="Daftar lamaran">
             @if ($total === 0)
