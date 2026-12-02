@@ -167,6 +167,10 @@ return [
         'address' => ['required_if' => 'Alamat perusahaan wajib diisi.'],
         'industry' => ['required_if' => 'Bidang perusahaan wajib diisi.'],
         'nib' => ['required_if' => 'Legalitas perusahaan wajib diisi.'],
+        'lowongan' => [
+            'exists' => 'Lowongan ini sudah ditutup dan tidak menerima lamaran baru.',
+            'unique' => 'Kamu sudah melamar lowongan ini.',
+        ],
     ],
 
     /*

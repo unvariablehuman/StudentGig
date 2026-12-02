@@ -27,6 +27,11 @@ class JobPostingFactory extends Factory
             'location' => fake()->randomElement(['Jakarta', 'Bandung', 'Yogyakarta', 'Surabaya', 'Malang']),
             'salary_min' => $min,
             'salary_max' => $min + fake()->numberBetween(5, 20) * 100_000,
+            'hours_per_week' => fake()->randomElement(['10–15 jam / minggu', '15–20 jam / minggu', '20 jam / minggu']),
+            'description' => 'Bergabung dengan tim kecil yang suportif dan kerjakan proyek nyata yang bisa masuk portofoliomu.',
+            'responsibilities' => "Mengerjakan tugas mingguan sesuai brief.\nBerkoordinasi dengan tim lewat rapat singkat.\nMelaporkan progres secara berkala.",
+            'requirements' => "Mahasiswa aktif semua jurusan.\nBisa mengatur waktu di sela jadwal kuliah.\nKomunikatif dan mau belajar.",
+            'skills' => 'Komunikasi, Manajemen waktu',
             'status' => 'dibuka',
         ];
     }

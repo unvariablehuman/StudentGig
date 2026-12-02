@@ -116,7 +116,7 @@
                         @foreach ($recentApplications as $application)
                             <li class="flex flex-col gap-3 py-4 {{ $columns }}">
                                 <div class="min-w-0">
-                                    <p class="truncate text-15 font-bold text-ink md:text-16">{{ $application->jobPosting->title }}</p>
+                                    <a href="{{ route('lowongan.show', $application->jobPosting) }}" class="block truncate rounded-8 text-15 font-bold text-ink hover:text-dark hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark md:text-16">{{ $application->jobPosting->title }}</a>
                                     <p class="truncate text-13 text-muted md:text-14">{{ $application->jobPosting->company->name }}</p>
                                 </div>
                                 <div class="flex items-center justify-between gap-4 md:contents">

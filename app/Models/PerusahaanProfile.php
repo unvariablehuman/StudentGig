@@ -13,4 +13,19 @@ class PerusahaanProfile extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    /**
+     * Nomor untuk wa.me: hanya angka, awalan 0 diganti kode negara 62.
+     * Contoh: "+62 812-3456 7890" / "0812 3456 7890" → "6281234567890".
+     */
+    public function whatsappNumber(): ?string
+    {
+        $digits = preg_replace('/\D/', '', (string) $this->phone);
+
+        if ($digits === '') {
+            return null;
+        }
+
+        return str_starts_with($digits, '0') ? '62'.substr($digits, 1) : $digits;
+    }
 }

@@ -36,6 +36,8 @@ Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasi
 // Cari Lowongan (Figma 11:108), khusus mahasiswa.
 Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/lowongan', [LowonganController::class, 'index'])->name('lowongan.index');
+    Route::get('/lowongan/{jobPosting}', [LowonganController::class, 'show'])->name('lowongan.show');
+    Route::post('/lowongan/{jobPosting}/lamar', [LowonganController::class, 'lamar'])->name('lowongan.lamar');
 });
 
 Route::middleware(['auth', 'role:perusahaan'])->prefix('perusahaan')->name('perusahaan.')->group(function () {

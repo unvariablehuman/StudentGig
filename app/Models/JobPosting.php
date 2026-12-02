@@ -17,7 +17,38 @@ class JobPosting extends Model
 
     public const CATEGORIES = ['desain' => 'Desain & kreatif', 'teknologi' => 'Teknologi', 'marketing' => 'Marketing'];
 
-    protected $fillable = ['title', 'type', 'work_mode', 'category', 'location', 'salary_min', 'salary_max', 'status'];
+    protected $fillable = [
+        'title', 'description', 'responsibilities', 'requirements', 'skills',
+        'type', 'work_mode', 'category', 'location', 'salary_min', 'salary_max', 'hours_per_week', 'status',
+    ];
+
+    /** Poin "Yang akan kamu kerjakan" (satu poin per baris). */
+    public function responsibilityList(): array
+    {
+        return self::lines($this->responsibilities);
+    }
+
+    /** Poin "Kamu cocok jika..." (satu poin per baris). */
+    public function requirementList(): array
+    {
+        return self::lines($this->requirements);
+    }
+
+    /** Keahlian yang dibutuhkan (dipisah koma). */
+    public function skillList(): array
+    {
+        return array_values(array_filter(array_map('trim', explode(',', (string) $this->skills))));
+    }
+
+    public function isOpen(): bool
+    {
+        return $this->status === 'dibuka';
+    }
+
+    private static function lines(?string $text): array
+    {
+        return array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $text))));
+    }
 
     /** Akun perusahaan pemilik lowongan. */
     public function company(): BelongsTo

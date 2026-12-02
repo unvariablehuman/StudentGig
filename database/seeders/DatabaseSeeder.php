@@ -37,16 +37,65 @@ class DatabaseSeeder extends Seeder
             ['Cerita Brand', 'Semarang', 'Copywriter', 'freelance', 'remote', 'marketing', 1_000_000, 2_500_000, 5],
         ];
 
+        // Isi detail per bidang. Lowongan Kreasi Studio memakai teks persis dari Figma Detail Lowongan (11:109).
+        $details = [
+            'desain' => [
+                'description' => 'Bantu tim kreatif kami menghasilkan visual yang rapi dan konsisten untuk berbagai kebutuhan klien.',
+                'responsibilities' => "Membuat desain sesuai brief dan identitas brand.\nMenyiapkan beberapa alternatif desain untuk direview.\nMerapikan file dan aset agar mudah dipakai tim.",
+                'requirements' => "Mahasiswa aktif DKV atau bidang terkait.\nMemiliki portofolio desain.\nTerbuka terhadap masukan dan revisi.",
+            ],
+            'teknologi' => [
+                'description' => 'Kerjakan fitur nyata bersama tim engineer kami dan belajar alur kerja pengembangan perangkat lunak.',
+                'responsibilities' => "Mengembangkan fitur sesuai spesifikasi.\nMemperbaiki bug yang dilaporkan pengguna.\nMenulis kode yang rapi dan mudah dibaca.",
+                'requirements' => "Mahasiswa aktif Informatika, Sistem Informasi, atau bidang terkait.\nPaham dasar Git.\nMampu bekerja secara mandiri dari jarak jauh.",
+            ],
+            'marketing' => [
+                'description' => 'Bantu kami menjangkau lebih banyak orang lewat konten dan kampanye yang relevan dengan anak muda.',
+                'responsibilities' => "Menyusun dan menjadwalkan konten.\nMemantau respons audiens dan melaporkannya.\nIkut brainstorming ide kampanye.",
+                'requirements' => "Mahasiswa aktif semua jurusan.\nAktif di media sosial dan paham tren.\nKomunikatif dan teliti.",
+            ],
+        ];
+        $skills = [
+            'Junior UI/UX Designer' => 'Figma, UI Design, UX Research',
+            'Content Creator' => 'Copywriting, Canva, Video pendek',
+            'Frontend Developer' => 'HTML, CSS, JavaScript',
+            'Admin Marketplace' => 'Excel, Komunikasi, Teliti',
+            'Graphic Designer' => 'Illustrator, Photoshop, Tipografi',
+            'Social Media Specialist' => 'Instagram, TikTok, Analitik',
+            'Video Editor' => 'Premiere Pro, CapCut, Storytelling',
+            'Campus Brand Ambassador' => 'Public speaking, Jejaring, Event',
+            'Web Developer Laravel' => 'Laravel, PHP, MySQL',
+            'Copywriter' => 'Copywriting, SEO, Riset',
+        ];
+
         foreach ($jobs as [$companyName, $city, $title, $type, $mode, $category, $min, $max, $daysAgo]) {
             $email = $companyName === 'Kreasi Studio' ? 'hr@kreasi.test' : str($companyName)->slug().'@studentgig.test';
 
             $company = User::firstWhere('email', $email)
                 ?? User::factory()->perusahaan()->create(['name' => $companyName, 'email' => $email]);
 
+            // Profil perusahaan dibuat konsisten dengan lowongannya (bidang & kota), supaya kartu "Tentang perusahaan" masuk akal.
+            $company->perusahaanProfile()->updateOrCreate([], [
+                'industry' => ['desain' => 'Desain & kreatif', 'teknologi' => 'Teknologi', 'marketing' => 'Pemasaran & media'][$category],
+                'address' => 'Jl. Merdeka No. '.(10 + strlen($companyName)).', '.$city,
+                'nib' => $company->perusahaanProfile?->nib ?? fake()->numerify('#############'),
+                'phone' => $company->perusahaanProfile?->phone ?? fake()->numerify('08##########'),
+            ]);
+
+            $detail = $title === 'Junior UI/UX Designer'
+                ? [
+                    'description' => 'Bantu kami menciptakan pengalaman digital yang mudah digunakan. Kamu akan berkolaborasi dengan tim produk untuk mengubah ide menjadi antarmuka yang bermakna.',
+                    'responsibilities' => "Membuat wireframe dan high-fidelity UI di Figma.\nMenyusun komponen visual yang konsisten.\nMendukung riset dan pengujian pengalaman pengguna.",
+                    'requirements' => "Mahasiswa aktif DKV, Informatika, atau bidang terkait.\nMenguasai dasar UI/UX dan memiliki portofolio.\nKomunikatif dan mampu bekerja secara mandiri.",
+                ]
+                : $details[$category];
+
             $job = JobPosting::firstOrNew(['user_id' => $company->id, 'title' => $title]);
-            $job->fill([
+            $job->fill($detail + [
                 'type' => $type, 'work_mode' => $mode, 'category' => $category, 'location' => $city,
                 'salary_min' => $min, 'salary_max' => $max, 'status' => 'dibuka',
+                'skills' => $skills[$title],
+                'hours_per_week' => $type === 'part-time' ? '15–20 jam / minggu' : null,
             ]);
             $job->created_at = now()->subDays($daysAgo);
             $job->save();
