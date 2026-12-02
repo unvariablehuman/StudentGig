@@ -38,7 +38,24 @@ class MahasiswaDashboardTest extends TestCase
             ->assertSee('Kreasi Studio')
             ->assertSee('Terkirim')
             ->assertDontSee('Lowongan disimpan')
-            ->assertSee('100% lengkap');
+            ->assertSee('Profilmu sudah lengkap.')
+            ->assertSee('Lihat profil')
+            ->assertDontSee('role="progressbar"', false)
+            ->assertSee('Lihat semua lamaran')
+            // Tidak ada area scroll / tinggi tetap di dalam kartu lamaran (dulu: md:max-h-53.5 md:overflow-y-auto).
+            ->assertDontSee('md:overflow-y-auto', false)
+            ->assertDontSee('md:max-h-', false);
+    }
+
+    public function test_profil_belum_lengkap_menampilkan_progress_dan_lengkapi_profil(): void
+    {
+        $jane = User::factory()->create(['role' => 'mahasiswa']); // tanpa profil → telepon kosong
+
+        $this->actingAs($jane)->get('/mahasiswa/dashboard')
+            ->assertOk()
+            ->assertSee('Profilmu sudah 67% lengkap.')
+            ->assertSee('aria-valuenow="67"', false)
+            ->assertSee('Lengkapi profil');
     }
 
     public function test_dashboard_tanpa_lamaran_menampilkan_empty_state(): void
