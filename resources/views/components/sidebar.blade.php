@@ -72,7 +72,7 @@
     </div>
 
     <nav class="flex flex-col gap-2">
-        <p class="text-12 font-bold text-muted uppercase lg:text-9">{{ $config['label'] }}</p>
+        <p class="text-12 font-bold tracking-wide text-muted uppercase lg:text-11">{{ $config['label'] }}</p>
         @foreach ($config['items'] as $key => [$label, $route])
             @if (\Illuminate\Support\Facades\Route::has($route))
                 <a
@@ -97,7 +97,7 @@
     {{-- Kartu ajakan disembunyikan di desktop kalau tinggi layar < 800px, supaya akun & Keluar tetap terlihat tanpa scroll. --}}
     <div class="flex flex-col gap-3 rounded-16 bg-cream p-4 lg:short:hidden">
         <p class="text-16 font-bold text-ink">{{ $config['support']['title'] }}</p>
-        <p class="text-12 text-muted lg:text-11">{{ $config['support']['text'] }}</p>
+        <p class="text-13 text-muted">{{ $config['support']['text'] }}</p>
         <x-button
             variant="secondary"
             :href="$link($config['support']['route'])"
@@ -111,8 +111,8 @@
     <div class="flex items-center gap-3">
         <x-avatar :initials="$initials" />
         <div class="min-w-0">
-            <p class="truncate text-13 font-bold text-ink">{{ $name }}</p>
-            <p class="text-12 text-muted lg:text-10">{{ $config['account'] }}</p>
+            <p class="truncate text-14 font-bold text-ink">{{ $name }}</p>
+            <p class="text-13 text-muted">{{ $config['account'] }}</p>
         </div>
     </div>
 

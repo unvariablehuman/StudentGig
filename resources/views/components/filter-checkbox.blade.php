@@ -11,5 +11,5 @@
     <span class="flex size-5 shrink-0 items-center justify-center rounded-8 border border-line bg-white text-white group-hover:border-dark peer-checked:border-dark peer-checked:bg-dark peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-dark">
         <x-icon name="check" class="size-3.5 opacity-0 group-has-[:checked]:opacity-100" />
     </span>
-    <span class="text-14 font-medium text-ink lg:text-12">{{ $label }}</span>
+    <span class="text-15 font-medium text-ink lg:text-14">{{ $label }}</span>
 </label>

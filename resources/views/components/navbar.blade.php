@@ -14,7 +14,7 @@
         <x-brand-logo :href="$home" />
 
         @if ($identity)
-            <p class="hidden text-12 font-medium text-muted md:block">{{ $identity }}</p>
+            <p class="hidden text-13 font-medium text-muted md:block">{{ $identity }}</p>
         @endif
 
         @if ($slot->isNotEmpty())

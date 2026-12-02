@@ -21,7 +21,7 @@
         ];
 @endphp
 
-<aside {{ $attributes->class('relative flex flex-col gap-6 overflow-hidden rounded-32 bg-ink p-12') }} data-spotlight>
+<aside {{ $attributes->class('relative flex flex-col gap-5 overflow-hidden rounded-32 bg-ink p-12') }} data-spotlight>
     <img
         src="{{ asset('images/mint-spotlight.svg') }}"
         alt=""
@@ -31,20 +31,20 @@
         data-spotlight-light
     >
 
-    <p class="relative text-11 font-bold text-mint uppercase">{{ $copy['kicker'] }}</p>
-    <p class="relative text-48 font-extrabold text-cream">
+    <p class="relative text-12 font-bold tracking-wide text-mint uppercase">{{ $copy['kicker'] }}</p>
+    <p class="relative text-30 font-extrabold text-cream">
         @foreach ($copy['headline'] as $line)
             <span class="block">{{ $line }}</span>
         @endforeach
     </p>
-    <p class="relative text-14 text-aqua">{{ $copy['description'] }}</p>
+    <p class="relative max-w-110 text-15 text-aqua">{{ $copy['description'] }}</p>
 
-    <div class="relative flex min-h-48 flex-col gap-4 rounded-16 bg-mint p-8 text-ink">
-        <p class="text-24 font-bold">
+    <div class="relative mt-auto flex flex-col gap-2 rounded-16 bg-mint p-6 text-ink">
+        <p class="text-20 font-bold">
             @foreach ($copy['note'] as $line)
                 <span class="block">{{ $line }}</span>
             @endforeach
         </p>
-        <p class="text-14 font-medium">Fleksibel. Relevan. Penuh peluang.</p>
+        <p class="text-15 font-medium">Fleksibel. Relevan. Penuh peluang.</p>
     </div>
 </aside>

@@ -14,7 +14,7 @@
         Workspace / {{ $role === 'perusahaan' ? 'Perusahaan' : 'Mahasiswa' }}
     </p>
 
-    <a href="#" class="ml-auto hidden rounded-8 py-3 text-12 font-medium text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark sm:inline-flex">
+    <a href="#" class="ml-auto hidden rounded-8 py-3 text-13 font-medium text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark sm:inline-flex">
         Pusat bantuan
     </a>
 </header>

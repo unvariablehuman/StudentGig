@@ -24,7 +24,7 @@
 
 <div class="flex flex-col gap-2">
     @if ($label)
-        <label for="{{ $id }}" class="text-13 font-semibold text-ink">{{ $label }}</label>
+        <label for="{{ $id }}" class="text-14 font-semibold text-ink">{{ $label }}</label>
     @endif
 
     <input
@@ -36,7 +36,7 @@
         @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
         @if ($hasError) aria-invalid="true" @endif
         {{ $attributes->except('id')->class([
-            'h-12 w-full rounded-8 border bg-white px-3 text-16 text-ink md:text-14',
+            'h-12 w-full rounded-8 border bg-white px-3 text-16 text-ink md:text-15',
             'placeholder:text-muted',
             'focus-visible:outline-2 focus-visible:outline-offset-0',
             'disabled:cursor-not-allowed disabled:bg-soft disabled:text-muted',
@@ -46,10 +46,10 @@
     >
 
     @if ($hint && ! $hasError)
-        <p id="{{ $id }}-hint" class="text-12 text-muted">{{ $hint }}</p>
+        <p id="{{ $id }}-hint" class="text-13 text-muted">{{ $hint }}</p>
     @endif
 
     @error($name)
-        <p id="{{ $id }}-error" class="text-12 font-semibold text-danger">{{ $message }}</p>
+        <p id="{{ $id }}-error" class="text-13 font-semibold text-danger">{{ $message }}</p>
     @enderror
 </div>

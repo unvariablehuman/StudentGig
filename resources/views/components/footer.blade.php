@@ -2,6 +2,6 @@
 <footer {{ $attributes->class('bg-cream') }}>
     <div class="mx-auto flex max-w-page flex-col items-center justify-between gap-3 px-5 py-6 sm:flex-row md:px-8 xl:px-16">
         <x-brand-logo size="small" />
-        <p class="text-12 text-muted">© 2026 StudentGig</p>
+        <p class="text-13 text-muted">© 2026 StudentGig</p>
     </div>
 </footer>

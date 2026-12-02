@@ -14,12 +14,12 @@
     <div class="flex flex-col gap-3">
         <x-badge class="self-start uppercase">{{ $company ? 'Perusahaan' : 'Mahasiswa' }}</x-badge>
         <h1 class="text-24 font-extrabold text-ink md:text-30">Selamat datang kembali.</h1>
-        <p class="text-13 text-muted">
+        <p class="text-15 text-muted">
             {{ $company ? 'Masuk untuk mengakses workspace perusahaan.' : 'Masuk ke akun mahasiswa untuk melanjutkan.' }}
         </p>
     </div>
 
-    <form method="POST" action="{{ route('login') }}" class="mt-3 flex flex-col gap-3" novalidate>
+    <form method="POST" action="{{ route('login') }}" class="mt-6 flex flex-col gap-4 md:gap-5" novalidate>
         @csrf
         <input type="hidden" name="role" value="{{ $role }}">
 
@@ -40,12 +40,12 @@
         </x-button>
     </form>
 
-    <p class="mt-4 text-13 text-muted">
+    <p class="mt-4 text-15 text-muted">
         Belum punya akun?
         <a href="{{ route('register.role', $role) }}" class="rounded-8 py-3 font-bold text-dark underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">Daftar sebagai {{ $role }}</a>
     </p>
 
-    <x-button variant="ghost" :href="route('pilih-peran')" class="mt-2 self-start">
+    <x-button variant="ghost" :href="route('pilih-peran')" class="mt-2 -ml-6 self-start">
         <x-icon name="arrow-left" class="h-2.5 w-3 shrink-0" />
         Ganti peran
     </x-button>

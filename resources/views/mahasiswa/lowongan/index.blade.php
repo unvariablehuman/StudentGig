@@ -21,9 +21,9 @@
     <form method="GET" action="{{ route('lowongan.index') }}" class="w-full" data-filter-form>
         {{-- Header --}}
         <header class="flex flex-col gap-3 rounded-24 bg-aqua p-6 md:p-8">
-            <p class="text-12 font-bold text-dark md:text-11">PELUANG BARU, LANGKAH BARU</p>
-            <h1 class="text-24 font-extrabold text-ink md:text-32">Cari role yang cocok dengan kamu.</h1>
-            <p class="text-14 text-ink">Pekerjaan fleksibel untuk skill dan jadwal kuliahmu.</p>
+            <p class="text-12 font-bold tracking-wide text-dark">PELUANG BARU, LANGKAH BARU</p>
+            <h1 class="text-24 font-extrabold text-ink md:text-30">Cari role yang cocok dengan kamu.</h1>
+            <p class="max-w-170 text-15 text-ink">Pekerjaan fleksibel untuk skill dan jadwal kuliahmu.</p>
         </header>
 
         {{-- Bar pencarian --}}
@@ -61,7 +61,7 @@
 
                 @foreach ($groups as $key => [$heading, $options])
                     <fieldset class="flex flex-col gap-1 lg:gap-2">
-                        <legend class="mb-1 text-12 font-bold text-ink">{{ $heading }}</legend>
+                        <legend class="mb-1 text-13 font-bold text-ink">{{ $heading }}</legend>
                         @foreach ($options as $value => $label)
                             <x-filter-checkbox :name="$key.'[]'" :value="$value" :label="$label" :checked="in_array($value, $selected($key), true)" />
                         @endforeach
@@ -73,7 +73,7 @@
                 </div>
 
                 @if ($hasAnyFilter)
-                    <a href="{{ route('lowongan.index') }}" class="mt-1 self-start rounded-8 py-3 text-12 font-bold text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
+                    <a href="{{ route('lowongan.index') }}" class="mt-1 self-start rounded-8 py-3 text-14 font-bold text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
                         Hapus semua filter
                     </a>
                 @endif
@@ -112,7 +112,7 @@
                 @if ($jobs->isEmpty())
                     <div class="flex flex-col items-start gap-2 rounded-16 border border-line bg-white p-6">
                         <p class="text-16 font-bold text-ink">Belum ada lowongan yang cocok</p>
-                        <p class="text-14 text-muted">Coba ubah kata kunci, lokasi, atau filter yang kamu pilih.</p>
+                        <p class="text-15 text-muted">Coba ubah kata kunci, lokasi, atau filter yang kamu pilih.</p>
                         @if ($hasAnyFilter)
                             <x-button variant="outline" :href="route('lowongan.index')" class="mt-2">Hapus semua filter</x-button>
                         @endif

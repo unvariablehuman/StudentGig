@@ -30,14 +30,14 @@
             {{ $monogram ?? mb_strtoupper(mb_substr($company, 0, 1)) }}
         </span>
         <div class="min-w-0">
-            <p class="truncate text-13 font-bold text-ink">{{ $company }}</p>
+            <p class="truncate text-14 font-bold text-ink">{{ $company }}</p>
             @if ($location)
-                <p class="truncate text-12 text-muted md:text-11">{{ $location }}</p>
+                <p class="truncate text-13 text-muted">{{ $location }}</p>
             @endif
         </div>
     </div>
 
-    <h3 class="text-18 font-bold text-ink md:text-19">{{ $title }}</h3>
+    <h3 class="text-18 font-bold text-ink">{{ $title }}</h3>
 
     @if (count($tags))
         <div class="flex flex-wrap gap-2">
@@ -48,19 +48,19 @@
     @endif
 
     @if ($salary)
-        <p class="text-14 font-bold text-ink">{{ $salary }}</p>
+        <p class="text-15 font-bold text-ink">{{ $salary }}</p>
     @endif
 
     <div class="mt-auto flex min-h-8 items-center justify-between gap-4">
-        <p class="text-12 text-muted md:text-11">{{ $posted }}</p>
+        <p class="text-13 text-muted">{{ $posted }}</p>
         @if ($href)
-            <a href="{{ $href }}" class="-my-3 inline-flex items-center gap-1 rounded-8 py-3 text-12 font-bold whitespace-nowrap text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
+            <a href="{{ $href }}" class="-my-3 inline-flex items-center gap-1 rounded-8 py-3 text-14 font-bold whitespace-nowrap text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
                 Lihat detail <x-icon name="arrow-up-right" class="size-2.5 shrink-0" />
                 <span class="sr-only">{{ $title }} di {{ $company }}</span>
             </a>
         @else
             {{-- SEMENTARA: halaman Detail Lowongan belum dibuat. --}}
-            <span aria-disabled="true" title="Halaman ini belum tersedia" class="inline-flex cursor-not-allowed items-center gap-1 text-12 font-bold whitespace-nowrap text-muted">
+            <span aria-disabled="true" title="Halaman ini belum tersedia" class="inline-flex cursor-not-allowed items-center gap-1 text-14 font-bold whitespace-nowrap text-muted">
                 Lihat detail <x-icon name="arrow-up-right" class="size-2.5 shrink-0" />
             </span>
         @endif

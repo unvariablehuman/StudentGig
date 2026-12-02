@@ -13,13 +13,13 @@
 @endphp
 
 <article @class([
-    'group flex flex-col gap-5 rounded-16 p-6 transition-colors duration-180 ease-out motion-reduce:transition-none md:min-h-92.5 md:p-8',
+    'group flex flex-col gap-4 rounded-16 border border-line p-6 transition-colors duration-180 ease-out motion-reduce:transition-none md:p-8',
     'hover:bg-aqua focus-within:bg-aqua' => ! $company,
-    'border border-line hover:bg-mint focus-within:bg-mint' => $company,
+    'hover:bg-mint focus-within:bg-mint' => $company,
 ])>
-    <p class="text-12 font-bold text-dark uppercase transition-colors duration-180 group-hover:text-ink group-focus-within:text-ink md:text-11">{{ $eyebrow }}</p>
-    <h2 class="text-24 font-extrabold text-ink md:text-30">{{ $title }}</h2>
-    <p class="text-14 text-muted transition-colors duration-180 group-hover:text-ink group-focus-within:text-ink">{{ $description }}</p>
+    <p class="text-12 font-bold tracking-wide text-dark uppercase transition-colors duration-180 group-hover:text-ink group-focus-within:text-ink">{{ $eyebrow }}</p>
+    <h2 class="text-20 font-bold text-ink">{{ $title }}</h2>
+    <p class="text-15 text-muted transition-colors duration-180 group-hover:text-ink group-focus-within:text-ink">{{ $description }}</p>
 
     @if (count($tags))
         <div class="flex flex-wrap gap-2">
@@ -29,7 +29,7 @@
         </div>
     @endif
 
-    <x-button :variant="$company ? 'secondary' : 'primary'" :href="$href" class="mt-auto w-full">
+    <x-button :variant="$company ? 'secondary' : 'primary'" :href="$href" class="mt-2 w-full">
         {{ $cta }}
         <x-icon name="arrow-up-right" class="size-2.5 shrink-0" />
     </x-button>

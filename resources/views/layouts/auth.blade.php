@@ -16,10 +16,10 @@
 @endsection
 
 @section('content')
-    <div class="mx-auto flex w-full max-w-page gap-24 px-5 py-8 md:px-8 md:py-12 lg:py-8 xl:px-16">
-        <x-welcome-panel :role="$role" class="hidden min-h-199.5 w-166 shrink-0 lg:flex" />
+    <div class="mx-auto flex w-full max-w-page gap-16 px-5 py-8 md:px-8 md:py-12 xl:gap-24 xl:px-16">
+        <x-welcome-panel :role="$role" class="hidden w-120 shrink-0 lg:flex xl:w-140" />
 
-        <section class="mx-auto flex w-full max-w-140 flex-col justify-center lg:mx-0">
+        <section class="mx-auto flex w-full max-w-120 flex-col justify-center py-4 lg:mx-0">
             @yield('form')
         </section>
     </div>
