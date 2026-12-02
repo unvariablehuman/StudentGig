@@ -32,9 +32,7 @@
         {{-- Ringkasan --}}
         <section class="flex flex-col gap-5 rounded-24 bg-white p-6 md:p-8">
             <div class="flex items-start gap-4">
-                <span class="flex size-12 shrink-0 items-center justify-center rounded-12 bg-aqua text-20 font-extrabold text-ink" aria-hidden="true">
-                    {{ mb_strtoupper(mb_substr($job->company->name, 0, 1)) }}
-                </span>
+                <x-company-logo :name="$job->company->name" :src="$profile?->logoUrl()" />
                 <div class="flex min-w-0 flex-col gap-1">
                     <h1 class="text-24 font-extrabold text-ink md:text-30">{{ $job->title }}</h1>
                     <p class="text-15 text-muted">{{ $job->company->name }} · {{ $job->location }}</p>
@@ -134,9 +132,7 @@
             <section class="flex flex-col gap-4 rounded-16 bg-white p-6 xl:col-start-2 xl:row-start-2" aria-labelledby="perusahaan-heading">
                 <h2 id="perusahaan-heading" class="text-12 font-bold tracking-wide text-muted uppercase">Tentang perusahaan</h2>
                 <div class="flex items-center gap-3">
-                    <span class="flex size-10 shrink-0 items-center justify-center rounded-12 bg-aqua text-16 font-extrabold text-ink" aria-hidden="true">
-                        {{ mb_strtoupper(mb_substr($job->company->name, 0, 1)) }}
-                    </span>
+                    <x-company-logo :name="$job->company->name" :src="$profile?->logoUrl()" />
                     <p class="min-w-0 text-16 font-bold text-ink">{{ $job->company->name }}</p>
                 </div>
 

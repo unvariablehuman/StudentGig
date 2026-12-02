@@ -128,6 +128,19 @@ class DatabaseSeeder extends Seeder
             $job->save();
         }
 
+        // Profil lengkap Kreasi Studio (Figma Profil Perusahaan 11:112). Logo sengaja kosong → logo inisial.
+        User::firstWhere('email', 'hr@kreasi.test')->perusahaanProfile()->update([
+            'industry' => 'Desain & teknologi',
+            'team_size' => '11-50',
+            'address' => 'Jl. Kreatif No. 12, Jakarta Selatan, DKI Jakarta',
+            'city' => 'Jakarta',
+            'nib' => '1234567890123',
+            'phone' => '+62 812 3456 7890',
+            'contact_email' => 'hello@kreasistudio.id',
+            'website' => 'https://kreasistudio.id',
+            'description' => 'Kreasi Studio adalah studio desain dan teknologi yang membantu UMKM dan startup membangun produk digital. Kami senang bekerja dengan mahasiswa yang ingin belajar langsung lewat proyek nyata.',
+        ]);
+
         // Lamaran terbaru Jane (Figma Dashboard Mahasiswa 11:110): [judul lowongan, status, tanggal]
         $applications = [
             ['Junior UI/UX Designer', 'ditinjau', '2026-10-18'],

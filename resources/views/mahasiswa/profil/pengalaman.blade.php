@@ -46,7 +46,7 @@
                         <x-dropdown
                             name="type"
                             label="Jenis pengalaman"
-                            block
+                            fill
                             :options="\App\Models\Experience::TYPES"
                             :selected="old('type', $experience?->type ?? 'organisasi')"
                         />

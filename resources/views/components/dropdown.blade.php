@@ -8,11 +8,12 @@
     - name, options (['value' => 'Label']), selected
     - prefix : teks kecil di depan (mis. "Urutkan:")
     - label  : label untuk screen reader
-    - block  : true = lebar penuh di mobile
+    - block  : true = lebar penuh di mobile (mis. bar pencarian)
+    - fill   : true = selalu selebar kolomnya (untuk field di dalam form)
     - align  : 'left' | 'right' (posisi daftar)
     Atribut lain (mis. data-autosubmit) diteruskan ke input hidden.
 --}}
-@props(['name', 'options' => [], 'selected' => null, 'prefix' => null, 'label' => null, 'block' => false, 'align' => 'left'])
+@props(['name', 'options' => [], 'selected' => null, 'prefix' => null, 'label' => null, 'block' => false, 'fill' => false, 'align' => 'left'])
 
 @php
     $id = 'dropdown-'.$name;
@@ -20,7 +21,7 @@
     $accessibleLabel = $label ?? rtrim((string) $prefix, ':');
 @endphp
 
-<div @class(['relative', 'w-full md:w-auto' => $block, 'inline-block' => ! $block]) data-dropdown>
+<div @class(['relative', 'w-full' => $fill, 'w-full md:w-auto' => $block && ! $fill, 'inline-block' => ! $block && ! $fill]) data-dropdown>
     <input type="hidden" name="{{ $name }}" value="{{ $selectedKey }}" {{ $attributes }}>
 
     <span id="{{ $id }}-label" class="sr-only">{{ $accessibleLabel }}</span>
@@ -34,17 +35,20 @@
         aria-controls="{{ $id }}-list"
         aria-labelledby="{{ $id }}-label {{ $id }}-button"
         @class([
-            'group inline-flex h-11 items-center gap-1.5 rounded-full border border-line bg-white px-4 text-14',
+            'group inline-flex items-center gap-1.5 border border-line bg-white text-14',
             'hover:border-dark hover:bg-soft aria-expanded:border-dark aria-expanded:bg-soft',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark',
-            'w-full md:w-auto' => $block,
+            // Di form: tinggi & sudut sama dengan komponen input. Di luar form: pill.
+            'h-12 w-full rounded-8 px-3 text-16 md:text-15' => $fill,
+            'h-11 rounded-full px-4' => ! $fill,
+            'w-full md:w-auto' => $block && ! $fill,
         ])
         data-dropdown-button
     >
         @if ($prefix)
             <span class="shrink-0 text-muted" aria-hidden="true">{{ $prefix }}</span>
         @endif
-        <span class="min-w-0 flex-1 truncate text-left font-semibold text-ink md:flex-none" data-dropdown-value>{{ $options[$selectedKey] ?? '' }}</span>
+        <span @class(['min-w-0 flex-1 truncate text-left text-ink', 'font-semibold md:flex-none' => ! $fill]) data-dropdown-value>{{ $options[$selectedKey] ?? '' }}</span>
         <x-icon name="chevron-down" class="size-3.5 shrink-0 text-dark transition-transform duration-160 group-aria-expanded:rotate-180 motion-reduce:transition-none" />
     </button>
 

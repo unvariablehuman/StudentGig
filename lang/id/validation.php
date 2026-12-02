@@ -174,6 +174,7 @@ return [
         'start_date' => ['date_format' => 'Tanggal mulai harus berisi bulan dan tahun.'],
         'name' => ['unique' => 'Keahlian ini sudah ada di profilmu.'],
         'photo' => ['max' => 'Ukuran foto profil maksimal 2 MB.'],
+        'logo' => ['max' => 'Ukuran logo maksimal 2 MB.'],
         'lamaran' => [
             'in' => 'Lamaran yang sudah diproses perusahaan tidak bisa dibatalkan.',
         ],
@@ -204,6 +205,10 @@ return [
         'bio' => 'tentang saya',
         'portfolio_url' => 'tautan portofolio',
         'photo' => 'foto profil',
+        'logo' => 'logo perusahaan',
+        'team_size' => 'ukuran tim',
+        'website' => 'website',
+        'contact_email' => 'email kontak',
         'title' => 'jabatan / peran',
         'organization' => 'organisasi / perusahaan',
         'type' => 'jenis pengalaman',

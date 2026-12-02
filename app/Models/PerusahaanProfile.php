@@ -7,11 +7,52 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PerusahaanProfile extends Model
 {
-    protected $fillable = ['address', 'industry', 'nib', 'phone'];
+    public const TEAM_SIZES = [
+        '1-10' => '1–10 orang',
+        '11-50' => '11–50 orang',
+        '51-200' => '51–200 orang',
+        '200+' => 'Lebih dari 200 orang',
+    ];
+
+    protected $fillable = [
+        'logo_path', 'address', 'city', 'industry', 'team_size', 'nib', 'phone',
+        'description', 'website', 'contact_email',
+    ];
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** URL logo lewat public/storage, null → logo inisial. */
+    public function logoUrl(): ?string
+    {
+        return $this->logo_path ? asset('storage/'.$this->logo_path) : null;
+    }
+
+    public function teamSizeLabel(): ?string
+    {
+        return self::TEAM_SIZES[$this->team_size] ?? null;
+    }
+
+    /** Website tanpa "https://" untuk ditampilkan. */
+    public function websiteLabel(): ?string
+    {
+        return $this->website ? preg_replace('#^https?://(www\.)?#', '', rtrim($this->website, '/')) : null;
+    }
+
+    /** Email kontak resmi; kalau kosong pakai email akun perusahaan. */
+    public function contactEmail(): string
+    {
+        return $this->contact_email ?: $this->user->email;
+    }
+
+    /** "Desain & teknologi · Jakarta" */
+    public function taglineLabel(): ?string
+    {
+        $parts = array_filter([$this->industry, $this->city]);
+
+        return $parts ? implode(' · ', $parts) : null;
     }
 
     /**
