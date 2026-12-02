@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Mahasiswa\DashboardController as MahasiswaDashboardController;
 use App\Http\Controllers\Mahasiswa\ExperienceController;
+use App\Http\Controllers\Mahasiswa\LamaranController;
 use App\Http\Controllers\Mahasiswa\LowonganController;
 use App\Http\Controllers\Mahasiswa\ProfilController;
 use App\Http\Controllers\Mahasiswa\SkillController;
@@ -34,6 +35,10 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
     Route::get('/dashboard', MahasiswaDashboardController::class)->name('dashboard');
+
+    // Lamaran saya (tidak ada di Figma).
+    Route::get('/lamaran', [LamaranController::class, 'index'])->name('lamaran');
+    Route::delete('/lamaran/{application}', [LamaranController::class, 'destroy'])->whereNumber('application')->name('lamaran.destroy');
 
     // Profil Mahasiswa (11:111) & Edit Profil (33:551).
     Route::get('/profil', [ProfilController::class, 'show'])->name('profil');
