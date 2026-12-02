@@ -51,6 +51,7 @@
     $name = $name ?? $user?->name ?? '';
     $initials = $initials ?? collect(explode(' ', $name))->filter()->take(2)
         ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
+    $photo = $role === 'mahasiswa' ? $user?->mahasiswaProfile?->photoUrl() : null;
 @endphp
 
 {{-- Overlay drawer (mobile/tablet) --}}
@@ -109,7 +110,7 @@
     </div>
 
     <div class="flex items-center gap-3">
-        <x-avatar :initials="$initials" />
+        <x-avatar :initials="$initials" :src="$photo" />
         <div class="min-w-0">
             <p class="truncate text-14 font-bold text-ink">{{ $name }}</p>
             <p class="text-13 text-muted">{{ $config['account'] }}</p>

@@ -26,13 +26,8 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        // Kelengkapan profil dari field yang sudah ada. Daftar ini bertambah saat halaman Profil dibuat.
-        $checklist = [
-            filled($user->name),
-            filled($user->email),
-            filled($user->mahasiswaProfile?->phone),
-        ];
-        $profileCompleteness = (int) round(count(array_filter($checklist)) / count($checklist) * 100);
+        // Kelengkapan profil dari data asli (lihat User::profileCompleteness()).
+        $profileCompleteness = $user->profileCompleteness();
 
         return view('mahasiswa.dashboard', compact('stats', 'recentApplications', 'profileCompleteness'));
     }

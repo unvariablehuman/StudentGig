@@ -3,7 +3,10 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Mahasiswa\DashboardController as MahasiswaDashboardController;
+use App\Http\Controllers\Mahasiswa\ExperienceController;
 use App\Http\Controllers\Mahasiswa\LowonganController;
+use App\Http\Controllers\Mahasiswa\ProfilController;
+use App\Http\Controllers\Mahasiswa\SkillController;
 use App\Http\Controllers\Perusahaan\DashboardController as PerusahaanDashboardController;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -31,6 +34,25 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
     Route::get('/dashboard', MahasiswaDashboardController::class)->name('dashboard');
+
+    // Profil Mahasiswa (11:111) & Edit Profil (33:551).
+    Route::get('/profil', [ProfilController::class, 'show'])->name('profil');
+    Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
+
+    // Keahlian (96:792): CRUD lengkap.
+    Route::get('/profil/keahlian', [SkillController::class, 'index'])->name('keahlian.index');
+    Route::post('/profil/keahlian', [SkillController::class, 'store'])->name('keahlian.store');
+    Route::get('/profil/keahlian/{skill}/edit', [SkillController::class, 'edit'])->whereNumber('skill')->name('keahlian.edit');
+    Route::put('/profil/keahlian/{skill}', [SkillController::class, 'update'])->whereNumber('skill')->name('keahlian.update');
+    Route::delete('/profil/keahlian/{skill}', [SkillController::class, 'destroy'])->whereNumber('skill')->name('keahlian.destroy');
+
+    // Pengalaman (96:831): CRUD lengkap.
+    Route::get('/profil/pengalaman/tambah', [ExperienceController::class, 'create'])->name('pengalaman.create');
+    Route::post('/profil/pengalaman', [ExperienceController::class, 'store'])->name('pengalaman.store');
+    Route::get('/profil/pengalaman/{experience}/edit', [ExperienceController::class, 'edit'])->whereNumber('experience')->name('pengalaman.edit');
+    Route::put('/profil/pengalaman/{experience}', [ExperienceController::class, 'update'])->whereNumber('experience')->name('pengalaman.update');
+    Route::delete('/profil/pengalaman/{experience}', [ExperienceController::class, 'destroy'])->whereNumber('experience')->name('pengalaman.destroy');
 });
 
 // Cari Lowongan (Figma 11:108), khusus mahasiswa.

@@ -51,6 +51,49 @@ class User extends Authenticatable
         return $this->hasMany(Application::class);
     }
 
+    /** Keahlian akun mahasiswa. */
+    public function skills(): HasMany
+    {
+        return $this->hasMany(Skill::class)->orderBy('name');
+    }
+
+    /** Pengalaman akun mahasiswa, terbaru dulu. */
+    public function experiences(): HasMany
+    {
+        return $this->hasMany(Experience::class)->orderByDesc('start_date');
+    }
+
+    /** Inisial untuk avatar, mis. "Jane Doe" → "JD". */
+    public function initials(): string
+    {
+        return collect(explode(' ', $this->name))->filter()->take(2)
+            ->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))->implode('');
+    }
+
+    /**
+     * Kelengkapan profil mahasiswa (0–100) dari data asli: foto, telepon, universitas, program studi,
+     * semester, domisili, tentang saya, tautan portofolio, minimal 1 keahlian, minimal 1 pengalaman.
+     */
+    public function profileCompleteness(): int
+    {
+        $profile = $this->mahasiswaProfile;
+
+        $checklist = [
+            filled($profile?->photo_path),
+            filled($profile?->phone),
+            filled($profile?->university),
+            filled($profile?->major),
+            filled($profile?->semester),
+            filled($profile?->city),
+            filled($profile?->bio),
+            filled($profile?->portfolio_url),
+            $this->skills()->exists(),
+            $this->experiences()->exists(),
+        ];
+
+        return (int) round(count(array_filter($checklist)) / count($checklist) * 100);
+    }
+
     /**
      * Nama route dashboard sesuai role, dipakai untuk redirect setelah login/register.
      */

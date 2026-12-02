@@ -27,14 +27,7 @@
             <span class="truncate text-muted" aria-current="page">{{ $job->title }}</span>
         </nav>
 
-        @if (session('status'))
-            <div role="status" class="flex items-center gap-3 rounded-12 border border-line bg-white p-4 text-15 text-ink">
-                <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-dark text-white">
-                    <x-icon name="check" class="size-3.5" />
-                </span>
-                {{ session('status') }}
-            </div>
-        @endif
+        <x-flash />
 
         {{-- Ringkasan --}}
         <section class="flex flex-col gap-5 rounded-24 bg-white p-6 md:p-8">

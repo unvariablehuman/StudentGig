@@ -158,6 +158,32 @@ document.addEventListener('change', (event) => {
     form.requestSubmit();
 });
 
+/* Input file custom: tampilkan nama file terpilih di elemen data-file-name="id" */
+document.addEventListener('change', (event) => {
+    const input = event.target.closest?.('input[type="file"][data-file-name]');
+    if (!input) return;
+    const label = document.getElementById(input.dataset.fileName);
+    if (label) label.textContent = input.files[0]?.name ?? 'Belum ada file dipilih';
+});
+
+/* Konfirmasi sebelum aksi menghapus: <form data-confirm="Hapus ...?"> */
+document.addEventListener('submit', (event) => {
+    const message = event.target.dataset?.confirm;
+    if (message && !window.confirm(message)) event.preventDefault();
+});
+
+/* Checkbox yang menonaktifkan input lain, mis. "Masih berlangsung" → tanggal selesai: data-disables="end_date" */
+function syncDisables(checkbox) {
+    const target = document.getElementById(checkbox.dataset.disables);
+    if (!target) return;
+    target.disabled = checkbox.checked;
+    if (checkbox.checked) target.value = '';
+}
+document.querySelectorAll('[data-disables]').forEach(syncDisables);
+document.addEventListener('change', (event) => {
+    if (event.target.matches?.('[data-disables]')) syncDisables(event.target);
+});
+
 document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     ['navbar-panel', 'sidebar', 'filter-panel'].forEach((id) => setOpen(id, false));

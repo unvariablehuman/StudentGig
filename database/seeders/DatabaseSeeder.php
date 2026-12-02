@@ -23,6 +23,33 @@ class DatabaseSeeder extends Seeder
         $jane = User::firstWhere('email', 'jane@studentgig.test')
             ?? User::factory()->mahasiswa()->create(['name' => 'Jane Doe', 'email' => 'jane@studentgig.test']);
 
+        // Profil Jane (Figma Profil Mahasiswa 11:111 & Edit Profil 33:551). Foto sengaja kosong → avatar inisial.
+        $jane->mahasiswaProfile()->updateOrCreate([], [
+            'phone' => '+62 812 3456 7890',
+            'university' => 'Universitas Negeri Jakarta',
+            'major' => 'DKV',
+            'semester' => 6,
+            'city' => 'Jakarta, Indonesia',
+            'bio' => 'Saya suka mengubah ide menjadi pengalaman digital yang sederhana, menarik, dan mudah digunakan. Tertarik pada UI/UX dan desain produk.',
+            'portfolio_url' => 'https://behance.net/janedoe',
+        ]);
+
+        foreach (['Figma', 'UI/UX Design', 'UX Research', 'Prototyping', 'Adobe Illustrator'] as $skill) {
+            $jane->skills()->firstOrCreate(['name' => $skill]);
+        }
+
+        $experiences = [
+            ['UI/UX Designer', 'BEM Fakultas', 'organisasi', '2026-02-01', null, 'Merancang website acara kampus, menyusun design system, dan membuat prototipe bersama tim kreatif.'],
+            ['Lead Designer', 'UX Challenge 2026', 'lomba', '2026-07-01', '2026-09-01', 'Memimpin tim merancang konsep antarmuka dan mempresentasikan solusi di babak final.'],
+            ['Graphic Designer', 'Himpunan Mahasiswa', 'organisasi', '2025-08-01', '2026-01-01', 'Membuat materi publikasi untuk acara dan media sosial himpunan.'],
+        ];
+        foreach ($experiences as [$title, $organization, $type, $start, $end, $description]) {
+            $jane->experiences()->updateOrCreate(
+                ['title' => $title, 'organization' => $organization],
+                ['type' => $type, 'location' => 'Jakarta', 'start_date' => $start, 'end_date' => $end, 'description' => $description],
+            );
+        }
+
         // 10 lowongan dari Figma Cari Lowongan (11:108): [perusahaan, kota, judul, tipe, sistem, bidang, gaji min, gaji max, hari lalu]
         $jobs = [
             ['Kreasi Studio', 'Jakarta', 'Junior UI/UX Designer', 'part-time', 'remote', 'desain', 2_500_000, 4_000_000, 2],

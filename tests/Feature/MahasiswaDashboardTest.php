@@ -21,6 +21,13 @@ class MahasiswaDashboardTest extends TestCase
     public function test_dashboard_menampilkan_statistik_dan_lamaran_dari_database(): void
     {
         $jane = User::factory()->mahasiswa()->create(['name' => 'Jane Doe']);
+        // Profil lengkap (10/10): foto, telepon, universitas, prodi, semester, domisili, bio, portofolio, keahlian, pengalaman.
+        $jane->mahasiswaProfile->update([
+            'photo_path' => 'foto-profil/jane.jpg', 'university' => 'UNJ', 'major' => 'DKV', 'semester' => 6,
+            'city' => 'Jakarta', 'bio' => 'Suka desain.', 'portfolio_url' => 'https://behance.net/janedoe',
+        ]);
+        $jane->skills()->create(['name' => 'Figma']);
+        \App\Models\Experience::factory()->for($jane)->create();
         $company = User::factory()->perusahaan()->create(['name' => 'Kreasi Studio']);
         $job = JobPosting::factory()->for($company, 'company')->create(['title' => 'Junior UI/UX Designer']);
 
@@ -40,6 +47,7 @@ class MahasiswaDashboardTest extends TestCase
             ->assertDontSee('Lowongan disimpan')
             ->assertSee('Profilmu sudah lengkap.')
             ->assertSee('Lihat profil')
+            ->assertSee('href="'.route('mahasiswa.profil').'"', false)
             ->assertDontSee('role="progressbar"', false)
             ->assertSee('Lihat semua lamaran')
             // Tidak ada area scroll / tinggi tetap di dalam kartu lamaran (dulu: md:max-h-53.5 md:overflow-y-auto).
@@ -49,13 +57,14 @@ class MahasiswaDashboardTest extends TestCase
 
     public function test_profil_belum_lengkap_menampilkan_progress_dan_lengkapi_profil(): void
     {
-        $jane = User::factory()->create(['role' => 'mahasiswa']); // tanpa profil → telepon kosong
+        $jane = User::factory()->mahasiswa()->create(); // hanya telepon terisi → 1 dari 10 = 10%
 
         $this->actingAs($jane)->get('/mahasiswa/dashboard')
             ->assertOk()
-            ->assertSee('Profilmu sudah 67% lengkap.')
-            ->assertSee('aria-valuenow="67"', false)
-            ->assertSee('Lengkapi profil');
+            ->assertSee('Profilmu sudah 10% lengkap.')
+            ->assertSee('aria-valuenow="10"', false)
+            ->assertSee('Lengkapi profil')
+            ->assertSee('href="'.route('mahasiswa.profil.edit').'"', false);
     }
 
     public function test_dashboard_tanpa_lamaran_menampilkan_empty_state(): void
