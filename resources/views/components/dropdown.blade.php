@@ -11,17 +11,21 @@
     - block  : true = lebar penuh di mobile (mis. bar pencarian)
     - fill   : true = selalu selebar kolomnya (untuk field di dalam form)
     - align  : 'left' | 'right' (posisi daftar)
+    - id     : dasar id elemen (default dari name); wajib unik kalau ada beberapa dropdown dengan name yang sama
     Atribut lain (mis. data-autosubmit) diteruskan ke input hidden.
+
+    Tanpa JavaScript: dropdown custom disembunyikan (data-js-only, lihat layouts/base) dan diganti <select> biasa
+    di dalam noscript. Select ini ada SETELAH input hidden dengan name yang sama, jadi nilainya yang dipakai PHP.
 --}}
-@props(['name', 'options' => [], 'selected' => null, 'prefix' => null, 'label' => null, 'block' => false, 'fill' => false, 'align' => 'left'])
+@props(['name', 'options' => [], 'selected' => null, 'prefix' => null, 'label' => null, 'block' => false, 'fill' => false, 'align' => 'left', 'id' => null])
 
 @php
-    $id = 'dropdown-'.$name;
+    $id = 'dropdown-'.($id ?? $name);
     $selectedKey = array_key_exists((string) $selected, $options) ? (string) $selected : (string) array_key_first($options);
     $accessibleLabel = $label ?? rtrim((string) $prefix, ':');
 @endphp
 
-<div @class(['relative', 'w-full' => $fill, 'w-full md:w-auto' => $block && ! $fill, 'inline-block' => ! $block && ! $fill]) data-dropdown>
+<div @class(['relative', 'w-full' => $fill, 'w-full md:w-auto' => $block && ! $fill, 'inline-block' => ! $block && ! $fill]) data-dropdown data-js-only>
     <input type="hidden" name="{{ $name }}" value="{{ $selectedKey }}" {{ $attributes }}>
 
     <span id="{{ $id }}-label" class="sr-only">{{ $accessibleLabel }}</span>
@@ -78,3 +82,21 @@
         @endforeach
     </ul>
 </div>
+
+<noscript>
+    <label for="{{ $id }}-native" class="sr-only">{{ $accessibleLabel }}</label>
+    <select
+        id="{{ $id }}-native"
+        name="{{ $name }}"
+        @class([
+            'border border-line bg-white text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark',
+            'h-12 w-full rounded-8 px-3 text-16 md:text-15' => $fill,
+            'h-11 rounded-full px-4 text-16 md:text-14' => ! $fill,
+            'w-full md:w-auto' => $block && ! $fill,
+        ])
+    >
+        @foreach ($options as $value => $text)
+            <option value="{{ $value }}" @selected((string) $value === $selectedKey)>{{ $prefix ? $prefix.' ' : '' }}{{ $text }}</option>
+        @endforeach
+    </select>
+</noscript>

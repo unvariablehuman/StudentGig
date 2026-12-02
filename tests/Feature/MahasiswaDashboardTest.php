@@ -34,13 +34,15 @@ class MahasiswaDashboardTest extends TestCase
         Application::factory()->for($jane, 'student')->for($job)->create(['status' => 'wawancara']);
         Application::factory()->for($jane, 'student')->count(2)->create(['status' => 'ditinjau']);
         Application::factory()->for($jane, 'student')->create(['status' => 'baru']);
+        Application::factory()->for($jane, 'student')->create(['status' => 'shortlist']);
+        Application::factory()->for($jane, 'student')->create(['status' => 'diterima']);
         Application::factory()->count(3)->create(); // milik mahasiswa lain, tidak boleh terhitung
 
         $this->actingAs($jane)->get('/mahasiswa/dashboard')
             ->assertOk()
             ->assertSee('Halo, Jane!')
             ->assertDontSee('👋')
-            ->assertSeeInOrder(['Lamaran terkirim', '4', 'Dalam proses', '2', 'Wawancara', '1', 'Shortlist', '0'])
+            ->assertSeeInOrder(['Lamaran terkirim', '6', 'Dalam proses', '3', 'Wawancara', '1', 'Diterima', '1', 'Selamat, kamu diterima!'])
             ->assertSee('Junior UI/UX Designer')
             ->assertSee('Kreasi Studio')
             ->assertSee('Terkirim')

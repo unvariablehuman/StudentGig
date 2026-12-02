@@ -11,6 +11,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    {{-- Tanpa JavaScript: sembunyikan kontrol yang butuh JS (mis. dropdown custom); penggantinya ada di noscript. --}}
+    <noscript><style>[data-js-only] { display: none !important; }</style></noscript>
 </head>
 <body class="min-h-screen font-sans text-ink antialiased @yield('body-class', 'bg-cream')">
     @yield('body')

@@ -12,13 +12,8 @@ use Illuminate\Validation\Rule;
  */
 class LamaranController extends Controller
 {
-    /** Urutan tab: [status di database => label untuk mahasiswa]. */
-    public const TABS = [
-        'baru' => 'Terkirim',
-        'ditinjau' => 'Ditinjau',
-        'shortlist' => 'Shortlist',
-        'wawancara' => 'Wawancara',
-    ];
+    /** Urutan tab mengikuti alur status: [status di database => label untuk mahasiswa]. */
+    public const TABS = Application::LABELS_MAHASISWA;
 
     public function index(Request $request)
     {

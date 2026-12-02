@@ -8,7 +8,6 @@
 
 @php
     $posted = str_replace(' yang lalu', ' lalu', $job->created_at->diffForHumans());
-    $pelamarUrl = Route::has('perusahaan.pelamar.index') ? route('perusahaan.pelamar.index', ['lowongan' => $job->id]) : null;
 @endphp
 
 @section('content')
@@ -66,7 +65,7 @@
                         @method('PATCH')
                         <x-button type="submit" variant="outline" class="w-full">{{ $job->isOpen() ? 'Tutup lowongan' : 'Buka kembali' }}</x-button>
                     </form>
-                    <x-button variant="ghost" :href="$pelamarUrl ?? '#'" :disabled="! $pelamarUrl" class="w-full">Lihat pelamar</x-button>
+                    <x-button variant="ghost" :href="route('perusahaan.pelamar.index', ['lowongan' => $job->id])" class="w-full">Lihat pelamar</x-button>
                 </div>
             </aside>
         </div>

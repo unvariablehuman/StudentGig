@@ -5,7 +5,8 @@
     - 'accent'  : amber + ink   (status lamaran "Baru")                                          6,71
     - 'strong'  : dark + white  (status lamaran "Shortlist")                                     6,35
     - 'mint'    : mint + ink    (status lamaran "Wawancara")                                     6,39
-    - 'closed'  : line + ink    (status lowongan "Ditutup")                                      9,60
+    - 'aqua'    : aqua + ink    (status lamaran "Diterima")                                      9,06
+    - 'closed'  : line + ink    (status lowongan "Ditutup", status lamaran "Tidak lanjut")       9,60
 --}}
 @props(['tone' => 'default'])
 
@@ -15,6 +16,7 @@
         'accent' => 'bg-amber text-ink',
         'strong' => 'bg-dark text-white',
         'mint' => 'bg-mint text-ink',
+        'aqua' => 'bg-aqua text-ink',
         'closed' => 'bg-line text-ink',
         default => 'bg-soft text-dark',
     },

@@ -1,7 +1,7 @@
 {{--
     Kelola lowongan — tidak ada di Figma. Gaya tabel sama dengan Dashboard/Lamaran saya:
     judul kolom sejajar, baris dipisah garis tipis, tanpa scroll di dalam kartu, bertumpuk di HP.
-    Aksi (Lihat, Ubah, Tutup/Buka, Hapus) ada di bawah judul supaya kolom tidak sempit.
+    Aksi (Lihat, Lihat pelamar, Ubah, Tutup/Buka, Hapus) ada di bawah judul supaya kolom tidak sempit.
 --}}
 @extends('layouts.dashboard', ['role' => 'perusahaan', 'active' => 'lowongan'])
 
@@ -68,6 +68,7 @@
                                 {{-- Aksi --}}
                                 <div class="-my-1 flex flex-wrap items-center gap-x-5">
                                     <a href="{{ route('perusahaan.lowongan.show', $job) }}" class="{{ $action }} text-dark hover:text-ink">Lihat<span class="sr-only"> {{ $job->title }}</span></a>
+                                    <a href="{{ route('perusahaan.pelamar.index', ['lowongan' => $job->id]) }}" class="{{ $action }} text-dark hover:text-ink">Lihat pelamar<span class="sr-only"> {{ $job->title }}</span></a>
                                     <a href="{{ route('perusahaan.lowongan.edit', $job) }}" class="{{ $action }} text-dark hover:text-ink">Ubah<span class="sr-only"> {{ $job->title }}</span></a>
                                     <form method="POST" action="{{ route('perusahaan.lowongan.toggle', $job) }}" @if ($job->isOpen()) data-confirm="Tutup lowongan {{ $job->title }}? Lowongan tidak tampil lagi di Cari Lowongan." @endif>
                                         @csrf

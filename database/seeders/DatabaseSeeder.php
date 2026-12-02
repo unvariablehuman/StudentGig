@@ -158,5 +158,28 @@ class DatabaseSeeder extends Seeder
             $application->created_at = $date;
             $application->save();
         }
+
+        // Pelamar lain untuk Junior UI/UX Designer di Kreasi Studio (Figma Kelola Pelamar 11:115):
+        // [nama, email, prodi, universitas, semester, domisili, telepon, status, tanggal, keahlian]
+        $kreasiJob = JobPosting::where('title', 'Junior UI/UX Designer')->whereHas('company', fn ($q) => $q->where('email', 'hr@kreasi.test'))->firstOrFail();
+        $candidates = [
+            ['Raka Pratama', 'raka@studentgig.test', 'Informatika', 'Universitas Indonesia', 5, 'Depok', '0813 2222 4545', 'baru', '2026-10-20', ['Figma', 'HTML & CSS']],
+            ['Dina Maharani', 'dina@studentgig.test', 'Ilmu Komunikasi', 'Universitas Padjadjaran', 7, 'Bandung', '0812 7777 1212', 'shortlist', '2026-10-17', ['UX Writing', 'UX Research']],
+            ['Farhan Akbar', 'farhan@studentgig.test', 'DKV', 'Universitas Telkom', 4, 'Bandung', '0857 3333 9090', 'baru', '2026-10-19', ['Illustrator', 'Figma']],
+        ];
+        foreach ($candidates as [$name, $email, $major, $university, $semester, $city, $phone, $status, $date, $skills]) {
+            $student = User::firstWhere('email', $email) ?? User::factory()->mahasiswa()->create(['name' => $name, 'email' => $email]);
+            $student->mahasiswaProfile()->updateOrCreate([], [
+                'phone' => $phone, 'major' => $major, 'university' => $university, 'semester' => $semester, 'city' => $city,
+            ]);
+            foreach ($skills as $skill) {
+                $student->skills()->firstOrCreate(['name' => $skill]);
+            }
+
+            $application = $kreasiJob->applications()->firstOrNew(['user_id' => $student->id]);
+            $application->status = $status;
+            $application->created_at = $date;
+            $application->save();
+        }
     }
 }

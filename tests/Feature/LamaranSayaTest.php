@@ -47,7 +47,7 @@ class LamaranSayaTest extends TestCase
             ->assertSee('Junior UI/UX Designer')
             ->assertSee('18 Okt 2026')
             ->assertSee('Ditinjau')
-            ->assertSeeInOrder(['Semua', '3', 'Terkirim', '2', 'Ditinjau', '1', 'Shortlist', '0', 'Wawancara', '0']);
+            ->assertSeeInOrder(['Semua', '3', 'Terkirim', '2', 'Ditinjau', '1', 'Shortlist', '0', 'Wawancara', '0', 'Diterima', '0', 'Tidak lanjut', '0']);
     }
 
     public function test_filter_tab_status(): void

@@ -42,9 +42,9 @@
                 :value="$stats['total']"
                 :note="$stats['thisWeek'] > 0 ? '+'.$stats['thisWeek'].' minggu ini' : 'Belum ada lamaran minggu ini'"
             />
-            <x-stat-card label="Dalam proses" :value="$stats['ditinjau']" note="HR sedang meninjau profilmu" />
+            <x-stat-card label="Dalam proses" :value="$stats['proses']" note="Ditinjau HR atau masuk shortlist" />
             <x-stat-card label="Wawancara" :value="$stats['wawancara']" note="Siapkan cerita terbaikmu" />
-            <x-stat-card label="Shortlist" :value="$stats['shortlist']" note="Kamu masuk daftar pilihan" />
+            <x-stat-card label="Diterima" :value="$stats['diterima']" :note="$stats['diterima'] > 0 ? 'Selamat, kamu diterima!' : 'Kabar baik akan muncul di sini'" />
         </section>
 
         {{-- Kelengkapan profil --}}

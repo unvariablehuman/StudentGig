@@ -10,6 +10,7 @@ use App\Http\Controllers\Mahasiswa\ProfilController;
 use App\Http\Controllers\Mahasiswa\SkillController;
 use App\Http\Controllers\Perusahaan\DashboardController as PerusahaanDashboardController;
 use App\Http\Controllers\Perusahaan\LowonganController as PerusahaanLowonganController;
+use App\Http\Controllers\Perusahaan\PelamarController;
 use App\Http\Controllers\Perusahaan\ProfilController as PerusahaanProfilController;
 use App\Http\Controllers\ProfilPerusahaanPublikController;
 use App\Models\User;
@@ -85,6 +86,11 @@ Route::middleware(['auth', 'role:perusahaan'])->prefix('perusahaan')->name('peru
     Route::put('/lowongan/{jobPosting}', [PerusahaanLowonganController::class, 'update'])->whereNumber('jobPosting')->name('lowongan.update');
     Route::patch('/lowongan/{jobPosting}/status', [PerusahaanLowonganController::class, 'toggle'])->whereNumber('jobPosting')->name('lowongan.toggle');
     Route::delete('/lowongan/{jobPosting}', [PerusahaanLowonganController::class, 'destroy'])->whereNumber('jobPosting')->name('lowongan.destroy');
+
+    // Kelola Pelamar (Figma 11:115) & Profil Pelamar (Figma 33:435). Otorisasi: ApplicationPolicy.
+    Route::get('/pelamar', [PelamarController::class, 'index'])->name('pelamar.index');
+    Route::get('/pelamar/{application}', [PelamarController::class, 'show'])->whereNumber('application')->name('pelamar.show');
+    Route::patch('/pelamar/{application}/status', [PelamarController::class, 'updateStatus'])->whereNumber('application')->name('pelamar.status');
 
     // Profil Perusahaan (Figma 11:112). Otorisasi: PerusahaanProfilePolicy.
     Route::get('/profil', [PerusahaanProfilController::class, 'show'])->name('profil');

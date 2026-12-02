@@ -113,6 +113,15 @@ function initDropdown(root) {
         if (changed) input.dispatchEvent(new Event('change', { bubbles: true }));
     };
 
+    // Pilih nilai tanpa memicu "change" (dipakai saat konfirmasi dibatalkan): root.dispatchEvent(new CustomEvent('dropdown:set', { detail: 'nilai' }))
+    root.addEventListener('dropdown:set', (event) => {
+        const index = options.findIndex((o) => o.dataset.value === String(event.detail ?? ''));
+        if (index < 0) return;
+        options.forEach((o, i) => o.setAttribute('aria-selected', String(i === index)));
+        input.value = options[index].dataset.value;
+        valueEl.textContent = options[index].textContent.trim();
+    });
+
     button.addEventListener('click', () => (isOpen() ? close() : open()));
 
     button.addEventListener('keydown', (event) => {
@@ -170,6 +179,26 @@ document.addEventListener('change', (event) => {
 document.addEventListener('submit', (event) => {
     const message = event.target.dataset?.confirm;
     if (message && !window.confirm(message)) event.preventDefault();
+});
+
+/*
+ * Konfirmasi yang bergantung pada nilai field, mis. status lamaran akhir:
+ * <form data-confirm-field="status" data-confirm-values='{"diterima":"Ubah status …?"}' data-confirm-reset="">
+ * Kalau dibatalkan, dropdown dikembalikan ke nilai data-confirm-reset (bila ada).
+ */
+document.addEventListener('submit', (event) => {
+    const form = event.target;
+    const field = form.dataset?.confirmField;
+    if (!field) return;
+
+    const input = form.querySelector(`[name="${field}"]`);
+    const message = JSON.parse(form.dataset.confirmValues || '{}')[input?.value];
+    if (!message || window.confirm(message)) return;
+
+    event.preventDefault();
+    if (form.dataset.confirmReset !== undefined) {
+        input.closest('[data-dropdown]')?.dispatchEvent(new CustomEvent('dropdown:set', { detail: form.dataset.confirmReset }));
+    }
 });
 
 /* Checkbox yang menonaktifkan input lain, mis. "Masih berlangsung" → tanggal selesai: data-disables="end_date" */

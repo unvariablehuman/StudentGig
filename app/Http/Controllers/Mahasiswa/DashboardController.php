@@ -15,9 +15,10 @@ class DashboardController extends Controller
         $stats = [
             'total' => (clone $applications)->count(),
             'thisWeek' => (clone $applications)->where('created_at', '>=', now()->subDays(7))->count(),
-            'ditinjau' => (clone $applications)->where('status', 'ditinjau')->count(),
+            // Dalam proses = sedang ditinjau HR atau sudah masuk shortlist.
+            'proses' => (clone $applications)->whereIn('status', ['ditinjau', 'shortlist'])->count(),
             'wawancara' => (clone $applications)->where('status', 'wawancara')->count(),
-            'shortlist' => (clone $applications)->where('status', 'shortlist')->count(),
+            'diterima' => (clone $applications)->where('status', 'diterima')->count(),
         ];
 
         $recentApplications = (clone $applications)
