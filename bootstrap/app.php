@@ -18,6 +18,13 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // User yang sudah login lalu membuka /login atau /register diarahkan ke dashboard sesuai role.
         $middleware->redirectUsersTo(fn (Request $request) => route($request->user()->dashboardRoute()));
+
+        // Di Azure App Service, HTTPS diterima load balancer lalu diteruskan ke app sebagai HTTP.
+        // TRUSTED_PROXIES=* membuat Laravel membaca X-Forwarded-Proto, sehingga URL aset & form tetap https.
+        // Kosong di lokal (tidak ada proxy).
+        if ($proxies = env('TRUSTED_PROXIES')) {
+            $middleware->trustProxies(at: $proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
+        }
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

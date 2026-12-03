@@ -159,3 +159,9 @@ Untuk mengecek build aset produksi:
 ```bash
 npm run build
 ```
+
+---
+
+## Deploy
+
+Situs di-deploy ke Azure App Service (paket gratis Azure for Students) lewat GitHub Actions setiap ada push ke `main`. Langkah membuat resource, App Settings, menjalankan seeder, dan menghapus resource ada di [docs/deploy-azure.md](docs/deploy-azure.md).

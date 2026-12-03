@@ -1,0 +1,78 @@
+# Build, tes, lalu deploy ke Azure App Service setiap ada push ke main.
+# Credential tidak disimpan di file ini:
+#   - secrets.AZURE_WEBAPP_PUBLISH_PROFILE : isi file publish profile dari portal Azure
+#   - vars.AZURE_WEBAPP_NAME               : nama App Service (bukan rahasia)
+# Selama vars.AZURE_WEBAPP_NAME belum diisi, workflow hanya build + tes tanpa deploy.
+# Langkah lengkap: docs/deploy-azure.md
+
+name: Deploy ke Azure
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-azure
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_mysql, pdo_sqlite, fileinfo
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependensi PHP (dengan dev, untuk tes)
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Build aset (Vite)
+        run: |
+          npm ci
+          npm run build
+
+      - name: Jalankan tes
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+
+      - name: Install ulang dependensi PHP tanpa dev
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-progress
+
+      - name: Buat paket deploy
+        # Yang tidak ikut: node_modules, tes, sumber git/CI, .env, dan cache lokal.
+        # Konfigurasi produksi datang dari App Settings Azure, bukan dari file .env.
+        run: |
+          rm -f .env
+          rm -rf storage/logs/*.log storage/framework/views/*.php
+          zip -r -q release.zip . \
+            -x '.git/*' '.github/*' 'node_modules/*' 'tests/*' \
+               '.env' '.env.*' 'phpunit.xml' '.phpunit.result.cache' '.phpunit.cache/*' \
+               '.editorconfig' 'public/hot' 'public/storage' 'storage/app/public/*' \
+               'database/*.sqlite'
+          ls -lh release.zip
+
+      - name: Deploy ke Azure App Service
+        if: vars.AZURE_WEBAPP_NAME != ''
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: release.zip

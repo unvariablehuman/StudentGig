@@ -38,9 +38,11 @@ return [
             'report' => false,
         ],
 
+        // PUBLIC_STORAGE_PATH memindahkan upload (foto profil, logo) ke folder persisten di luar
+        // folder aplikasi, mis. /home/data/studentgig/public di Azure, supaya tidak hilang saat deploy.
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            'root' => env('PUBLIC_STORAGE_PATH', storage_path('app/public')),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
@@ -74,7 +76,7 @@ return [
     */
 
     'links' => [
-        public_path('storage') => storage_path('app/public'),
+        public_path('storage') => env('PUBLIC_STORAGE_PATH', storage_path('app/public')),
     ],
 
 ];
