@@ -1,102 +1,161 @@
 # StudentGig
 
-StudentGig adalah platform papan lowongan kerja (job board) berbasis web yang dirancang khusus untuk menghubungkan mahasiswa dengan peluang kerja part-time dan freelance. Platform ini dikembangkan sebagai proyek mata kuliah Web Programming (COMP6821001) di Universitas Bina Nusantara.
+StudentGig adalah web lowongan kerja yang mempertemukan mahasiswa dengan pekerjaan part-time dan freelance dari perusahaan, UMKM, dan startup. Mahasiswa bisa mencari lowongan yang cocok dengan jadwal kuliah, melamar, dan memantau status lamarannya. Perusahaan bisa membuka lowongan, meninjau pelamar, lalu menghubungi kandidat langsung lewat WhatsApp atau email.
 
----
+Proyek ini dibuat untuk mata kuliah Web Programming (COMP6821001) di Universitas Bina Nusantara.
 
-## Ringkasan Proyek
-
-- **Mata Kuliah:** COMP6821001 - Web Programming
 - **Kelas / Kelompok:** LC01 - Kelompok 2
-- **Fokus SDG:** SDG 8 - Decent Work and Economic Growth (Pekerjaan Layak dan Pertumbuhan Ekonomi)
-
-StudentGig bertujuan untuk mendorong pertumbuhan ekonomi yang inklusif serta memberikan akses pekerjaan yang layak bagi mahasiswa yang ingin mencari pengalaman kerja, membangun portofolio, dan mengembangkan keterampilan selama masa perkuliahan.
+- **Fokus SDG:** SDG 8 - Decent Work and Economic Growth (Pekerjaan Layak dan Pertumbuhan Ekonomi). StudentGig membuka akses kerja yang layak dan fleksibel bagi mahasiswa, supaya mereka bisa mendapat pengalaman, membangun portofolio, dan memperoleh penghasilan selama kuliah.
 
 ---
 
-## Tim Pengembang (Kelompok 2)
+## Anggota Kelompok
 
-1. Maureen Calista Surjo - 2802536392
-2. Jessica Eileen Handakara - 2802479426
-3. Sabrina Arfanindia Devi - 2802448755
-4. Savero Aurelio Armanto - 2802479754
-5. Muadz Arfan - 2802522424
-
----
-
-## Target Pengguna
-
-- **Mahasiswa:** mahasiswa aktif yang sedang mencari pekerjaan part-time atau freelance, ingin mendapatkan pengalaman kerja, dan mengembangkan keterampilan.
-- **Perusahaan / HR:** perusahaan, UMKM, dan startup yang membutuhkan tenaga kerja part-time atau freelance, serta perekrut yang ingin mencari kandidat mahasiswa.
+| Nama | NIM |
+|---|---|
+| Maureen Calista Surjo | 2802536392 |
+| Jessica Eileen Handakara | 2802479426 |
+| Sabrina Arfanindia Devi | 2802448755 |
+| Savero Aurelio Armanto | 2802479754 |
+| Muadz Arfan | 2802522424 |
 
 ---
 
-## Fitur Utama
+## Fitur
 
-### 1. Peran Mahasiswa
+### Mahasiswa
 
-- **Papan Lowongan (Job Board):** Menjelajahi daftar pekerjaan part-time dan freelance beserta deskripsi, persyaratan, dan profil perusahaan.
-- **Pencarian & Filter:** Mencari dan menyaring lowongan berdasarkan minat dan kebutuhan.
-- **Etalase Profil:** Menampilkan keahlian, pengalaman, dan profil singkat mahasiswa untuk dilirik oleh perekrut.
-- **Tombol Hubungi:** Menghubungkan mahasiswa dengan perusahaan secara langsung melalui kontak yang tertera (Email / WhatsApp).
+- **Dashboard:** ringkasan lamaran (terkirim, dalam proses, wawancara, diterima), lamaran terbaru, dan kelengkapan profil.
+- **Cari Lowongan:** pencarian kata kunci, filter jenis kerja, sistem kerja, bidang, dan lokasi, serta urutan hasil.
+- **Detail Lowongan:** deskripsi, tanggung jawab, persyaratan, keahlian, kompensasi, info perusahaan, dan tombol lamar.
+- **Lamaran saya:** daftar lamaran dengan tab status. Lamaran yang belum diproses bisa dibatalkan.
+- **Profil:** foto, data pendidikan, tentang saya, portofolio, serta kelola keahlian dan pengalaman.
+- **Profil perusahaan publik:** informasi perusahaan dan lowongan yang sedang dibuka.
 
-### 2. Peran Perusahaan / HR
+### Perusahaan / HR
 
-- **Manajemen Lowongan:** Membuat, mengedit, dan mempublikasikan lowongan pekerjaan baru.
-- **Dashboard Pelamar:** Melihat daftar kandidat mahasiswa yang tertarik atau melamar lowongan.
-- **Profil Perusahaan:** Menampilkan informasi singkat, deskripsi, dan kontak perusahaan atau UMKM.
+- **Dashboard:** lowongan dibuka, total pelamar, pelamar baru, dan wawancara, plus pelamar terbaru dan lowongan aktif.
+- **Kelola lowongan:** buat, ubah, tutup/buka kembali, dan hapus lowongan (lowongan yang sudah punya pelamar cukup ditutup).
+- **Kelola pelamar:** filter per lowongan, cari nama, tab status, dan ubah status lamaran.
+- **Profil pelamar:** profil lengkap mahasiswa yang melamar beserta tombol hubungi via WhatsApp atau email.
+- **Profil perusahaan:** logo, deskripsi, informasi, dan kontak perusahaan.
 
-### 3. Otentikasi & Antarmuka
+Status lamaran: **Terkirim** (di sisi HR: Baru) → **Ditinjau** → **Shortlist** → **Wawancara** → **Diterima** / **Tidak lanjut**.
 
-- Pemilihan peran saat registrasi: Mahasiswa atau Perusahaan/HR.
-- Login menggunakan email, dengan pengarahan ke dashboard sesuai peran pengguna.
+### Catatan cakupan
 
----
-
-## Limitasi Sistem
-
-Platform StudentGig tidak menyediakan fitur *payment gateway* atau transaksi pembayaran langsung di dalam aplikasi. Proses negosiasi gaji, pembayaran, dan kesepakatan kerja dilakukan secara langsung antara pihak mahasiswa dan perusahaan di luar platform.
-
----
-
-## Teknologi yang Digunakan
-
-- **Framework:** Laravel
-- **Bahasa Pemrograman:** PHP, HTML, CSS, JavaScript
-- **Database:** MySQL
-- **Build Tool:** Vite
+StudentGig tidak memiliki chat internal, payment gateway, rating, bookmark, atau notifikasi. Negosiasi, pembayaran, dan kesepakatan kerja dilakukan langsung antara mahasiswa dan perusahaan di luar platform.
 
 ---
 
-## Panduan Instalasi Lokal
+## Teknologi
 
-Jika ingin menjalankan proyek ini di lingkungan lokal:
+- **Laravel 12** (PHP 8.2+), pola MVC
+- **Blade** dengan komponen yang dipakai ulang (`resources/views/components`)
+- **Tailwind CSS 4** lewat **Vite**
+- **MySQL** (database `studentgig`)
+- **laravel/ui** untuk autentikasi (login dan registrasi per peran)
 
-1. **Kloning repositori:**
+---
 
-```bash
+## Instalasi dari Nol
+
+Yang perlu disiapkan: PHP 8.2+, Composer, Node.js + npm, dan XAMPP (MySQL).
+
+1. **Clone repositori**
+
+   ```bash
    git clone https://github.com/unvariablehuman/StudentGig.git
    cd StudentGig
-```
+   ```
 
-2. **Install dependensi PHP & JavaScript:**
+2. **Install dependensi**
 
-```bash
+   ```bash
    composer install
    npm install
-```
+   ```
 
-3. **Pengaturan berkas lingkungan (.env):**
+3. **Siapkan file `.env`**
 
-```bash
+   ```bash
    cp .env.example .env
-   php artisan key:generate
-```
+   ```
 
-4. **Jalankan server lokal:**
+   Pengaturan database bawaan sudah sesuai XAMPP:
+
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=studentgig
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+4. **Buat database `studentgig`**
+
+   Jalankan Apache dan MySQL di XAMPP Control Panel, buka `http://localhost/phpmyadmin`, lalu buat database baru bernama `studentgig` (collation `utf8mb4_unicode_ci`).
+
+5. **Buat application key**
+
+   ```bash
+   php artisan key:generate
+   ```
+
+6. **Buat tabel dan isi data contoh**
+
+   ```bash
+   php artisan migrate --seed
+   ```
+
+7. **Hubungkan folder upload (foto profil dan logo)**
+
+   ```bash
+   php artisan storage:link
+   ```
+
+8. **Jalankan Vite** (biarkan terminal ini tetap terbuka)
+
+   ```bash
+   npm run dev
+   ```
+
+9. **Jalankan server Laravel** di terminal lain
+
+   ```bash
+   php artisan serve
+   ```
+
+   Buka `http://127.0.0.1:8000`.
+
+---
+
+## Akun Demo
+
+Dibuat oleh seeder. Kata sandi semua akun: `password`.
+
+| Peran | Email |
+|---|---|
+| Mahasiswa | `jane@studentgig.test` |
+| Perusahaan (Kreasi Studio) | `hr@kreasi.test` |
+
+Mahasiswa lain yang melamar ke Kreasi Studio juga tersedia: `raka@studentgig.test`, `dina@studentgig.test`, `farhan@studentgig.test`.
+
+Masuk lewat halaman yang sesuai peran (**Masuk / Daftar** di Beranda, lalu pilih peran). Akun mahasiswa tidak bisa masuk lewat halaman perusahaan, dan sebaliknya.
+
+---
+
+## Menjalankan Tes
+
+Tes memakai SQLite in-memory, jadi tidak menyentuh data di MySQL. Pastikan ekstensi `pdo_sqlite` aktif di PHP (cek dengan `php -m`).
 
 ```bash
-   php artisan serve
+php artisan test
 ```
 
-Aplikasi akan berjalan di `http://127.0.0.1:8000`.
+Untuk mengecek build aset produksi:
+
+```bash
+npm run build
+```
