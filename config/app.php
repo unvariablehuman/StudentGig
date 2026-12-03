@@ -15,6 +15,10 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // Warna bilah browser di HP (<meta name="theme-color">). Harus sama dengan token --color-soft
+    // di resources/css/app.css (dicek oleh tes FaviconTest).
+    'theme_color' => '#eef7f4',
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

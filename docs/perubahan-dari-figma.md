@@ -63,6 +63,7 @@ Urutan: Terkirim → Ditinjau → Shortlist → Wawancara → Diterima / Tidak l
 | Dropdown | Teks "… ⌄" | Komponen pill dengan border line dan chevron yang berputar saat dibuka | Terlihat bisa diklik; bisa dipakai dengan keyboard |
 | Ikon | Campuran karakter (↗, ←, ⌕) | SVG bergaya garis (stroke 1,75, ujung membulat) | Konsisten dan tajam di semua ukuran |
 | Footer | Tidak ada | Satu baris (logo kecil + © 2026 StudentGig) dengan garis atas line, hanya di Beranda | Minimalis; dashboard tanpa footer |
+| Favicon | Tidak ada | Simbol logo (Brand / Logo 11:56, diekspor sebagai SVG): kotak ink + huruf "s" mint; huruf diperbesar 1,3x dan sedikit ditebalkan; .ico 16/32/48 dan apple-touch-icon 180px; theme-color soft | Terbaca di tab browser 16px; tanpa aset luar |
 | Tombol Keluar | Tidak ada | Di bawah sidebar semua dashboard | Logout wajib ada |
 | Navigasi mobile | Tidak ada frame mobile | Tombol "Menu" (ikon garis tiga) membuka panel/drawer | Versi mobile dibuat sendiri |
 | Tab filter | Badge kecil | Pill dengan jumlah di dalamnya | Area sentuh minimal 44px |

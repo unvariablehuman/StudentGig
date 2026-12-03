@@ -4,6 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="{{ config('app.theme_color') }}">
+
+    {{-- Favicon dari simbol logo (kotak ink + huruf "s" mint). Browser modern memakai SVG; .ico untuk browser lama. --}}
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <title>@hasSection('title')@yield('title') · StudentGig @else StudentGig @endif</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
