@@ -158,12 +158,7 @@ class KelolaPelamarTest extends TestCase
         $this->assertMatchesRegularExpression('/data-dropdown data-js-only/', $html);
 
         // Fallback: select bernama status (setelah input hidden) + tombol Simpan, keduanya di dalam noscript.
-        $select = '<select
-        id="dropdown-status-'.$application->id.'-native"
-        name="status"';
-        $this->assertStringContainsString($select, str_replace("
-", "
-", $html));
+        $this->assertMatchesRegularExpression('/<select\s+id="dropdown-status-'.$application->id.'-native"\s+name="status"/', $html);
         $this->assertLessThan(strpos($html, 'dropdown-status-'.$application->id.'-native'), strpos($html, '<input type="hidden" name="status"'));
         $this->assertMatchesRegularExpression('/<noscript><button type="submit"[^>]*>\s*Simpan\s*<\/button>\s*<\/noscript>/', $html);
 
