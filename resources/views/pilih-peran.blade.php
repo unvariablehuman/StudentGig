@@ -23,7 +23,7 @@
         <div class="mx-auto mt-10 grid max-w-236 gap-4 md:mt-14 md:grid-cols-2 md:gap-6">
             <x-role-card
                 role="mahasiswa"
-                eyebrow="01 / Find your gig"
+                eyebrow="01 / Temukan peluangmu"
                 title="Saya mahasiswa"
                 description="Cari pengalaman, bangun portofolio, dan dapatkan penghasilan di sela jadwal kuliah."
                 :tags="['Part-time', 'Freelance']"
@@ -32,7 +32,7 @@
             />
             <x-role-card
                 role="perusahaan"
-                eyebrow="02 / Hire potential"
+                eyebrow="02 / Rekrut talenta muda"
                 title="Saya perusahaan"
                 description="Temukan talenta mahasiswa yang punya skill dan semangat untuk tumbuh bersama timmu."
                 :tags="['Publikasi lowongan', 'Kelola kandidat']"

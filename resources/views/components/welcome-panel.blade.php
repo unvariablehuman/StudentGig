@@ -8,13 +8,13 @@
 @php
     $copy = $role === 'perusahaan'
         ? [
-            'kicker' => 'StudentGig / For companies',
+            'kicker' => 'StudentGig / Untuk perusahaan',
             'headline' => ['Talenta hari ini.', 'Tim hebat esok.'],
             'description' => 'Buka pintu untuk ide-ide segar dan temukan kandidat mahasiswa yang tepat.',
             'note' => ['Berikan kesempatan.', 'Temukan potensi.'],
         ]
         : [
-            'kicker' => 'StudentGig / For students',
+            'kicker' => 'StudentGig / Untuk mahasiswa',
             'headline' => ['Mulai kecil.', 'Tumbuh besar.'],
             'description' => 'Pengalaman pertamamu bisa jadi awal dari sesuatu yang luar biasa.',
             'note' => ['Skill kamu punya tempat.'],

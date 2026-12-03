@@ -4,7 +4,7 @@
 
     Props:
     - title, company, location, salary, posted (mis. "2 hari lalu")
-    - href     : URL detail; null = "Lihat detail" nonaktif (halaman detail belum ada)
+    - href     : URL Detail Lowongan
     - tags     : array label badge (mis. ['Part-time', 'Remote'])
     - monogram : huruf di kotak aqua, default huruf pertama nama perusahaan
 --}}
@@ -14,7 +14,7 @@
     'location' => null,
     'salary' => null,
     'posted' => null,
-    'href' => null,
+    'href',
     'tags' => [],
     'monogram' => null,
     'compact' => false,
@@ -53,16 +53,9 @@
 
     <div class="mt-auto flex min-h-8 items-center justify-between gap-4">
         <p class="text-13 text-muted">{{ $posted }}</p>
-        @if ($href)
-            <a href="{{ $href }}" class="-my-3 inline-flex items-center gap-1 rounded-8 py-3 text-14 font-bold whitespace-nowrap text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
-                Lihat detail <x-icon name="arrow-up-right" class="size-2.5 shrink-0" />
-                <span class="sr-only">{{ $title }} di {{ $company }}</span>
-            </a>
-        @else
-            {{-- SEMENTARA: halaman Detail Lowongan belum dibuat. --}}
-            <span aria-disabled="true" title="Halaman ini belum tersedia" class="inline-flex cursor-not-allowed items-center gap-1 text-14 font-bold whitespace-nowrap text-muted">
-                Lihat detail <x-icon name="arrow-up-right" class="size-2.5 shrink-0" />
-            </span>
-        @endif
+        <a href="{{ $href }}" class="-my-3 inline-flex items-center gap-1 rounded-8 py-3 text-14 font-bold whitespace-nowrap text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
+            Lihat detail <x-icon name="arrow-up-right" class="size-2.5 shrink-0" />
+            <span class="sr-only">{{ $title }} di {{ $company }}</span>
+        </a>
     </div>
 </article>

@@ -37,6 +37,9 @@ Route::middleware('guest')->group(function () {
         ->whereIn('role', User::ROLES)->name('register.role');
 });
 
+// Pusat bantuan: tanya-jawab singkat untuk mahasiswa & perusahaan yang sudah masuk.
+Route::view('/pusat-bantuan', 'bantuan')->middleware('auth')->name('bantuan');
+
 Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
     Route::get('/dashboard', MahasiswaDashboardController::class)->name('dashboard');
 

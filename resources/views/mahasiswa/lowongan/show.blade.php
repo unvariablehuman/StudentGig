@@ -11,7 +11,6 @@
 @php
     [$salaryAmount, $salaryPeriod] = array_pad(explode(' / ', (string) $job->salaryLabel()), 2, null);
     $compensationNote = collect([$salaryPeriod ? 'per '.$salaryPeriod : null, $job->hours_per_week])->filter()->implode(' · ');
-    $companyProfileUrl = Route::has('perusahaan.publik') ? route('perusahaan.publik', $job->company) : null;
     $posted = str_replace(' yang lalu', ' lalu', $job->created_at->diffForHumans());
 @endphp
 
@@ -118,16 +117,9 @@
                     </dl>
                 @endif
 
-                @if ($companyProfileUrl)
-                    <a href="{{ $companyProfileUrl }}" class="inline-flex items-center gap-1.5 self-start rounded-8 py-3 text-14 font-bold text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
-                        Lihat profil perusahaan <x-icon name="arrow-right" class="h-2.5 w-3 shrink-0" />
-                    </a>
-                @else
-                    {{-- SEMENTARA: halaman profil perusahaan untuk mahasiswa belum dibuat. --}}
-                    <span aria-disabled="true" title="Halaman ini belum tersedia" class="inline-flex cursor-not-allowed items-center gap-1.5 self-start py-3 text-14 font-bold text-muted">
-                        Lihat profil perusahaan <x-icon name="arrow-right" class="h-2.5 w-3 shrink-0" />
-                    </span>
-                @endif
+                <a href="{{ route('perusahaan.publik', $job->company) }}" class="inline-flex items-center gap-1.5 self-start rounded-8 py-3 text-14 font-bold text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
+                    Lihat profil perusahaan <x-icon name="arrow-right" class="h-2.5 w-3 shrink-0" />
+                </a>
             </section>
         </div>
     </div>

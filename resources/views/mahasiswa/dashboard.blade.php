@@ -7,12 +7,7 @@
 @section('title', 'Dashboard')
 
 @php
-    // Tujuan tombol; nonaktif sampai halamannya dibuat.
-    $route = fn (string $name) => Route::has($name) ? route($name) : null;
-    $cariLowongan = $route('lowongan.index');
-    $lihatProfil = $route('mahasiswa.profil');
-    $editProfil = $route('mahasiswa.profil.edit');
-    $semuaLamaran = $route('mahasiswa.lamaran');
+    $cariLowongan = route('lowongan.index');
 
     $firstName = strtok(auth()->user()->name, ' ');
     $profileComplete = $profileCompleteness >= 100;
@@ -29,7 +24,7 @@
                 <h1 class="text-24 font-extrabold text-ink md:text-30">Halo, {{ $firstName }}!</h1>
                 <p class="text-15 text-muted">Siap mengambil langkah baru untuk kariermu?</p>
             </div>
-            <x-button variant="secondary" :href="$cariLowongan ?? '#'" :disabled="! $cariLowongan" class="w-full sm:w-auto">
+            <x-button variant="secondary" :href="$cariLowongan" class="w-full sm:w-auto">
                 Cari peluang baru
                 <x-icon name="arrow-up-right" class="size-2.5 shrink-0" />
             </x-button>
@@ -69,11 +64,11 @@
             </div>
 
             @if ($profileComplete)
-                <x-button variant="secondary" :href="$lihatProfil ?? '#'" :disabled="! $lihatProfil" class="w-full shrink-0 lg:w-auto">
+                <x-button variant="secondary" :href="route('mahasiswa.profil')" class="w-full shrink-0 lg:w-auto">
                     Lihat profil
                 </x-button>
             @else
-                <x-button variant="primary" :href="$editProfil ?? '#'" :disabled="! $editProfil" class="w-full shrink-0 lg:w-auto">
+                <x-button variant="primary" :href="route('mahasiswa.profil.edit')" class="w-full shrink-0 lg:w-auto">
                     Lengkapi profil
                 </x-button>
             @endif
@@ -86,16 +81,9 @@
                 <div class="flex flex-wrap items-center justify-between gap-x-4">
                     <h2 class="text-20 font-bold text-ink">Lamaran terbaru</h2>
                     @if ($recentApplications->isNotEmpty())
-                        @if ($semuaLamaran)
-                            <a href="{{ $semuaLamaran }}" class="inline-flex items-center gap-1.5 rounded-8 py-3 text-14 font-bold whitespace-nowrap text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
-                                Lihat semua lamaran <x-icon name="arrow-right" class="h-2.5 w-3 shrink-0" />
-                            </a>
-                        @else
-                            {{-- SEMENTARA: halaman Lamaran saya belum dibuat. --}}
-                            <span aria-disabled="true" title="Halaman ini belum tersedia" class="inline-flex cursor-not-allowed items-center gap-1.5 py-3 text-14 font-bold whitespace-nowrap text-muted">
-                                Lihat semua lamaran <x-icon name="arrow-right" class="h-2.5 w-3 shrink-0" />
-                            </span>
-                        @endif
+                        <a href="{{ route('mahasiswa.lamaran') }}" class="inline-flex items-center gap-1.5 rounded-8 py-3 text-14 font-bold whitespace-nowrap text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
+                            Lihat semua lamaran <x-icon name="arrow-right" class="h-2.5 w-3 shrink-0" />
+                        </a>
                     @endif
                 </div>
 
@@ -136,7 +124,7 @@
                 <p class="text-12 font-bold tracking-wide text-dark uppercase">Catatan karier</p>
                 <p class="text-20 font-bold text-ink md:text-24">Pengalaman pertama dimulai dari keberanian.</p>
                 <p class="text-15 text-muted">Portofolio kecil pun bisa bercerita besar.</p>
-                <x-button variant="outline" :href="$cariLowongan ?? '#'" :disabled="! $cariLowongan" class="mt-2 w-full">
+                <x-button variant="outline" :href="$cariLowongan" class="mt-2 w-full">
                     Jelajahi peluang
                     <x-icon name="arrow-up-right" class="size-2.5 shrink-0" />
                 </x-button>

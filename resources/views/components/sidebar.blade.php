@@ -10,8 +10,6 @@
 @props(['role' => 'mahasiswa', 'active' => 'dashboard', 'name' => null, 'initials' => null])
 
 @php
-    $link = fn (string $route) => \Illuminate\Support\Facades\Route::has($route) ? route($route) : '#';
-
     $config = [
         'mahasiswa' => [
             'label' => 'Ruang mahasiswa',
@@ -41,13 +39,23 @@
             'support' => [
                 'title' => 'Talenta muda, ide baru.',
                 'text' => 'Temukan mahasiswa yang tepat untuk tim kamu.',
-                'cta' => 'Cari kandidat',
-                'route' => 'perusahaan.pelamar.index',
+                'cta' => 'Buat lowongan',
+                'route' => 'perusahaan.lowongan.create',
             ],
         ],
     ][$role] ?? null;
 
     $user = auth()->user();
+
+    // Mahasiswa dengan profil lengkap: ajakan "Lengkapi profil" diganti "Cari lowongan".
+    if ($role === 'mahasiswa' && $user?->role === 'mahasiswa' && $user->profileCompleteness() >= 100) {
+        $config['support'] = [
+            'title' => 'Profilmu sudah lengkap.',
+            'text' => 'Saatnya cari peluang yang cocok dengan jadwal kuliahmu.',
+            'cta' => 'Cari lowongan',
+            'route' => 'lowongan.index',
+        ];
+    }
     $name = $name ?? $user?->name ?? '';
     $initials = $initials ?? collect(explode(' ', $name))->filter()->take(2)
         ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
@@ -63,7 +71,7 @@
     aria-label="Navigasi {{ $config['label'] }}"
 >
     <div class="flex items-center justify-between">
-        <x-brand-logo :href="$link($role.'.dashboard')" />
+        <x-brand-logo :href="route($role.'.dashboard')" />
         <button
             type="button"
             class="inline-flex h-11 items-center rounded-12 px-3 text-14 font-bold text-ink hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark lg:hidden"
@@ -75,23 +83,16 @@
     <nav class="flex flex-col gap-2">
         <p class="text-12 font-bold tracking-wide text-muted uppercase lg:text-11">{{ $config['label'] }}</p>
         @foreach ($config['items'] as $key => [$label, $route])
-            @if (\Illuminate\Support\Facades\Route::has($route))
-                <a
-                    href="{{ route($route) }}"
-                    @if ($key === $active) aria-current="page" @endif
-                    @class([
-                        'flex h-12 items-center rounded-12 px-4 text-14 font-semibold text-ink',
-                        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark',
-                        'bg-aqua' => $key === $active,
-                        'hover:bg-soft active:bg-line' => $key !== $active,
-                    ])
-                >{{ $label }}</a>
-            @else
-                {{-- SEMENTARA: halaman belum dibuat, menu tampil nonaktif (bukan link ke #). --}}
-                <span aria-disabled="true" title="Halaman ini belum tersedia" class="flex h-12 cursor-not-allowed items-center rounded-12 px-4 text-14 font-semibold text-muted">
-                    {{ $label }}
-                </span>
-            @endif
+            <a
+                href="{{ route($route) }}"
+                @if ($key === $active) aria-current="page" @endif
+                @class([
+                    'flex h-12 items-center rounded-12 px-4 text-14 font-semibold text-ink',
+                    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark',
+                    'bg-aqua' => $key === $active,
+                    'hover:bg-soft active:bg-line' => $key !== $active,
+                ])
+            >{{ $label }}</a>
         @endforeach
     </nav>
 
@@ -101,8 +102,7 @@
         <p class="text-13 text-muted">{{ $config['support']['text'] }}</p>
         <x-button
             variant="secondary"
-            :href="$link($config['support']['route'])"
-            :disabled="! \Illuminate\Support\Facades\Route::has($config['support']['route'])"
+            :href="route($config['support']['route'])"
             class="w-full"
         >
             {{ $config['support']['cta'] }}
@@ -118,12 +118,10 @@
     </div>
 
     {{-- Logout di bagian bawah sidebar (desktop & drawer mobile) --}}
-    @if (\Illuminate\Support\Facades\Route::has('logout'))
-        <form method="POST" action="{{ route('logout') }}" class="mt-auto">
-            @csrf
-            <button type="submit" class="flex h-12 w-full items-center rounded-12 px-4 text-14 font-semibold text-ink hover:bg-soft active:bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
-                Keluar
-            </button>
-        </form>
-    @endif
+    <form method="POST" action="{{ route('logout') }}" class="mt-auto">
+        @csrf
+        <button type="submit" class="flex h-12 w-full items-center rounded-12 px-4 text-14 font-semibold text-ink hover:bg-soft active:bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
+            Keluar
+        </button>
+    </form>
 </aside>

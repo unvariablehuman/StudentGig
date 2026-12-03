@@ -129,7 +129,7 @@
                                 :tags="[$job->typeLabel(), $job->workModeLabel()]"
                                 :salary="$job->salaryLabel()"
                                 :posted="str_replace(' yang lalu', ' lalu', $job->created_at->diffForHumans())"
-                                :href="Route::has('lowongan.show') ? route('lowongan.show', $job) : null"
+                                :href="route('lowongan.show', $job)"
                             />
                         @endforeach
                     </div>

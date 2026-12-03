@@ -14,7 +14,11 @@
         Workspace / {{ $role === 'perusahaan' ? 'Perusahaan' : 'Mahasiswa' }}
     </p>
 
-    <a href="#" class="ml-auto hidden rounded-8 py-3 text-13 font-medium text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark sm:inline-flex">
+    <a
+        href="{{ route('bantuan') }}"
+        @if (request()->routeIs('bantuan')) aria-current="page" @endif
+        class="ml-auto inline-flex min-h-11 items-center rounded-8 text-13 font-medium text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark aria-[current=page]:font-bold aria-[current=page]:text-dark"
+    >
         Pusat bantuan
     </a>
 </header>

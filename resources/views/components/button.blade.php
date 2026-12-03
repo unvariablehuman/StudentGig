@@ -35,7 +35,8 @@
 @endphp
 
 @if ($href)
-    <a href="{{ $disabled ? '#' : $href }}" @if ($disabled) aria-disabled="true" tabindex="-1" @endif {{ $attributes->class($classes) }}>
+    {{-- Link nonaktif dirender tanpa href: tidak bisa diklik maupun difokus. --}}
+    <a @if ($disabled) role="link" aria-disabled="true" @else href="{{ $href }}" @endif {{ $attributes->class($classes) }}>
         {{ $slot }}
     </a>
 @else
