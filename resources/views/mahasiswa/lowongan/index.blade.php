@@ -125,6 +125,7 @@
                                 compact
                                 :title="$job->title"
                                 :company="$job->company->name"
+                                :logo="$job->company->perusahaanProfile?->logoUrl()"
                                 :location="$job->location.' · '.$job->workModeLabel()"
                                 :tags="[$job->typeLabel(), $job->workModeLabel()]"
                                 :salary="$job->salaryLabel()"

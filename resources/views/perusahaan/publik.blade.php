@@ -28,6 +28,7 @@
                                 compact
                                 :title="$job->title"
                                 :company="$company->name"
+                                :logo="$company->perusahaanProfile?->logoUrl()"
                                 :location="$job->location.' · '.$job->workModeLabel()"
                                 :tags="[$job->typeLabel(), $job->workModeLabel()]"
                                 :salary="$job->salaryLabel()"

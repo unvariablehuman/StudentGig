@@ -28,7 +28,7 @@ class LowonganController extends Controller
         ]);
 
         $jobs = JobPosting::query()
-            ->with('company')
+            ->with('company.perusahaanProfile')
             ->where('status', 'dibuka')
             ->when($filters['q'] ?? null, function ($query, string $q) {
                 $query->where(fn ($inner) => $inner

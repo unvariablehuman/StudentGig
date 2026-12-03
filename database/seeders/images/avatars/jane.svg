@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Avatar ilustrasi Jane">
+  <rect width="96" height="96" fill="#80cbc4"/>
+  <path d="M29 42c0-14 8.5-22 19-22s19 8 19 22v26H29z" fill="#163d3a"/>
+  <path d="M18 96c0-17 13.4-28 30-28s30 11 30 28z" fill="#246a61"/>
+  <rect x="42" y="56" width="12" height="14" rx="5" fill="#fbf8ef"/>
+  <circle cx="48" cy="42" r="17" fill="#fbf8ef"/>
+  <path d="M31 40c2-11 9-16 17-16s15 5 17 16c-9-1-16-5-19-10-3 5-8 9-15 10z" fill="#163d3a"/>
+  <circle cx="42" cy="44" r="2" fill="#163d3a"/>
+  <circle cx="54" cy="44" r="2" fill="#163d3a"/>
+  <path d="M43.5 50.5q4.5 3.5 9 0" fill="none" stroke="#163d3a" stroke-width="2" stroke-linecap="round"/>
+</svg>

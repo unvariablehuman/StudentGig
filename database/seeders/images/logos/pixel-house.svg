@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Logo Pixel House">
+  <rect width="96" height="96" fill="#eef7f4"/>
+  <rect x="26" y="26" width="20" height="20" rx="4" fill="#163d3a"/>
+  <rect x="50" y="26" width="20" height="20" rx="4" fill="#80cbc4"/>
+  <rect x="26" y="50" width="20" height="20" rx="4" fill="#ffb433"/>
+  <rect x="50" y="50" width="20" height="20" rx="4" fill="#246a61"/>
+</svg>

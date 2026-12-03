@@ -6,6 +6,7 @@
     - title, company, location, salary, posted (mis. "2 hari lalu")
     - href     : URL Detail Lowongan
     - tags     : array label badge (mis. ['Part-time', 'Remote'])
+    - logo     : URL logo perusahaan (opsional); tanpa logo → monogram
     - monogram : huruf di kotak aqua, default huruf pertama nama perusahaan
 --}}
 @props([
@@ -16,6 +17,7 @@
     'posted' => null,
     'href',
     'tags' => [],
+    'logo' => null,
     'monogram' => null,
     'compact' => false,
 ])
@@ -26,9 +28,13 @@
     'gap-3 p-6' => ! $compact,
 ]) }}>
     <div class="flex items-center gap-3">
-        <span class="flex size-10 shrink-0 items-center justify-center rounded-12 bg-aqua text-20 font-extrabold text-ink" aria-hidden="true">
-            {{ $monogram ?? mb_strtoupper(mb_substr($company, 0, 1)) }}
-        </span>
+        @if ($logo)
+            <img src="{{ $logo }}" alt="" class="size-10 shrink-0 rounded-12 bg-white object-contain">
+        @else
+            <span class="flex size-10 shrink-0 items-center justify-center rounded-12 bg-aqua text-20 font-extrabold text-ink" aria-hidden="true">
+                {{ $monogram ?? mb_strtoupper(mb_substr($company, 0, 1)) }}
+            </span>
+        @endif
         <div class="min-w-0">
             <p class="truncate text-14 font-bold text-ink">{{ $company }}</p>
             @if ($location)

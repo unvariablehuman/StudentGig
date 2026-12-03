@@ -6,6 +6,7 @@ use App\Models\JobPosting;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
 {
@@ -32,6 +33,7 @@ class DatabaseSeeder extends Seeder
             'city' => 'Jakarta, Indonesia',
             'bio' => 'Saya suka mengubah ide menjadi pengalaman digital yang sederhana, menarik, dan mudah digunakan. Tertarik pada UI/UX dan desain produk.',
             'portfolio_url' => 'https://behance.net/janedoe',
+            'photo_path' => $this->demoImage('avatars/jane.svg', 'foto-profil/demo-jane.svg'),
         ]);
 
         foreach (['Figma', 'UI/UX Design', 'UX Research', 'Prototyping', 'Adobe Illustrator'] as $skill) {
@@ -107,6 +109,7 @@ class DatabaseSeeder extends Seeder
                 'address' => 'Jl. Merdeka No. '.(10 + strlen($companyName)).', '.$city,
                 'nib' => $company->perusahaanProfile?->nib ?? fake()->numerify('#############'),
                 'phone' => $company->perusahaanProfile?->phone ?? fake()->numerify('08##########'),
+                'logo_path' => $this->demoImage('logos/'.str($companyName)->slug().'.svg', 'logo-perusahaan/demo-'.str($companyName)->slug().'.svg'),
             ]);
 
             $detail = $title === 'Junior UI/UX Designer'
@@ -128,7 +131,7 @@ class DatabaseSeeder extends Seeder
             $job->save();
         }
 
-        // Profil lengkap Kreasi Studio (Figma Profil Perusahaan 11:112). Logo sengaja kosong → logo inisial.
+        // Profil lengkap Kreasi Studio (Figma Profil Perusahaan 11:112). Logo dari gambar demo di atas.
         User::firstWhere('email', 'hr@kreasi.test')->perusahaanProfile()->update([
             'industry' => 'Desain & teknologi',
             'team_size' => '11-50',
@@ -169,8 +172,10 @@ class DatabaseSeeder extends Seeder
         ];
         foreach ($candidates as [$name, $email, $major, $university, $semester, $city, $phone, $status, $date, $skills]) {
             $student = User::firstWhere('email', $email) ?? User::factory()->mahasiswa()->create(['name' => $name, 'email' => $email]);
+            $slug = strtok($email, '@');
             $student->mahasiswaProfile()->updateOrCreate([], [
                 'phone' => $phone, 'major' => $major, 'university' => $university, 'semester' => $semester, 'city' => $city,
+                'photo_path' => $this->demoImage("avatars/{$slug}.svg", "foto-profil/demo-{$slug}.svg"),
             ]);
             foreach ($skills as $skill) {
                 $student->skills()->firstOrCreate(['name' => $skill]);
@@ -181,5 +186,22 @@ class DatabaseSeeder extends Seeder
             $application->created_at = $date;
             $application->save();
         }
+    }
+
+    /**
+     * Salin gambar demo (SVG buatan sendiri, database/seeders/images) ke disk public dengan nama tetap,
+     * jadi seeder bisa dijalankan ulang tanpa file ganda. Kalau file sumber tidak ada → null (tampil inisial).
+     * SVG hanya dipakai untuk data demo; upload pengguna tetap dibatasi jpg/png/webp.
+     */
+    private function demoImage(string $source, string $target): ?string
+    {
+        $path = database_path('seeders/images/'.$source);
+        if (! is_file($path)) {
+            return null;
+        }
+
+        Storage::disk('public')->put($target, file_get_contents($path));
+
+        return $target;
     }
 }
