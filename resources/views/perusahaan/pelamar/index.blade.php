@@ -1,5 +1,5 @@
 {{--
-    Kelola Pelamar — acuan Figma 11:115, disederhanakan sesuai "Prinsip desain" di CLAUDE.md:
+    Kelola Pelamar — acuan Figma 11:115, disederhanakan sesuai prinsip desain proyek:
     satu daftar pelamar (tanpa panel kandidat terpilih di kanan; detailnya di Profil Pelamar),
     filter status berupa tab dengan jumlah, ubah status langsung dari tiap baris.
 --}}

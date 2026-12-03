@@ -1,5 +1,5 @@
 {{--
-    Dashboard Mahasiswa — acuan Figma 11:110, dirapikan sesuai "Prinsip desain" di CLAUDE.md:
+    Dashboard Mahasiswa — acuan Figma 11:110, dirapikan sesuai prinsip desain proyek:
     tanpa scroll di dalam kartu, tinggi mengikuti isi, teks isi 15–16px, satu fokus per bagian.
 --}}
 @extends('layouts.dashboard', ['role' => 'mahasiswa', 'active' => 'dashboard'])

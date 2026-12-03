@@ -1,5 +1,5 @@
 {{--
-    Dashboard HR — acuan Figma 11:113, dirapikan sesuai "Prinsip desain" di CLAUDE.md:
+    Dashboard HR — acuan Figma 11:113, dirapikan sesuai prinsip desain proyek:
     statistik dari data asli, pelamar terbaru bergaya tabel (sama dengan Dashboard mahasiswa),
     lowongan aktif singkat di samping. Perusahaan baru (belum punya lowongan) melihat dua langkah awal.
 --}}

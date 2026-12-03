@@ -1,5 +1,5 @@
 {{--
-    Detail Lowongan — acuan Figma 11:109, mengikuti "Prinsip desain" di CLAUDE.md.
+    Detail Lowongan — acuan Figma 11:109, mengikuti prinsip desain proyek.
     Satu blok gelap saja (kartu Lamar & hubungi). Kontak langsung ke perusahaan lewat wa.me / mailto
     (tidak ada chat internal). Info perusahaan singkat untuk kredibilitas.
     Urutan di HP: ringkasan → lamar & hubungi → deskripsi → perusahaan.
