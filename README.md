@@ -1,5 +1,9 @@
 # StudentGig
 
+**Demo:** https://studentgig-kelompok2.azurewebsites.net
+
+> Situs demo memakai paket gratis Azure. Setelah lama tidak dikunjungi, server tidur, jadi kunjungan pertama bisa butuh sekitar 30 detik. Akun untuk mencoba ada di bagian [Akun Demo](#akun-demo).
+
 StudentGig adalah web lowongan kerja yang mempertemukan mahasiswa dengan pekerjaan part-time dan freelance dari perusahaan, UMKM, dan startup. Mahasiswa bisa mencari lowongan yang cocok dengan jadwal kuliah, melamar, dan memantau status lamarannya. Perusahaan bisa membuka lowongan, meninjau pelamar, lalu menghubungi kandidat langsung lewat WhatsApp atau email.
 
 Proyek ini dibuat untuk mata kuliah Web Programming (COMP6821001) di Universitas Bina Nusantara.
