@@ -12,7 +12,7 @@
 
 @section('form')
     <div class="flex flex-col gap-3">
-        <x-badge class="self-start uppercase">{{ $company ? 'Perusahaan' : 'Mahasiswa' }}</x-badge>
+        <x-badge tone="surface" class="self-start uppercase">{{ $company ? 'Perusahaan' : 'Mahasiswa' }}</x-badge>
         <h1 class="text-24 font-extrabold text-ink md:text-30">
             {{ $company ? 'Kenalkan perusahaanmu.' : 'Mulai langkah barumu.' }}
         </h1>

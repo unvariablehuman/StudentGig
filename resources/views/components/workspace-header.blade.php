@@ -8,7 +8,7 @@
 <header {{ $attributes->class('flex h-22 shrink-0 items-center gap-4 bg-white px-5 md:px-8') }}>
     <x-menu-button controls="sidebar" class="-ml-3 lg:hidden" />
 
-    <x-brand-logo size="small" class="lg:hidden" />
+    <x-brand-logo size="small" :href="route('beranda')" aria-label="StudentGig, ke Beranda" class="min-h-11 lg:hidden" />
 
     <p class="hidden text-13 font-medium text-muted lg:block">
         Workspace / {{ $role === 'perusahaan' ? 'Perusahaan' : 'Mahasiswa' }}

@@ -22,7 +22,7 @@
         'primary' => 'bg-amber text-ink hover:bg-amber/85 active:bg-amber/70',
         'secondary' => 'bg-ink text-white hover:bg-dark active:bg-dark/90',
         'outline' => 'border border-line bg-white text-ink hover:bg-soft active:bg-line',
-        'ghost' => 'text-ink hover:bg-soft active:bg-line',
+        'ghost' => 'text-ink hover:bg-ink/5 active:bg-ink/10',
     ];
 
     $classes = implode(' ', [

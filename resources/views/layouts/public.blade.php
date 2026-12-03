@@ -1,5 +1,5 @@
 {{--
-    Layout halaman publik / auth / pencarian (navbar atas, background cream).
+    Layout halaman publik / auth (navbar atas, latar soft seperti dashboard).
     Dipakai oleh: Beranda, Pilih Peran, Masuk, Cari Lowongan, Detail Lowongan.
 
     Section:
@@ -8,6 +8,8 @@
     - footer  : opsional, hanya Beranda (<x-footer />)
 --}}
 @extends('layouts.base')
+
+@section('body-class', 'bg-soft')
 
 @section('body')
     <div class="flex min-h-screen flex-col">

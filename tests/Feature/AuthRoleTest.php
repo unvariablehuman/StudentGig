@@ -89,7 +89,7 @@ class AuthRoleTest extends TestCase
 
     public function test_beranda_tampil(): void
     {
-        $this->get('/')->assertOk()->assertSee('StudentGig')->assertSee('Masuk / Daftar');
+        $this->get('/')->assertOk()->assertSee('StudentGig')->assertSee('Sudah punya akun?');
     }
 
     public function test_beranda_mengarah_ke_pilih_peran(): void

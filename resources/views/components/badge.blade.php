@@ -7,6 +7,7 @@
     - 'mint'    : mint + ink    (status lamaran "Wawancara")                                     6,39
     - 'aqua'    : aqua + ink    (status lamaran "Diterima")                                      9,06
     - 'closed'  : line + ink    (status lowongan "Ditutup", status lamaran "Tidak lanjut")       9,60
+    - 'surface' : white + dark  (label peran di atas latar soft, mis. halaman Masuk/Daftar)       6,35
 --}}
 @props(['tone' => 'default'])
 
@@ -18,6 +19,7 @@
         'mint' => 'bg-mint text-ink',
         'aqua' => 'bg-aqua text-ink',
         'closed' => 'bg-line text-ink',
+        'surface' => 'bg-white text-dark',
         default => 'bg-soft text-dark',
     },
 ]) }}>{{ $slot }}</span>

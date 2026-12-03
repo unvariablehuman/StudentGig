@@ -71,7 +71,7 @@
     aria-label="Navigasi {{ $config['label'] }}"
 >
     <div class="flex items-center justify-between">
-        <x-brand-logo :href="route($role.'.dashboard')" />
+        <x-brand-logo :href="route('beranda')" aria-label="StudentGig, ke Beranda" />
         <button
             type="button"
             class="inline-flex h-11 items-center rounded-12 px-3 text-14 font-bold text-ink hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark lg:hidden"

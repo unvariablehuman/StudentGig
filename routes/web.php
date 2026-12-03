@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\Mahasiswa\DashboardController as MahasiswaDashboardController;
 use App\Http\Controllers\Mahasiswa\ExperienceController;
 use App\Http\Controllers\Mahasiswa\LamaranController;
@@ -17,7 +18,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'beranda')->name('beranda');
+// Beranda terbuka untuk tamu dan user yang sudah login (tombol "Buka dashboard").
+Route::get('/', BerandaController::class)->name('beranda');
 
 /*
 | Autentikasi bawaan laravel/ui (login, register, logout).

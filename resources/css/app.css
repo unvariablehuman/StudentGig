@@ -94,3 +94,37 @@
     --inset-shadow-*: initial;
     --drop-shadow-*: initial;
 }
+
+/*
+ * Pola grid tipis di latar hero Beranda, seperti tabel jadwal kuliah.
+ * Garis warna line setiap 44px, memudar ke bawah lewat mask. CSS saja, tanpa gambar dan animasi.
+ * Pakai: class="hero-grid" pada pembungkus hero (konten di dalamnya tetap di atas pola).
+ */
+@layer components {
+    .hero-grid {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .hero-grid::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+            linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+        background-size: 44px 44px;
+        background-position: center top;
+        mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 90%);
+        opacity: 0.8;
+    }
+
+    /* HP: lebih tipis supaya teks tetap tenang. */
+    @media (max-width: 767px) {
+        .hero-grid::before {
+            opacity: 0.45;
+        }
+    }
+}

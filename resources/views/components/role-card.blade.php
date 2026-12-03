@@ -1,6 +1,6 @@
 {{--
     Figma: Role card / Mahasiswa (70:713) & / Perusahaan (70:738).
-    Default transparan; saat hover (atau fokus keyboard di dalamnya) terisi warna:
+    Default putih (Figma: transparan; diubah karena latar halaman publik kini soft); saat hover (atau fokus keyboard di dalamnya) terisi warna:
     mahasiswa = aqua, perusahaan = mint (+ border line). Transisi 180ms ease-out seperti Figma.
     Teks muted/dark berubah ke ink saat terisi supaya tetap lolos WCAG AA (bukan dari Figma).
 
@@ -13,7 +13,7 @@
 @endphp
 
 <article @class([
-    'group flex flex-col gap-4 rounded-16 border border-line p-6 transition-colors duration-180 ease-out motion-reduce:transition-none md:p-8',
+    'group flex flex-col gap-4 rounded-16 border border-line bg-white p-6 transition-colors duration-180 ease-out motion-reduce:transition-none md:p-8',
     'hover:bg-aqua focus-within:bg-aqua' => ! $company,
     'hover:bg-mint focus-within:bg-mint' => $company,
 ])>

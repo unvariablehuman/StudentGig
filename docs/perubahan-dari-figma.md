@@ -53,10 +53,16 @@ Urutan: Terkirim → Ditinjau → Shortlist → Wawancara → Diterima / Tidak l
 
 | Elemen | Figma | Aplikasi | Alasan |
 |---|---|---|---|
+| Latar halaman publik (Beranda, Pilih Peran, Masuk/Daftar, halaman error) | Cream | Soft | Lebih segar dengan warna teal dan konsisten dengan dashboard; kontras teks tetap AA (muted 4,70:1, dark 5,82:1, ink 10,92:1) |
+| Navbar publik | Blok putih | Ikut latar halaman dengan garis bawah line | Blok putih di atas latar lain terlihat seperti sambungan |
+| Kartu peran (Pilih Peran) | Transparan, terisi aqua/mint saat hover | Putih, terisi aqua/mint saat hover | Kartu tetap putih di atas latar soft |
+| Tombol ghost & Menu | Hover soft | Hover ink 5%, aktif ink 10% | Hover tetap terlihat di latar putih maupun soft |
+| Hero Beranda | Polos | Pola grid tipis (garis line, 44px) yang memudar ke bawah | Mengingatkan pada tabel jadwal kuliah; CSS saja, lebih tipis di HP |
+| Warna kulit ilustrasi hero | (tidak ada di Figma) | `#f1cdb3`, satu-satunya warna di luar token | Pengecualian khusus ilustrasi: kulit berwarna token (aqua) terlihat tidak wajar; warna ini tidak dipakai di elemen UI |
 | Header dashboard | "Pusat bantuan" + "Notifikasi •" | "Notifikasi" dihapus | Fitur notifikasi di luar cakupan |
 | Dropdown | Teks "… ⌄" | Komponen pill dengan border line dan chevron yang berputar saat dibuka | Terlihat bisa diklik; bisa dipakai dengan keyboard |
 | Ikon | Campuran karakter (↗, ←, ⌕) | SVG bergaya garis (stroke 1,75, ujung membulat) | Konsisten dan tajam di semua ukuran |
-| Footer | Tidak ada | Satu baris (logo kecil + © 2026 StudentGig), hanya di Beranda | Minimalis; dashboard tanpa footer |
+| Footer | Tidak ada | Satu baris (logo kecil + © 2026 StudentGig) dengan garis atas line, hanya di Beranda | Minimalis; dashboard tanpa footer |
 | Tombol Keluar | Tidak ada | Di bawah sidebar semua dashboard | Logout wajib ada |
 | Navigasi mobile | Tidak ada frame mobile | Tombol "Menu" (ikon garis tiga) membuka panel/drawer | Versi mobile dibuat sendiri |
 | Tab filter | Badge kecil | Pill dengan jumlah di dalamnya | Area sentuh minimal 44px |
@@ -66,6 +72,20 @@ Urutan: Terkirim → Ditinjau → Shortlist → Wawancara → Diterima / Tidak l
 ---
 
 ## 4. Per halaman
+
+### Beranda (1:2)
+
+- Figma hanya berisi logo besar dan tombol "Masuk / Daftar" dengan efek *mint spotlight*. Beranda dikembangkan menjadi landing page singkat dengan isi dari database:
+  - judul, dua tombol peran ("Saya mahasiswa" dan "Saya perusahaan", ke halaman daftar per peran), dan link "Sudah punya akun? Masuk";
+  - angka lowongan dibuka dan perusahaan bergabung, di bawah tombol;
+  - ilustrasi di sisi kanan hero (unDraw "Working remotely", warnanya diganti ke token; sumber dan lisensi di `docs/kredit-aset.md`);
+  - 3 lowongan dibuka terbaru, section "Untuk mahasiswa" dan "Untuk perusahaan", cara kerja 3 langkah, dan satu baris tentang SDG 8.
+- Efek *mint spotlight* tidak dipakai lagi di Beranda karena halaman kini berisi banyak konten; efek ini tetap ada di panel halaman Masuk / Daftar.
+- Kartu lowongan memakai komponen job card yang sama. Tamu diarahkan ke halaman masuk mahasiswa, mahasiswa yang sudah masuk langsung ke detail lowongan, dan perusahaan ke dashboard-nya. Di tablet (2 kolom) hanya 2 kartu yang tampil supaya tidak ada kartu sendirian di baris kedua.
+- Satu-satunya blok berwarna adalah "Cara kerja" (aqua dengan kartu putih), pola yang sama dengan kartu langkah di Dashboard HR.
+- Kalau belum ada lowongan dibuka, bagian lowongan dan angkanya disembunyikan.
+- Beranda bisa dibuka saat sudah masuk: tombol peran diganti tombol "Buka dashboard". Logo di sidebar dan di header dashboard (HP) mengarah ke Beranda.
+- Ilustrasi disembunyikan di HP supaya hero tidak terlalu panjang; di tablet tampil di bawah teks, mulai 1024px di sisi kanan.
 
 ### Pilih Peran (11:105)
 - Teks eyebrow kartu peran diganti ke bahasa Indonesia (lihat tabel di atas).
