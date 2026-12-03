@@ -11,6 +11,8 @@ Deploy berjalan otomatis lewat GitHub Actions setiap ada push ke branch `main` (
 
 > Semua resource dibuat di **satu resource group** (misalnya `rg-studentgig`) dan di **region yang sama**, supaya mudah dipantau dan dihapus setelah penilaian.
 
+> **Region yang diizinkan.** Langganan Azure for Students kampus ini dibatasi policy *Allowed resource deployment regions*: hanya `eastasia`, `koreacentral`, `japaneast`, `australiaeast`, dan `indonesiacentral`. Region lain (termasuk Southeast Asia) akan ditolak. StudentGig memakai **Indonesia Central** (`indonesiacentral`); F1 Linux dan MySQL B1ms tersedia di sana. Cek daftar region yang diizinkan dengan `az policy assignment list --query "[].parameters.listOfAllowedLocations.value"`.
+
 ---
 
 ## 1. Cara kerja deploy
@@ -34,8 +36,8 @@ Foto profil dan logo yang diunggah pengguna disimpan di `/home/data/studentgig/p
    - **Subscription:** Azure for Students.
    - **Resource group:** buat baru, misalnya `rg-studentgig`.
    - **Server name:** misalnya `studentgig-db` (menjadi `studentgig-db.mysql.database.azure.com`).
-   - **Region:** pilih region yang diizinkan langganan mahasiswa (misalnya Southeast Asia). Kalau muncul error kebijakan region, coba region lain.
-   - **MySQL version:** 8.0.
+   - **Region:** **Indonesia Central** (lihat catatan region yang diizinkan di atas).
+   - **MySQL version:** **8.4** (LTS). Jangan pilih 8.0: dukungan standarnya sudah berakhir (April 2026), sehingga server 8.0 berisiko masuk *extended support* yang berbayar.
    - **Workload type:** *For development or hobby projects*.
    - **Compute + storage** → klik **Configure server**:
      - Compute tier **Burstable**, compute size **Standard_B1ms**.
@@ -65,7 +67,7 @@ Foto profil dan logo yang diunggah pengguna disimpan di `/home/data/studentgig/p
    - **Publish:** Code.
    - **Runtime stack:** PHP 8.3.
    - **Operating System:** Linux.
-   - **Region:** sama dengan database.
+   - **Region:** Indonesia Central (sama dengan database).
    - **Linux Plan:** buat baru.
    - **Pricing plan:** klik **Explore pricing plans**, lalu pilih **Free F1**. Portal sering memilih Basic atau Premium secara otomatis, jadi pastikan yang terpilih **F1**.
 3. Tab **Deployment**: **jangan** aktifkan *Continuous deployment*. Repo ini sudah punya workflow sendiri; opsi portal akan membuat file workflow tambahan di repo.
