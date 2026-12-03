@@ -25,6 +25,15 @@ class PerusahaanProfile extends Model
     }
 
     /** URL logo lewat public/storage, null → logo inisial. */
+    /**
+     * Profil dianggap lengkap kalau isian dari Edit profil yang dilihat mahasiswa sudah ada
+     * (data registrasi seperti alamat, bidang, NIB, telepon sudah wajib sejak daftar).
+     */
+    public function isComplete(): bool
+    {
+        return filled($this->description) && filled($this->city) && filled($this->team_size);
+    }
+
     public function logoUrl(): ?string
     {
         return $this->logo_path ? asset('storage/'.$this->logo_path) : null;
