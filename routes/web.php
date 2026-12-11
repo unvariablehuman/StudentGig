@@ -23,7 +23,6 @@ Route::get('/', BerandaController::class)->name('beranda');
 
 /*
 | Autentikasi bawaan laravel/ui (login, register, logout).
-| Reset password, konfirmasi password, dan verifikasi email dimatikan:
 | tidak ada di Figma dan aplikasi belum mengirim email.
 */
 Auth::routes(['reset' => false, 'confirm' => false, 'verify' => false]);

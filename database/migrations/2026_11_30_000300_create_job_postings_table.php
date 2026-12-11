@@ -6,11 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Lowongan. Nama tabel job_postings (bukan "jobs") karena "jobs" sudah dipakai antrean Laravel.
-     * Kolom detail (deskripsi, tugas, syarat, keahlian, jam kerja) ditambahkan saat halaman
-     * Buat Lowongan (Figma 11:114) dibuat.
-     */
     public function up(): void
     {
         Schema::create('job_postings', function (Blueprint $table) {
