@@ -9,10 +9,6 @@ use Illuminate\Validation\Rule;
 
 class LowonganController extends Controller
 {
-    /**
-     * Cari Lowongan (Figma 11:108): pencarian kata kunci, lokasi, filter tipe/sistem/bidang, dan urutan.
-     * Hanya lowongan berstatus "dibuka" yang tampil.
-     */
     public function index(Request $request)
     {
         $filters = $request->validate([
@@ -54,10 +50,6 @@ class LowonganController extends Controller
         return view('mahasiswa.lowongan.index', compact('jobs', 'filters', 'locations', 'activeFilterCount'));
     }
 
-    /**
-     * Detail Lowongan (Figma 11:109). Lowongan yang sudah ditutup tetap bisa dibuka (status "Ditutup"),
-     * misalnya dari riwayat lamaran, tapi tidak bisa dilamar.
-     */
     public function show(Request $request, JobPosting $jobPosting)
     {
         $jobPosting->load('company.perusahaanProfile');
@@ -68,7 +60,6 @@ class LowonganController extends Controller
         $greeting = "Halo {$jobPosting->company->name}, saya {$request->user()->name}. "
             ."Saya tertarik dengan lowongan {$jobPosting->title} di StudentGig.";
 
-        // Kontak langsung ke perusahaan (tidak ada chat internal).
         $contact = [
             'whatsapp' => $profile?->whatsappNumber() ? 'https://wa.me/'.$profile->whatsappNumber().'?text='.rawurlencode($greeting) : null,
             'email' => 'mailto:'.$jobPosting->company->email
@@ -84,10 +75,6 @@ class LowonganController extends Controller
         ]);
     }
 
-    /**
-     * Lamar lowongan. Divalidasi dengan aturan bawaan:
-     * lowongan harus berstatus "dibuka" dan mahasiswa belum pernah melamar lowongan ini.
-     */
     public function lamar(Request $request, JobPosting $jobPosting)
     {
         $request->merge(['lowongan' => $jobPosting->id]);
