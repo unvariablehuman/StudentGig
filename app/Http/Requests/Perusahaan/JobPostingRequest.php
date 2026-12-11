@@ -6,10 +6,6 @@ use App\Models\JobPosting;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/**
- * Validasi form Buat & Ubah lowongan (Figma 11:114). Otorisasi lewat JobPostingPolicy:
- * buat → create, ubah → update (hanya pemilik lowongan).
- */
 class JobPostingRequest extends FormRequest
 {
     public function authorize(): bool
@@ -41,7 +37,6 @@ class JobPostingRequest extends FormRequest
         ];
     }
 
-    /** Nama field khusus form lowongan (beberapa nama dipakai juga di form lain dengan arti berbeda). */
     public function attributes(): array
     {
         return [
