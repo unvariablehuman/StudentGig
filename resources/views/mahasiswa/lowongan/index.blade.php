@@ -1,8 +1,3 @@
-{{--
-    Figma: Cari Lowongan (11:108). Satu form GET untuk pencarian, lokasi, filter, dan urutan.
-    Memakai layout dashboard (sidebar) supaya konsisten dengan halaman mahasiswa lain;
-    di Figma halaman ini memakai navbar atas.
---}}
 @extends('layouts.dashboard', ['role' => 'mahasiswa', 'active' => 'lowongan'])
 
 @section('title', 'Cari lowongan')
@@ -19,14 +14,12 @@
 
 @section('content')
     <form method="GET" action="{{ route('lowongan.index') }}" class="w-full" data-filter-form>
-        {{-- Header --}}
         <header class="flex flex-col gap-3 rounded-24 bg-aqua p-6 md:p-8">
             <p class="text-12 font-bold tracking-wide text-dark">PELUANG BARU, LANGKAH BARU</p>
             <h1 class="text-24 font-extrabold text-ink md:text-30">Cari role yang cocok dengan kamu.</h1>
             <p class="max-w-170 text-15 text-ink">Pekerjaan fleksibel untuk skill dan jadwal kuliahmu.</p>
         </header>
 
-        {{-- Bar pencarian --}}
         <div class="mt-6 flex flex-col gap-2 rounded-16 bg-white p-2 md:flex-row md:items-center md:gap-4">
             <label class="flex min-w-0 flex-1 items-center gap-3 rounded-12 px-3 focus-within:outline-2 focus-within:outline-dark">
                 <x-icon name="search" class="size-5 shrink-0 text-dark" />
@@ -55,7 +48,6 @@
         </div>
 
         <div class="mt-8 flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
-            {{-- Filter: sidebar di desktop, panel yang dibuka tombol "Filter" di mobile/tablet --}}
             <aside id="filter-panel" class="hidden flex-col gap-2 rounded-16 bg-white p-5 lg:flex lg:w-66 lg:shrink-0" aria-label="Filter lowongan">
                 <h2 class="text-18 font-bold text-ink">Filter lowongan</h2>
 
@@ -79,7 +71,6 @@
                 @endif
             </aside>
 
-            {{-- Hasil --}}
             <section class="flex min-w-0 flex-1 flex-col gap-4" aria-live="polite">
                 <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
                     <h2 class="text-18 font-bold text-ink">{{ $jobs->total() }} peluang untuk kamu</h2>
@@ -118,7 +109,6 @@
                         @endif
                     </div>
                 @else
-                    {{-- 2 kolom di tablet (filter jadi panel), 1 kolom saat sidebar filter muncul di lg, 2 kolom lagi mulai xl --}}
                     <div class="grid gap-x-6 gap-y-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                         @foreach ($jobs as $job)
                             <x-job-card
