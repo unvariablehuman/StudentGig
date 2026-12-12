@@ -52,25 +52,25 @@
 @endphp
 
 @section('content')
-    <div class="flex max-w-200 flex-col gap-6">
-        <header class="flex flex-col gap-1">
-            <h1 class="text-24 font-extrabold text-ink md:text-30">Pusat bantuan</h1>
-            <p class="text-15 text-muted">Jawaban singkat untuk pertanyaan yang paling sering muncul.</p>
+    <div class="col-xl-10 d-flex flex-column gap-4">
+        <header class="d-flex flex-column gap-1">
+            <h1>Pusat bantuan</h1>
+            <p class="text-body-secondary">Jawaban singkat untuk pertanyaan yang paling sering muncul.</p>
         </header>
 
-        <section class="flex flex-col divide-y divide-line rounded-16 bg-white p-2" aria-label="Pertanyaan yang sering diajukan">
+        <section class="card card-body border-0 list-rows p-2" aria-label="Pertanyaan yang sering diajukan">
             @foreach ($faqs as $faq)
-                <details class="group">
-                    <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-12 px-4 py-4 hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark [&::-webkit-details-marker]:hidden">
-                        <span class="flex flex-col gap-0.5">
-                            <span class="text-13 font-semibold text-dark">{{ $faq['for'] }}</span>
-                            <span class="text-16 font-bold text-ink">{{ $faq['q'] }}</span>
+                <details>
+                    <summary class="d-flex align-items-center justify-content-between gap-3 rounded-3 px-3 py-3">
+                        <span class="d-flex flex-column gap-0">
+                            <span class="small fw-semibold text-primary">{{ $faq['for'] }}</span>
+                            <span class="fs-6 fw-bold">{{ $faq['q'] }}</span>
                         </span>
-                        <x-icon name="chevron-down" class="size-4 shrink-0 text-dark transition-transform duration-160 group-open:rotate-180 motion-reduce:transition-none" />
+                        <x-icon name="chevron-down" class="text-primary" />
                     </summary>
-                    <div class="flex max-w-170 flex-col gap-3 px-4 pt-1 pb-5">
+                    <div class="d-flex text-measure flex-column gap-3 px-3 pt-1 pb-4">
                         @foreach ($faq['a'] as $paragraph)
-                            <p class="text-15 text-ink">{{ $paragraph }}</p>
+                            <p>{{ $paragraph }}</p>
                         @endforeach
                     </div>
                 </details>

@@ -11,17 +11,17 @@
 @section('title', $company ? 'Daftar perusahaan' : 'Daftar mahasiswa')
 
 @section('form')
-    <div class="flex flex-col gap-3">
-        <x-badge tone="surface" class="self-start uppercase">{{ $company ? 'Perusahaan' : 'Mahasiswa' }}</x-badge>
-        <h1 class="text-24 font-extrabold text-ink md:text-30">
+    <div class="d-flex flex-column gap-3">
+        <x-badge tone="surface" class="align-self-start text-uppercase">{{ $company ? 'Perusahaan' : 'Mahasiswa' }}</x-badge>
+        <h1>
             {{ $company ? 'Kenalkan perusahaanmu.' : 'Mulai langkah barumu.' }}
         </h1>
-        <p class="text-15 text-muted">
+        <p class="text-body-secondary">
             {{ $company ? 'Lengkapi informasi untuk mengakses workspace perusahaan.' : 'Isi data akun mahasiswa untuk melanjutkan.' }}
         </p>
     </div>
 
-    <form method="POST" action="{{ route('register') }}" class="mt-6 flex flex-col gap-4 md:gap-5" novalidate>
+    <form method="POST" action="{{ route('register') }}" class="mt-4 d-flex flex-column gap-3" novalidate>
         @csrf
         <input type="hidden" name="role" value="{{ $role }}">
 
@@ -41,19 +41,19 @@
         <x-input name="password" type="password" label="Kata sandi" placeholder="Minimal 8 karakter" autocomplete="new-password" required />
         <x-input name="password_confirmation" type="password" label="Konfirmasi kata sandi" placeholder="Ulangi kata sandi" autocomplete="new-password" required />
 
-        <x-button type="submit" variant="secondary" class="w-full">
+        <x-button type="submit" variant="secondary" class="w-100">
             Daftar sebagai {{ $role }}
-            <x-icon name="arrow-right" class="h-2.5 w-3 shrink-0" />
+            <x-icon name="arrow-right" />
         </x-button>
     </form>
 
-    <p class="mt-4 text-15 text-muted">
+    <p class="mt-3 text-body-secondary">
         Sudah punya akun?
-        <a href="{{ route('login.role', $role) }}" class="rounded-8 py-3 font-bold text-dark underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">Masuk sebagai {{ $role }}</a>
+        <a href="{{ route('login.role', $role) }}" class="py-2 fw-bold">Masuk sebagai {{ $role }}</a>
     </p>
 
-    <x-button variant="ghost" :href="route('pilih-peran')" class="mt-2 -ml-6 self-start">
-        <x-icon name="arrow-left" class="h-2.5 w-3 shrink-0" />
+    <x-button variant="ghost" :href="route('pilih-peran')" class="mt-2 px-0 align-self-start">
+        <x-icon name="arrow-left" />
         Ganti peran
     </x-button>
 @endsection
