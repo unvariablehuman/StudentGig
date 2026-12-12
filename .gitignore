@@ -27,3 +27,11 @@ Thumbs.db
 database/*.sqlite
 .claude/
 .mcp.json
+
+# File privat: jangan pernah ikut ke GitHub
+CLAUDE.md
+.env.*
+!.env.example
+*.sqlite
+*.PublishSettings
+*.publishsettings
