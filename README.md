@@ -56,7 +56,7 @@ StudentGig tidak memiliki chat internal, payment gateway, rating, bookmark, atau
 
 - **Laravel 12** (PHP 8.2+), pola MVC
 - **Blade** dengan komponen yang dipakai ulang (`resources/views/components`)
-- **Tailwind CSS 4** lewat **Vite**
+- **Bootstrap 5** lewat **Vite**, dengan tema warna StudentGig di `resources/css/app.css`
 - **MySQL** (database `studentgig`)
 - **laravel/ui** untuk autentikasi (login dan registrasi per peran)
 
