@@ -1,3 +1,4 @@
+import 'bootstrap';
 import './bootstrap';
 
 /*
@@ -9,10 +10,10 @@ function setOpen(id, open) {
     const target = document.getElementById(id);
     if (!target) return;
 
-    target.classList.toggle('hidden', !open);
-    target.classList.toggle('flex', open);
+    target.classList.toggle('d-none', !open);
+    target.classList.toggle('d-flex', open);
     if (id === 'sidebar') {
-        document.getElementById('sidebar-overlay')?.classList.toggle('hidden', !open);
+        document.getElementById('sidebar-overlay')?.classList.toggle('d-none', !open);
     }
 
     document
@@ -28,7 +29,7 @@ document.addEventListener('click', (event) => {
     const target = document.getElementById(id);
     if (!target) return;
 
-    const isOpen = !target.classList.contains('hidden');
+    const isOpen = !target.classList.contains('d-none');
     setOpen(id, trigger.hasAttribute('data-toggle-close') ? false : !isOpen);
 });
 
@@ -90,13 +91,13 @@ function initDropdown(root) {
     };
 
     const open = () => {
-        list.classList.remove('hidden');
+        list.classList.add('show');
         button.setAttribute('aria-expanded', 'true');
         setActive(selectedIndex());
     };
 
     const close = () => {
-        list.classList.add('hidden');
+        list.classList.remove('show');
         button.setAttribute('aria-expanded', 'false');
         button.removeAttribute('aria-activedescendant');
         options.forEach((o) => o.removeAttribute('data-active'));
@@ -162,7 +163,7 @@ document.addEventListener('change', (event) => {
     if (!form) return;
 
     const isCheckbox = field.type === 'checkbox';
-    if (isCheckbox && !window.matchMedia('(min-width: 1024px)').matches) return;
+    if (isCheckbox && !window.matchMedia('(min-width: 992px)').matches) return;
 
     form.requestSubmit();
 });

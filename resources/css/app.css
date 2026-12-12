@@ -1,20 +1,7 @@
-@import 'tailwindcss';
+@import 'bootstrap/dist/css/bootstrap.min.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
-
-/* Layar pendek (mis. laptop dengan scaling Windows 125%): dipakai sidebar dashboard. */
-@custom-variant short (@media (max-height: 799px));
-
-/*
- * Design tokens StudentGig — sumber: Figma "StudentGig_WebProg" (variables + halaman asset).
- * Jangan tambah warna/ukuran di luar daftar ini tanpa cek Figma dulu.
- */
-@theme {
-    /* Palet default Tailwind dimatikan supaya hanya warna Figma yang bisa dipakai. */
-    --color-*: initial;
+/* Design tokens StudentGig — sumber: Figma "StudentGig_WebProg". Semua warna tema Bootstrap di bawah mengacu ke sini. */
+:root {
     --color-ink: #163d3a;
     --color-dark: #246a61;
     --color-mint: #80cbc4;
@@ -25,74 +12,495 @@
     /* muted digelapkan dari #647b78 (Figma) agar lolos WCAG AA: putih 5,13 · cream 4,83 · soft 4,70 */
     --color-muted: #5c726f;
     --color-line: #dfe9e5;
-    --color-white: #ffffff;
     /* danger: tambahan (tidak ada di Figma) untuk error form. Kontras: putih 5,69 · cream 5,36 · soft 5,21 */
     --color-danger: #b3402f;
+}
 
-    /* Tipografi: Plus Jakarta Sans, line-height 145%, letter-spacing 0 (sesuai Figma). */
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+:root,
+[data-bs-theme='light'] {
+    --bs-primary: var(--color-dark);
+    --bs-primary-rgb: 36, 106, 97;
+    --bs-dark: var(--color-ink);
+    --bs-dark-rgb: 22, 61, 58;
+    --bs-light: var(--color-soft);
+    --bs-light-rgb: 238, 247, 244;
+    --bs-info: var(--color-mint);
+    --bs-info-rgb: 128, 203, 196;
+    --bs-info-bg-subtle: var(--color-aqua);
+    --bs-warning: var(--color-amber);
+    --bs-warning-rgb: 255, 180, 51;
+    --bs-warning-bg-subtle: var(--color-cream);
+    --bs-secondary-bg-subtle: var(--color-line);
+    --bs-danger: var(--color-danger);
+    --bs-danger-rgb: 179, 64, 47;
+    --bs-danger-text-emphasis: var(--color-danger);
+    --bs-danger-bg-subtle: #fff;
+    --bs-danger-border-subtle: var(--color-danger);
+    --bs-success-text-emphasis: var(--color-ink);
+    --bs-success-bg-subtle: #fff;
+    --bs-success-border-subtle: var(--color-line);
 
-    --text-*: initial;
-    --text-9: 9px;
-    --text-9--line-height: 1.45;
-    --text-10: 10px;
-    --text-10--line-height: 1.45;
-    --text-11: 11px;
-    --text-11--line-height: 1.45;
-    --text-12: 12px;
-    --text-12--line-height: 1.45;
-    --text-13: 13px;
-    --text-13--line-height: 1.45;
-    --text-14: 14px;
-    --text-14--line-height: 1.45;
-    --text-15: 15px;
-    --text-15--line-height: 1.45;
-    --text-16: 16px;
-    --text-16--line-height: 1.45;
-    --text-18: 18px;
-    --text-18--line-height: 1.45;
-    --text-19: 19px;
-    --text-19--line-height: 1.45;
-    --text-20: 20px;
-    --text-20--line-height: 1.45;
-    --text-22: 22px;
-    --text-22--line-height: 1.45;
-    --text-24: 24px;
-    --text-24--line-height: 1.45;
-    --text-30: 30px;
-    --text-30--line-height: 1.45;
-    --text-32: 32px;
-    --text-32--line-height: 1.45;
-    --text-48: 48px;
-    --text-48--line-height: 1.45;
-    --text-54: 54px;
-    --text-54--line-height: 1;
+    --bs-body-font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --bs-body-font-size: 0.9375rem;
+    --bs-body-color: var(--color-ink);
+    --bs-body-color-rgb: 22, 61, 58;
+    --bs-emphasis-color: var(--color-ink);
+    --bs-emphasis-color-rgb: 22, 61, 58;
+    --bs-secondary-color: var(--color-muted);
+    --bs-secondary-color-rgb: 92, 114, 111;
+    --bs-secondary-bg: var(--color-soft);
+    --bs-border-color: var(--color-line);
+    --bs-link-color: var(--color-dark);
+    --bs-link-color-rgb: 36, 106, 97;
+    --bs-link-hover-color: var(--color-ink);
+    --bs-link-hover-color-rgb: 22, 61, 58;
 
-    /*
-     * Spacing: Figma memakai space-0/4/8/12/16/20/24/32/40/48 (px).
-     * Skala bawaan Tailwind (1 unit = 4px) sudah pas: space-4 = p-1, space-8 = p-2,
-     * space-12 = p-3, space-16 = p-4, space-20 = p-5, space-24 = p-6,
-     * space-32 = p-8, space-40 = p-10, space-48 = p-12.
-     */
+    --bs-border-radius: 0.5rem;
+    --bs-border-radius-lg: 0.75rem;
+    --bs-border-radius-xl: 1rem;
+    --bs-border-radius-xxl: 1.5rem;
+    --bs-form-invalid-color: var(--color-danger);
+    --bs-form-invalid-border-color: var(--color-danger);
+}
 
-    /*
-     * Lebar halaman: frame Figma 1512px dengan padding 64px, jadi konten 1384px.
-     * Dipakai sebagai `max-w-page` + `px-6 md:px-16` agar di layar besar tetap center.
-     */
-    --container-page: 1512px;
+/* Jarak antarblok diatur lewat gap di induknya, jadi margin bawaan teks dimatikan. */
+:is(h1, h2, h3, p, ul, ol, dl, dd, legend),
+:is(.h1, .h2, .h5, .h6) {
+    margin-bottom: 0;
+}
 
-    /* Radius sesuai Figma: radius-8/12/16/24/32, radius-999 = rounded-full. */
-    --radius-*: initial;
-    --radius-8: 8px;
-    --radius-12: 12px;
-    --radius-16: 16px;
-    --radius-24: 24px;
-    --radius-32: 32px;
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h5,
+.h6 {
+    line-height: 1.4;
+    font-weight: 700;
+}
 
-    /* Figma tidak memakai shadow sama sekali. */
-    --shadow-*: initial;
-    --inset-shadow-*: initial;
-    --drop-shadow-*: initial;
+h1,
+h2,
+.h1,
+.h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+dt {
+    font-weight: 400;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+:is(.btn, .nav-link, .navbar-brand):hover {
+    text-decoration: none;
+}
+
+:is(a, button, summary, .btn, .nav-link, .form-control, .form-select, .form-check-input):focus-visible,
+.visually-hidden:focus-visible + .btn,
+.search-field:focus-within {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.fw-extrabold {
+    font-weight: 800 !important;
+}
+
+/* Area sentuh minimal 44px. */
+.min-h-touch {
+    min-height: 2.75rem;
+}
+
+/* Teks panjang di dalam flex bisa dipotong (text-truncate) alih-alih melebarkan halaman. */
+.min-w-0 {
+    min-width: 0;
+}
+
+/* Lebar baris teks nyaman dibaca (±70 karakter). */
+.text-measure {
+    max-width: 42.5rem;
+}
+
+.container-page {
+    max-width: 1512px;
+}
+
+.btn {
+    --bs-btn-padding-x: 1.5rem;
+    --bs-btn-padding-y: 0.78rem;
+    --bs-btn-font-size: 0.875rem;
+    --bs-btn-font-weight: 700;
+    --bs-btn-border-radius: var(--bs-border-radius-lg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.btn-sm {
+    --bs-btn-padding-x: 1rem;
+    --bs-btn-padding-y: 0.65rem;
+    --bs-btn-border-radius: var(--bs-border-radius-lg);
+}
+
+.btn[aria-disabled='true'] {
+    opacity: var(--bs-btn-disabled-opacity);
+    pointer-events: none;
+}
+
+.btn-warning {
+    --bs-btn-color: var(--color-ink);
+    --bs-btn-bg: var(--color-amber);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--color-ink);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--color-amber) 85%, #fff);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: var(--color-ink);
+    --bs-btn-active-bg: color-mix(in srgb, var(--color-amber) 70%, #fff);
+    --bs-btn-active-border-color: transparent;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--color-ink);
+    --bs-btn-border-color: var(--color-ink);
+    --bs-btn-hover-bg: var(--color-dark);
+    --bs-btn-hover-border-color: var(--color-dark);
+    --bs-btn-active-bg: var(--color-dark);
+    --bs-btn-active-border-color: var(--color-dark);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--color-ink);
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: var(--color-line);
+    --bs-btn-hover-color: var(--color-ink);
+    --bs-btn-hover-bg: var(--color-soft);
+    --bs-btn-hover-border-color: var(--color-dark);
+    --bs-btn-active-color: var(--color-ink);
+    --bs-btn-active-bg: var(--color-line);
+    --bs-btn-active-border-color: var(--color-dark);
+    --bs-btn-disabled-color: var(--color-ink);
+    --bs-btn-disabled-bg: #fff;
+    --bs-btn-disabled-border-color: var(--color-line);
+}
+
+.btn-link {
+    --bs-btn-color: var(--color-ink);
+    --bs-btn-hover-color: var(--color-ink);
+    --bs-btn-hover-bg: rgb(22 61 58 / 0.05);
+    --bs-btn-active-color: var(--color-ink);
+    --bs-btn-active-bg: rgb(22 61 58 / 0.1);
+    text-decoration: none;
+}
+
+.card {
+    --bs-card-border-color: var(--color-line);
+    --bs-card-border-radius: var(--bs-border-radius-xl);
+}
+
+.badge {
+    --bs-badge-padding-x: 0.75rem;
+    --bs-badge-padding-y: 0.6rem;
+    --bs-badge-font-size: 0.75rem;
+    min-width: 6.25rem;
+}
+
+.progress {
+    --bs-progress-height: 0.5rem;
+    --bs-progress-bar-bg: var(--bs-primary);
+}
+
+.alert {
+    --bs-alert-border-radius: var(--bs-border-radius-lg);
+    --bs-alert-margin-bottom: 0;
+}
+
+.form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* 16px di HP supaya iOS tidak zoom otomatis saat input difokus. */
+.form-control {
+    min-height: 3rem;
+    font-size: 1rem;
+}
+
+.form-control:focus {
+    border-color: var(--bs-primary);
+}
+
+.form-control.is-invalid {
+    background-image: none;
+    padding-right: 0.75rem;
+}
+
+.form-control.is-invalid:focus {
+    border-color: var(--bs-danger);
+    outline-color: var(--bs-danger);
+    box-shadow: none;
+}
+
+.form-control::placeholder {
+    color: var(--color-muted);
+}
+
+/* Tinggi mengikuti isi, tanpa scroll di dalam kolom. */
+textarea.form-control {
+    field-sizing: content;
+    min-height: 7rem;
+}
+
+.form-check-input {
+    --bs-border-color: var(--color-muted);
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+.search-field {
+    border-radius: var(--bs-border-radius-lg);
+}
+
+.search-field .form-control:focus-visible {
+    outline: 0;
+}
+
+.nav-pills {
+    --bs-nav-pills-border-radius: 50rem;
+    --bs-nav-pills-link-active-color: var(--color-ink);
+    --bs-nav-pills-link-active-bg: var(--color-aqua);
+    --bs-nav-link-color: var(--color-ink);
+    --bs-nav-link-hover-color: var(--color-ink);
+    --bs-nav-link-font-size: 0.875rem;
+    --bs-nav-link-font-weight: 600;
+}
+
+.nav-pills .nav-link:not(.active):hover {
+    background-color: var(--color-soft);
+}
+
+.sidebar .nav-pills {
+    --bs-nav-pills-border-radius: var(--bs-border-radius-lg);
+}
+
+.dropdown-menu {
+    --bs-dropdown-border-color: var(--color-line);
+    --bs-dropdown-border-radius: var(--bs-border-radius-xl);
+    --bs-dropdown-padding-x: 0.375rem;
+    --bs-dropdown-padding-y: 0.375rem;
+    --bs-dropdown-font-size: 0.875rem;
+    --bs-dropdown-item-padding-x: 0.75rem;
+    --bs-dropdown-item-padding-y: 0.625rem;
+    --bs-dropdown-link-hover-bg: var(--color-soft);
+    --bs-dropdown-link-active-bg: var(--color-soft);
+    --bs-dropdown-link-active-color: var(--color-ink);
+    min-width: 100%;
+    max-height: 18rem;
+    overflow-y: auto;
+}
+
+.dropdown-item {
+    --bs-dropdown-item-border-radius: var(--bs-border-radius-lg);
+    cursor: pointer;
+}
+
+.dropdown-item[data-active] {
+    background-color: var(--color-soft);
+}
+
+.dropdown-item[aria-selected='true'] {
+    font-weight: 600;
+}
+
+.dropdown-item[aria-selected='false'] .icon {
+    visibility: hidden;
+}
+
+.icon {
+    flex-shrink: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.icon-arrow-left,
+.icon-arrow-right {
+    width: 0.75rem;
+    height: 0.625rem;
+}
+
+.icon-arrow-up-right,
+.icon-close {
+    width: 0.625rem;
+    height: 0.625rem;
+}
+
+.icon-search {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+[aria-expanded='true'] > .icon-chevron-down,
+details[open] .icon-chevron-down {
+    transform: rotate(180deg);
+}
+
+summary {
+    list-style: none;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+.media {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+.media-sm {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.media-xs {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.media-lg {
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 1.5rem;
+}
+
+.brand-symbol {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.875rem;
+    line-height: 1;
+}
+
+.brand-symbol-sm {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.5rem;
+}
+
+.brand-symbol-lg {
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 3.375rem;
+}
+
+.brand-letter {
+    transform: translateY(-0.08em);
+}
+
+.skill-chip {
+    background-color: var(--color-aqua);
+}
+
+.topbar {
+    min-height: 5.5rem;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1045;
+    width: 15.5rem;
+    overflow-y: auto;
+}
+
+.sidebar-overlay {
+    z-index: 1040;
+}
+
+.list-rows > * + * {
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.job-card {
+    transition: border-color 0.15s;
+}
+
+.job-card:hover {
+    --bs-card-border-color: var(--color-mint);
+}
+
+/* Teks muted & hijau berubah ke ink saat kartu terisi warna supaya tetap lolos WCAG AA. */
+.role-card {
+    transition: background-color 0.18s ease-out;
+}
+
+.role-card:is(:hover, :focus-within) {
+    --bs-card-bg: var(--color-aqua);
+    --bs-secondary-color: var(--color-ink);
+    --bs-primary-rgb: 22, 61, 58;
+}
+
+.role-card-perusahaan:is(:hover, :focus-within) {
+    --bs-card-bg: var(--color-mint);
+}
+
+.option-card:hover,
+.option-card:has(:checked) {
+    border-color: var(--bs-primary) !important;
+}
+
+.option-card:has(:checked) {
+    background-color: var(--color-soft);
+}
+
+.spotlight {
+    width: 620px;
+    max-width: none;
+    opacity: 0;
+    transition: opacity 0.16s ease-out, transform 0.16s ease-out;
+}
+
+/*
+ * Profil mahasiswa & detail lowongan: satu kolom di HP/tablet dengan urutan sendiri, dua kolom mulai xl.
+ * Di bawah xl kolom dilebur (display: contents) supaya kartu dari kedua kolom bisa diurutkan bersama.
+ */
+.profile-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.profile-columns > div {
+    display: contents;
+}
+
+.job-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
 }
 
 /*
@@ -100,31 +508,160 @@
  * Garis warna line setiap 44px, memudar ke bawah lewat mask. CSS saja, tanpa gambar dan animasi.
  * Pakai: class="hero-grid" pada pembungkus hero (konten di dalamnya tetap di atas pola).
  */
-@layer components {
-    .hero-grid {
-        position: relative;
-        isolation: isolate;
+.hero-grid {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-position: center top;
+    mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 90%);
+    opacity: 0.45;
+}
+
+.hero-title {
+    font-size: 1.875rem;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 27.5rem;
+    height: auto;
+}
+
+@media (min-width: 576px) {
+    .w-sm-auto {
+        width: auto !important;
+    }
+}
+
+@media (min-width: 768px) {
+    h1,
+    .h1 {
+        font-size: 1.875rem;
+    }
+
+    .w-md-auto {
+        width: auto !important;
+    }
+
+    .form-control {
+        font-size: 0.9375rem;
+    }
+
+    .media-lg {
+        width: 6rem;
+        height: 6rem;
+        font-size: 1.875rem;
+    }
+
+    .hero-title {
+        font-size: 3rem;
     }
 
     .hero-grid::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background-image:
-            linear-gradient(to right, var(--color-line) 1px, transparent 1px),
-            linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
-        background-size: 44px 44px;
-        background-position: center top;
-        mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 90%);
         opacity: 0.8;
     }
+}
 
-    /* HP: lebih tipis supaya teks tetap tenang. */
-    @media (max-width: 767px) {
-        .hero-grid::before {
-            opacity: 0.45;
-        }
+/* HP sangat sempit: nama di samping logo disembunyikan supaya header tidak melebar. */
+@media (max-width: 359.98px) {
+    .topbar .brand-symbol-sm + span {
+        display: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .navbar-panel {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        padding: 0.5rem 1rem 1.5rem;
+        border-bottom: 1px solid var(--bs-border-color);
+        background-color: var(--color-soft);
+    }
+}
+
+@media (min-width: 992px) {
+    .w-lg-auto {
+        width: auto !important;
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: auto;
+        flex-shrink: 0;
+        height: 100vh;
+    }
+
+    .filter-panel {
+        flex-shrink: 0;
+        width: 16.5rem;
+    }
+
+    .hero-image {
+        width: 80%;
+        max-width: none;
+    }
+}
+
+/* Laptop berlayar pendek (mis. scaling Windows 125%): kartu ajakan disembunyikan supaya akun & Keluar tetap terlihat tanpa scroll. */
+@media (min-width: 992px) and (max-height: 799px) {
+    .sidebar-support {
+        display: none;
+    }
+}
+
+@media (min-width: 1200px) {
+    /* Judul kolom sudah tampil di layar ini; labelnya tetap dibaca screen reader. */
+    .visually-hidden-xl {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .profile-columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 22rem;
+        align-items: start;
+    }
+
+    .profile-columns > div {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        min-width: 0;
+    }
+
+    .job-detail {
+        grid-template-columns: minmax(0, 1fr) 28rem;
+        grid-template-rows: auto 1fr;
+        align-items: start;
+        gap: 2rem;
+    }
+
+    .job-detail > :nth-child(2) {
+        grid-area: 1 / 1 / span 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .role-card,
+    .spotlight {
+        transition: none;
     }
 }
