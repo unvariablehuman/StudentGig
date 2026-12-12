@@ -11,63 +11,67 @@
 @endphp
 
 @section('content')
-    <div class="flex flex-col gap-6">
-        <nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-2 text-14">
-            <a href="{{ route('perusahaan.lowongan.index') }}" class="inline-flex shrink-0 items-center gap-1.5 rounded-8 py-3 font-bold text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
-                <x-icon name="arrow-left" class="h-2.5 w-3 shrink-0" />
+    <div class="d-flex flex-column gap-4">
+        <nav aria-label="Breadcrumb" class="d-flex min-w-0 align-items-center gap-2 small">
+            <a href="{{ route('perusahaan.lowongan.index') }}" class="d-inline-flex flex-shrink-0 align-items-center gap-2 py-2 fw-bold">
+                <x-icon name="arrow-left" />
                 Kelola lowongan
             </a>
-            <span class="text-muted" aria-hidden="true">/</span>
-            <span class="truncate text-muted" aria-current="page">{{ $job->title }}</span>
+            <span class="text-body-secondary" aria-hidden="true">/</span>
+            <span class="text-truncate text-body-secondary" aria-current="page">{{ $job->title }}</span>
         </nav>
 
         <x-flash />
 
-        <section class="flex flex-col gap-5 rounded-24 bg-white p-6 md:p-8">
-            <div class="flex flex-col gap-1">
-                <h1 class="text-24 font-extrabold text-ink md:text-30">{{ $job->title }}</h1>
-                <p class="text-15 text-muted">{{ $job->location }} · {{ \App\Models\JobPosting::CATEGORIES[$job->category] ?? '' }}</p>
+        <section class="card card-body border-0 rounded-5 gap-4 p-4">
+            <div class="d-flex flex-column gap-1">
+                <h1>{{ $job->title }}</h1>
+                <p class="text-body-secondary">{{ $job->location }} · {{ \App\Models\JobPosting::CATEGORIES[$job->category] ?? '' }}</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
                 <x-job-status :status="$job->status" />
                 <x-badge>{{ $job->typeLabel() }}</x-badge>
                 <x-badge>{{ $job->workModeLabel() }}</x-badge>
-                <span class="ml-1 text-13 text-muted">Diposting {{ $posted }}</span>
+                <span class="ms-1 small text-body-secondary">Diposting {{ $posted }}</span>
             </div>
         </section>
 
-        <div class="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
-            <x-job-description :job="$job" class="order-2 xl:order-1" />
+        <div class="row align-items-start g-4">
+            <div class="col-xl-8 order-2 order-xl-1">
+                <x-job-description :job="$job" />
+            </div>
 
-            <aside class="order-1 flex flex-col gap-4 rounded-16 border border-line bg-white p-6 xl:order-2">
-                <h2 class="text-20 font-bold text-ink">Ringkasan</h2>
-                <dl class="flex flex-col gap-4">
-                    <div class="flex flex-col gap-0.5">
-                        <dt class="text-13 text-muted">Pelamar</dt>
-                        <dd class="text-24 font-extrabold text-ink">{{ $job->applications_count }}</dd>
-                    </div>
-                    <div class="flex flex-col gap-0.5">
-                        <dt class="text-13 text-muted">Kompensasi</dt>
-                        <dd class="text-15 font-semibold text-ink">{{ $job->salaryLabel() ?? 'Dibicarakan langsung' }}</dd>
-                    </div>
-                    @if ($job->hours_per_week)
-                        <div class="flex flex-col gap-0.5">
-                            <dt class="text-13 text-muted">Jam kerja</dt>
-                            <dd class="text-15 font-semibold text-ink">{{ $job->hours_per_week }}</dd>
+            <div class="col-xl-4 order-1 order-xl-2">
+                <aside class="card card-body gap-3 p-4">
+                    <h2 class="h5">Ringkasan</h2>
+                    <dl class="d-flex flex-column gap-3">
+                        <div class="d-flex flex-column gap-0">
+                            <dt class="small text-body-secondary">Pelamar</dt>
+                            <dd class="h2">{{ $job->applications_count }}</dd>
                         </div>
-                    @endif
-                </dl>
+                        <div class="d-flex flex-column gap-0">
+                            <dt class="small text-body-secondary">Kompensasi</dt>
+                            <dd class="fw-semibold">{{ $job->salaryLabel() ?? 'Dibicarakan langsung' }}</dd>
+                        </div>
+                        @if ($job->hours_per_week)
+                            <div class="d-flex flex-column gap-0">
+                                <dt class="small text-body-secondary">Jam kerja</dt>
+                                <dd class="fw-semibold">{{ $job->hours_per_week }}</dd>
+                            </div>
+                        @endif
+                    </dl>
 
-                <div class="mt-1 flex flex-col gap-2">
-                    <x-button variant="secondary" :href="route('perusahaan.lowongan.edit', $job)" class="w-full">Ubah lowongan</x-button>
-                    <form method="POST" action="{{ route('perusahaan.lowongan.toggle', $job) }}" @if ($job->isOpen()) data-confirm="Tutup lowongan {{ $job->title }}? Lowongan tidak tampil lagi di Cari Lowongan." @endif>
-                        @csrf
-                        @method('PATCH')
-                        <x-button type="submit" variant="outline" class="w-full">{{ $job->isOpen() ? 'Tutup lowongan' : 'Buka kembali' }}</x-button>
-                    </form>
-                    <x-button variant="ghost" :href="route('perusahaan.pelamar.index', ['lowongan' => $job->id])" class="w-full">Lihat pelamar</x-button>
-                </div>
-            </aside>
+                    <div class="mt-1 d-flex flex-column gap-2">
+                        <x-button variant="secondary" :href="route('perusahaan.lowongan.edit', $job)" class="w-100">Ubah lowongan</x-button>
+                        <form method="POST" action="{{ route('perusahaan.lowongan.toggle', $job) }}" @if ($job->isOpen()) data-confirm="Tutup lowongan {{ $job->title }}? Lowongan tidak tampil lagi di Cari Lowongan." @endif>
+                            @csrf
+                            @method('PATCH')
+                            <x-button type="submit" variant="outline" class="w-100">{{ $job->isOpen() ? 'Tutup lowongan' : 'Buka kembali' }}</x-button>
+                        </form>
+                        <x-button variant="ghost" :href="route('perusahaan.pelamar.index', ['lowongan' => $job->id])" class="w-100">Lihat pelamar</x-button>
+                    </div>
+                </aside>
+            </div>
         </div>
     </div>
 @endsection

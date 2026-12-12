@@ -7,38 +7,39 @@
 @section('title', $company->name)
 
 @section('content')
-    <div class="flex flex-col gap-6">
-        <nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-2 text-14">
-            <a href="{{ route('lowongan.index') }}" class="inline-flex shrink-0 items-center gap-1.5 rounded-8 py-3 font-bold text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
-                <x-icon name="arrow-left" class="h-2.5 w-3 shrink-0" />
+    <div class="d-flex flex-column gap-4">
+        <nav aria-label="Breadcrumb" class="d-flex min-w-0 align-items-center gap-2 small">
+            <a href="{{ route('lowongan.index') }}" class="d-inline-flex flex-shrink-0 align-items-center gap-2 py-2 fw-bold">
+                <x-icon name="arrow-left" />
                 Cari lowongan
             </a>
-            <span class="text-muted" aria-hidden="true">/</span>
-            <span class="truncate text-muted" aria-current="page">{{ $company->name }}</span>
+            <span class="text-body-secondary" aria-hidden="true">/</span>
+            <span class="text-truncate text-body-secondary" aria-current="page">{{ $company->name }}</span>
         </nav>
 
         <x-company-profile :company="$company" viewer="public" heading="h1">
-            <section class="flex flex-col gap-4 rounded-16 border border-line bg-white p-6">
-                <h2 class="text-20 font-bold text-ink">Lowongan dibuka <span class="text-muted">({{ $jobs->count() }})</span></h2>
+            <section class="card card-body gap-3 p-4">
+                <h2 class="h5">Lowongan dibuka <span class="text-body-secondary">({{ $jobs->count() }})</span></h2>
                 @if ($jobs->isNotEmpty())
-                    {{-- Kolom otomatis: 2 kolom hanya kalau tiap kartu bisa selebar minimal 18rem. --}}
-                    <div class="grid grid-cols-[repeat(auto-fill,minmax(min(18rem,100%),1fr))] gap-4">
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-1 row-cols-xxl-2 g-3">
                         @foreach ($jobs as $job)
-                            <x-job-card
-                                compact
-                                :title="$job->title"
-                                :company="$company->name"
-                                :logo="$company->perusahaanProfile?->logoUrl()"
-                                :location="$job->location.' · '.$job->workModeLabel()"
-                                :tags="[$job->typeLabel(), $job->workModeLabel()]"
-                                :salary="$job->salaryLabel()"
-                                :posted="str_replace(' yang lalu', ' lalu', $job->created_at->diffForHumans())"
-                                :href="route('lowongan.show', $job)"
-                            />
+                            <div class="col">
+                                <x-job-card
+                                    compact
+                                    :title="$job->title"
+                                    :company="$company->name"
+                                    :logo="$company->perusahaanProfile?->logoUrl()"
+                                    :location="$job->location.' · '.$job->workModeLabel()"
+                                    :tags="[$job->typeLabel(), $job->workModeLabel()]"
+                                    :salary="$job->salaryLabel()"
+                                    :posted="str_replace(' yang lalu', ' lalu', $job->created_at->diffForHumans())"
+                                    :href="route('lowongan.show', $job)"
+                                />
+                            </div>
                         @endforeach
                     </div>
                 @else
-                    <p class="text-15 text-muted">Belum ada lowongan yang dibuka saat ini.</p>
+                    <p class="text-body-secondary">Belum ada lowongan yang dibuka saat ini.</p>
                 @endif
             </section>
         </x-company-profile>
