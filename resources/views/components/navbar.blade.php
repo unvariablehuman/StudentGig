@@ -10,20 +10,20 @@
 --}}
 @props(['identity' => null, 'home' => '/'])
 
-<header {{ $attributes->class('relative z-30 border-b border-line') }}>
-    <div class="mx-auto flex h-22 max-w-page items-center gap-6 px-5 md:px-8 xl:px-16">
+<header {{ $attributes->class('navbar navbar-expand-md position-relative z-3 border-bottom p-0') }}>
+    <div class="container-fluid container-page topbar flex-nowrap gap-4 px-3 px-md-4 px-xl-5">
         <x-brand-logo :href="$home" />
 
         @if ($identity)
-            <p class="hidden text-13 font-medium text-muted md:block">{{ $identity }}</p>
+            <p class="navbar-text d-none d-md-block small fw-medium text-body-secondary">{{ $identity }}</p>
         @endif
 
         @if ($slot->isNotEmpty())
-            <x-menu-button controls="navbar-panel" class="-mr-3 ml-auto md:hidden" />
+            <x-menu-button controls="navbar-panel" class="ms-auto d-md-none" />
 
             <div
                 id="navbar-panel"
-                class="absolute inset-x-0 top-full hidden flex-col items-stretch gap-2 border-b border-line bg-soft px-5 pb-6 md:static md:ml-auto md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:p-0"
+                class="navbar-panel d-none d-md-flex flex-column flex-md-row gap-2 gap-md-4 ms-md-auto"
             >
                 {{ $slot }}
             </div>

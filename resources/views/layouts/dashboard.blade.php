@@ -9,7 +9,7 @@
 --}}
 @extends('layouts.base')
 
-@section('body-class', 'bg-soft')
+@section('body-class', 'bg-light')
 
 @section('body')
     @php
@@ -17,14 +17,13 @@
         $active = $active ?? 'dashboard';
     @endphp
 
-    <div class="min-h-screen lg:flex">
+    <div class="d-lg-flex min-vh-100">
         <x-sidebar :role="$role" :active="$active" />
 
-        <div class="flex min-w-0 flex-1 flex-col">
+        <div class="d-flex flex-column flex-fill min-w-0">
             <x-workspace-header :role="$role" />
 
-            {{-- Padding: 20px mobile, 32px tablet, 40px desktop (sama dengan Figma: konten mulai x=288, sidebar 248) --}}
-            <main class="flex-1 px-5 py-6 md:px-8 md:py-8 xl:px-10 xl:pb-16">
+            <main class="flex-fill px-3 px-md-4 px-xl-5 py-4 pb-xl-5">
                 @yield('content')
             </main>
         </div>

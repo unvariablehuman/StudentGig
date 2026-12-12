@@ -25,10 +25,10 @@
     $accessibleLabel = $label ?? rtrim((string) $prefix, ':');
 @endphp
 
-<div @class(['relative', 'w-full' => $fill, 'w-full md:w-auto' => $block && ! $fill, 'inline-block' => ! $block && ! $fill]) data-dropdown data-js-only>
+<div @class(['dropdown', 'w-100' => $fill, 'w-100 w-md-auto min-w-0' => $block && ! $fill, 'd-inline-block' => ! $block && ! $fill]) data-dropdown data-js-only>
     <input type="hidden" name="{{ $name }}" value="{{ $selectedKey }}" {{ $attributes }}>
 
-    <span id="{{ $id }}-label" class="sr-only">{{ $accessibleLabel }}</span>
+    <span id="{{ $id }}-label" class="visually-hidden">{{ $accessibleLabel }}</span>
 
     <button
         type="button"
@@ -39,21 +39,18 @@
         aria-controls="{{ $id }}-list"
         aria-labelledby="{{ $id }}-label {{ $id }}-button"
         @class([
-            'group inline-flex items-center gap-1.5 border border-line bg-white text-14',
-            'hover:border-dark hover:bg-soft aria-expanded:border-dark aria-expanded:bg-soft',
-            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark',
             // Di form: tinggi & sudut sama dengan komponen input. Di luar form: pill.
-            'h-12 w-full rounded-8 px-3 text-16 md:text-15' => $fill,
-            'h-11 rounded-full px-4' => ! $fill,
-            'w-full md:w-auto' => $block && ! $fill,
+            'form-control d-flex align-items-center gap-2 text-start' => $fill,
+            'btn btn-sm btn-outline-secondary rounded-pill' => ! $fill,
+            'w-100 w-md-auto' => $block && ! $fill,
         ])
         data-dropdown-button
     >
         @if ($prefix)
-            <span class="shrink-0 text-muted" aria-hidden="true">{{ $prefix }}</span>
+            <span class="fw-normal text-body-secondary" aria-hidden="true">{{ $prefix }}</span>
         @endif
-        <span @class(['min-w-0 flex-1 truncate text-left text-ink', 'font-semibold md:flex-none' => ! $fill]) data-dropdown-value>{{ $options[$selectedKey] ?? '' }}</span>
-        <x-icon name="chevron-down" class="size-3.5 shrink-0 text-dark transition-transform duration-160 group-aria-expanded:rotate-180 motion-reduce:transition-none" />
+        <span @class(['flex-fill text-truncate text-start', 'fw-semibold' => ! $fill]) data-dropdown-value>{{ $options[$selectedKey] ?? '' }}</span>
+        <x-icon name="chevron-down" class="text-primary" />
     </button>
 
     <ul
@@ -62,9 +59,8 @@
         aria-labelledby="{{ $id }}-label"
         tabindex="-1"
         @class([
-            'absolute z-30 mt-2 hidden max-h-72 min-w-full overflow-y-auto rounded-16 border border-line bg-white p-1.5',
-            'left-0' => $align === 'left',
-            'right-0' => $align === 'right',
+            'dropdown-menu mt-2',
+            'end-0' => $align === 'right',
         ])
         data-dropdown-list
     >
@@ -74,25 +70,24 @@
                 role="option"
                 aria-selected="{{ (string) $value === $selectedKey ? 'true' : 'false' }}"
                 data-value="{{ $value }}"
-                class="group flex cursor-pointer items-center justify-between gap-4 rounded-12 px-3 py-2.5 text-14 whitespace-nowrap text-ink hover:bg-soft data-active:bg-soft aria-selected:font-semibold"
+                class="dropdown-item d-flex align-items-center justify-content-between gap-3"
             >
                 <span>{{ $text }}</span>
-                <x-icon name="check" class="size-3.5 shrink-0 text-dark invisible group-aria-selected:visible" />
+                <x-icon name="check" class="text-primary" />
             </li>
         @endforeach
     </ul>
 </div>
 
 <noscript>
-    <label for="{{ $id }}-native" class="sr-only">{{ $accessibleLabel }}</label>
+    <label for="{{ $id }}-native" class="visually-hidden">{{ $accessibleLabel }}</label>
     <select
         id="{{ $id }}-native"
         name="{{ $name }}"
         @class([
-            'border border-line bg-white text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark',
-            'h-12 w-full rounded-8 px-3 text-16 md:text-15' => $fill,
-            'h-11 rounded-full px-4 text-16 md:text-14' => ! $fill,
-            'w-full md:w-auto' => $block && ! $fill,
+            'form-select',
+            'rounded-pill w-auto' => ! $fill && ! $block,
+            'rounded-pill w-md-auto' => $block && ! $fill,
         ])
     >
         @foreach ($options as $value => $text)

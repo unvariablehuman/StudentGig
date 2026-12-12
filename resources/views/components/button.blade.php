@@ -19,18 +19,16 @@
 
 @php
     $variants = [
-        'primary' => 'bg-amber text-ink hover:bg-amber/85 active:bg-amber/70',
-        'secondary' => 'bg-ink text-white hover:bg-dark active:bg-dark/90',
-        'outline' => 'border border-line bg-white text-ink hover:bg-soft active:bg-line',
-        'ghost' => 'text-ink hover:bg-ink/5 active:bg-ink/10',
+        'primary' => 'btn-warning',
+        'secondary' => 'btn-primary',
+        'outline' => 'btn-outline-secondary',
+        'ghost' => 'btn-link',
     ];
 
     $classes = implode(' ', [
-        'inline-flex h-12 items-center justify-center gap-2 rounded-12 px-6 text-14 font-bold whitespace-nowrap',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark',
-        'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50',
+        'btn',
         $variants[$variant] ?? $variants['primary'],
-        $block ? 'w-full sm:w-auto' : '',
+        $block ? 'w-100 w-sm-auto' : '',
     ]);
 @endphp
 

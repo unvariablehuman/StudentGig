@@ -5,13 +5,13 @@
 @props(['initials' => '', 'src' => null, 'size' => 'default', 'alt' => ''])
 
 @php
-    $sizeClass = $size === 'lg' ? 'size-18 text-24 md:size-24 md:text-30' : 'size-11 text-14';
+    $sizeClass = $size === 'lg' ? 'media media-lg' : 'media small';
 @endphp
 
 @if ($src)
-    <img src="{{ $src }}" alt="{{ $alt }}" {{ $attributes->class("{$sizeClass} shrink-0 rounded-full bg-aqua object-cover") }}>
+    <img src="{{ $src }}" alt="{{ $alt }}" {{ $attributes->class("{$sizeClass} rounded-circle bg-info-subtle object-fit-cover") }}>
 @else
-    <span {{ $attributes->class("{$sizeClass} inline-flex shrink-0 items-center justify-center rounded-full bg-aqua font-bold text-ink") }}>
+    <span {{ $attributes->class("{$sizeClass} rounded-circle bg-info-subtle fw-bold") }}>
         {{ $initials }}
     </span>
 @endif

@@ -9,22 +9,21 @@
 @props(['tabs', 'active' => null, 'url', 'label' => 'Filter'])
 
 <nav aria-label="{{ $label }}" {{ $attributes }}>
-    <ul class="flex flex-wrap gap-2">
+    <ul class="nav nav-pills gap-2">
         @foreach ($tabs as $value => [$text, $count])
             @php $isActive = (string) ($active ?? '') === (string) $value; @endphp
-            <li>
+            <li class="nav-item">
                 <a
                     href="{{ $url($value === '' ? null : (string) $value) }}"
                     @if ($isActive) aria-current="page" @endif
                     @class([
-                        'inline-flex h-11 items-center gap-2 rounded-full border px-4 text-14 font-semibold',
-                        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark',
-                        'border-aqua bg-aqua text-ink' => $isActive,
-                        'border-line bg-white text-ink hover:border-dark hover:bg-soft' => ! $isActive,
+                        'nav-link d-inline-flex align-items-center gap-2 min-h-touch border',
+                        'active' => $isActive,
+                        'bg-white' => ! $isActive,
                     ])
                 >
                     {{ $text }}
-                    <span @class(['rounded-full px-2 text-13', 'bg-white text-ink' => $isActive, 'bg-soft text-dark' => ! $isActive])>{{ $count }}</span>
+                    <span @class(['rounded-pill px-2 small', 'bg-white' => $isActive, 'bg-light text-primary' => ! $isActive])>{{ $count }}</span>
                 </a>
             </li>
         @endforeach

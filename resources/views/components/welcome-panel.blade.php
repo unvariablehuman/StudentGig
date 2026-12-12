@@ -21,30 +21,30 @@
         ];
 @endphp
 
-<aside {{ $attributes->class('relative flex flex-col gap-5 overflow-hidden rounded-32 bg-ink p-12') }} data-spotlight>
+<aside {{ $attributes->class('position-relative d-flex flex-column gap-3 overflow-hidden rounded-5 bg-dark p-5') }} data-spotlight>
     <img
         src="{{ asset('images/mint-spotlight.svg') }}"
         alt=""
         width="620"
         height="620"
-        class="pointer-events-none absolute top-0 left-0 size-155 max-w-none opacity-0 transition-[opacity,transform] duration-160 ease-out motion-reduce:transition-none"
+        class="spotlight position-absolute top-0 start-0 pe-none"
         data-spotlight-light
     >
 
-    <p class="relative text-12 font-bold tracking-wide text-mint uppercase">{{ $copy['kicker'] }}</p>
-    <p class="relative text-30 font-extrabold text-cream">
+    <p class="position-relative small fw-bold text-info text-uppercase">{{ $copy['kicker'] }}</p>
+    <p class="position-relative h1 text-white">
         @foreach ($copy['headline'] as $line)
-            <span class="block">{{ $line }}</span>
+            <span class="d-block">{{ $line }}</span>
         @endforeach
     </p>
-    <p class="relative max-w-110 text-15 text-aqua">{{ $copy['description'] }}</p>
+    <p class="position-relative text-info">{{ $copy['description'] }}</p>
 
-    <div class="relative mt-auto flex flex-col gap-2 rounded-16 bg-mint p-6 text-ink">
-        <p class="text-20 font-bold">
+    <div class="position-relative d-flex flex-column gap-2 mt-auto rounded-4 bg-info p-4">
+        <p class="h5">
             @foreach ($copy['note'] as $line)
-                <span class="block">{{ $line }}</span>
+                <span class="d-block">{{ $line }}</span>
             @endforeach
         </p>
-        <p class="text-15 font-medium">Fleksibel. Relevan. Penuh peluang.</p>
+        <p class="fw-medium">Fleksibel. Relevan. Penuh peluang.</p>
     </div>
 </aside>

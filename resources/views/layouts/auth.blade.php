@@ -8,19 +8,23 @@
 
 @section('navbar')
     <x-navbar identity="Mulai perjalananmu" :home="route('beranda')">
-        <x-button variant="ghost" :href="route('beranda')" class="justify-start md:justify-center">
-            <x-icon name="arrow-left" class="h-2.5 w-3 shrink-0" />
+        <x-button variant="ghost" :href="route('beranda')" class="justify-content-start justify-content-md-center">
+            <x-icon name="arrow-left" />
             Halaman awal
         </x-button>
     </x-navbar>
 @endsection
 
 @section('content')
-    <div class="mx-auto flex w-full max-w-page gap-16 px-5 py-8 md:px-8 md:py-12 xl:gap-24 xl:px-16">
-        <x-welcome-panel :role="$role" class="hidden w-120 shrink-0 lg:flex xl:w-140" />
+    <div class="container-fluid container-page px-3 px-md-4 px-xl-5 py-4 py-md-5">
+        <div class="row justify-content-center justify-content-lg-start gx-4 gx-lg-5">
+            <div class="col-lg-6 d-none d-lg-block">
+                <x-welcome-panel :role="$role" class="h-100" />
+            </div>
 
-        <section class="mx-auto flex w-full max-w-120 flex-col justify-center py-4 lg:mx-0">
-            @yield('form')
-        </section>
+            <section class="col-sm-10 col-md-8 col-lg-6 col-xl-5 d-flex flex-column justify-content-center py-3">
+                @yield('form')
+            </section>
+        </div>
     </div>
 @endsection

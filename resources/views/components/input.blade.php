@@ -22,9 +22,9 @@
     $inputValue = $type === 'password' ? null : old($name, $value);
 @endphp
 
-<div class="flex flex-col gap-2">
+<div>
     @if ($label)
-        <label for="{{ $id }}" class="text-14 font-semibold text-ink">{{ $label }}</label>
+        <label for="{{ $id }}" class="form-label">{{ $label }}</label>
     @endif
 
     <input
@@ -36,20 +36,16 @@
         @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
         @if ($hasError) aria-invalid="true" @endif
         {{ $attributes->except('id')->class([
-            'h-12 w-full rounded-8 border bg-white px-3 text-16 text-ink md:text-15',
-            'placeholder:text-muted',
-            'focus-visible:outline-2 focus-visible:outline-offset-0',
-            'disabled:cursor-not-allowed disabled:bg-soft disabled:text-muted',
-            'border-line focus-visible:border-dark focus-visible:outline-dark' => ! $hasError,
-            'border-danger focus-visible:outline-danger' => $hasError,
+            'form-control',
+            'is-invalid' => $hasError,
         ]) }}
     >
 
     @if ($hint && ! $hasError)
-        <p id="{{ $id }}-hint" class="text-13 text-muted">{{ $hint }}</p>
+        <p id="{{ $id }}-hint" class="form-text">{{ $hint }}</p>
     @endif
 
     @error($name)
-        <p id="{{ $id }}-error" class="text-13 font-semibold text-danger">{{ $message }}</p>
+        <p id="{{ $id }}-error" class="invalid-feedback d-block fw-semibold">{{ $message }}</p>
     @enderror
 </div>

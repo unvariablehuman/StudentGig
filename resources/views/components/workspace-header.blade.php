@@ -5,19 +5,23 @@
 --}}
 @props(['role' => 'mahasiswa'])
 
-<header {{ $attributes->class('flex h-22 shrink-0 items-center gap-4 bg-white px-5 md:px-8') }}>
-    <x-menu-button controls="sidebar" class="-ml-3 lg:hidden" />
+<header {{ $attributes->class('topbar d-flex align-items-center flex-shrink-0 gap-2 bg-white px-3 px-md-4 px-xl-5') }}>
+    <x-menu-button controls="sidebar" class="d-lg-none" />
 
-    <x-brand-logo size="small" :href="route('beranda')" aria-label="StudentGig, ke Beranda" class="min-h-11 lg:hidden" />
+    <x-brand-logo size="small" :href="route('beranda')" aria-label="StudentGig, ke Beranda" class="min-h-touch d-lg-none" />
 
-    <p class="hidden text-13 font-medium text-muted lg:block">
+    <p class="d-none d-lg-block small fw-medium text-body-secondary">
         Workspace / {{ $role === 'perusahaan' ? 'Perusahaan' : 'Mahasiswa' }}
     </p>
 
     <a
         href="{{ route('bantuan') }}"
         @if (request()->routeIs('bantuan')) aria-current="page" @endif
-        class="ml-auto inline-flex min-h-11 items-center rounded-8 text-13 whitespace-nowrap font-medium text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark aria-[current=page]:font-bold aria-[current=page]:text-dark"
+        @class([
+            'd-inline-flex align-items-center min-h-touch ms-auto small text-nowrap',
+            'fw-bold' => request()->routeIs('bantuan'),
+            'fw-medium text-body-secondary' => ! request()->routeIs('bantuan'),
+        ])
     >
         Pusat bantuan
     </a>

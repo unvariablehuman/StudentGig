@@ -9,13 +9,13 @@
 --}}
 @extends('layouts.base')
 
-@section('body-class', 'bg-soft')
+@section('body-class', 'bg-light')
 
 @section('body')
-    <div class="flex min-h-screen flex-col">
+    <div class="d-flex flex-column min-vh-100">
         @yield('navbar')
 
-        <main class="flex flex-1 flex-col">
+        <main class="d-flex flex-column flex-fill">
             @yield('content')
         </main>
 

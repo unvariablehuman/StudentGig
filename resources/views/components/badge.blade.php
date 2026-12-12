@@ -12,14 +12,14 @@
 @props(['tone' => 'default'])
 
 <span {{ $attributes->class([
-    'inline-flex h-7.5 min-w-25 shrink-0 items-center justify-center rounded-full px-3 text-12 font-bold whitespace-nowrap md:text-11',
+    'badge rounded-pill flex-shrink-0',
     match ($tone) {
-        'accent' => 'bg-amber text-ink',
-        'strong' => 'bg-dark text-white',
-        'mint' => 'bg-mint text-ink',
-        'aqua' => 'bg-aqua text-ink',
-        'closed' => 'bg-line text-ink',
-        'surface' => 'bg-white text-dark',
-        default => 'bg-soft text-dark',
+        'accent' => 'bg-warning text-body',
+        'strong' => 'bg-primary text-white',
+        'mint' => 'bg-info text-body',
+        'aqua' => 'bg-info-subtle text-body',
+        'closed' => 'bg-secondary-subtle text-body',
+        'surface' => 'bg-white text-primary',
+        default => 'bg-light text-primary',
     },
 ]) }}>{{ $slot }}</span>

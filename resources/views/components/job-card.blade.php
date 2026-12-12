@@ -23,30 +23,30 @@
 ])
 
 <article {{ $attributes->class([
-    'flex flex-col rounded-16 border border-line bg-white transition-colors hover:border-mint',
-    'gap-2 px-6 py-4' => $compact,
-    'gap-3 p-6' => ! $compact,
+    'card card-body job-card h-100 gap-2',
+    'px-4 py-3' => $compact,
+    'p-4' => ! $compact,
 ]) }}>
-    <div class="flex items-center gap-3">
+    <div class="d-flex align-items-center gap-3">
         @if ($logo)
-            <img src="{{ $logo }}" alt="" class="size-10 shrink-0 rounded-12 bg-white object-contain">
+            <img src="{{ $logo }}" alt="" class="media media-sm rounded-3 bg-white object-fit-contain">
         @else
-            <span class="flex size-10 shrink-0 items-center justify-center rounded-12 bg-aqua text-20 font-extrabold text-ink" aria-hidden="true">
+            <span class="media media-sm rounded-3 bg-info-subtle fs-5 fw-extrabold" aria-hidden="true">
                 {{ $monogram ?? mb_strtoupper(mb_substr($company, 0, 1)) }}
             </span>
         @endif
         <div class="min-w-0">
-            <p class="truncate text-14 font-bold text-ink">{{ $company }}</p>
+            <p class="text-truncate fw-bold">{{ $company }}</p>
             @if ($location)
-                <p class="truncate text-13 text-muted">{{ $location }}</p>
+                <p class="text-truncate small text-body-secondary">{{ $location }}</p>
             @endif
         </div>
     </div>
 
-    <h3 class="text-18 font-bold text-ink">{{ $title }}</h3>
+    <h3 class="h5">{{ $title }}</h3>
 
     @if (count($tags))
-        <div class="flex flex-wrap gap-2">
+        <div class="d-flex flex-wrap gap-2">
             @foreach ($tags as $tag)
                 <x-badge>{{ $tag }}</x-badge>
             @endforeach
@@ -54,14 +54,14 @@
     @endif
 
     @if ($salary)
-        <p class="text-15 font-bold text-ink">{{ $salary }}</p>
+        <p class="fw-bold">{{ $salary }}</p>
     @endif
 
-    <div class="mt-auto flex min-h-8 items-center justify-between gap-4">
-        <p class="text-13 text-muted">{{ $posted }}</p>
-        <a href="{{ $href }}" class="-my-3 inline-flex items-center gap-1 rounded-8 py-3 text-14 font-bold whitespace-nowrap text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
-            Lihat detail <x-icon name="arrow-up-right" class="size-2.5 shrink-0" />
-            <span class="sr-only">{{ $title }} di {{ $company }}</span>
+    <div class="d-flex align-items-center justify-content-between gap-3 mt-auto">
+        <p class="small text-body-secondary">{{ $posted }}</p>
+        <a href="{{ $href }}" class="d-inline-flex align-items-center gap-1 min-h-touch fw-bold text-nowrap">
+            Lihat detail <x-icon name="arrow-up-right" />
+            <span class="visually-hidden">{{ $title }} di {{ $company }}</span>
         </a>
     </div>
 </article>
