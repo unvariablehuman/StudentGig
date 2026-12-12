@@ -4,13 +4,13 @@
 @section('title', 'Profil saya')
 
 @section('content')
-    <div class="flex flex-col gap-6">
-        <header class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div class="flex flex-col gap-1">
-                <h1 class="text-24 font-extrabold text-ink md:text-30">Profil mahasiswa</h1>
-                <p class="text-15 text-muted">Cerita tentang kamu, skill, dan karya terbaikmu.</p>
+    <div class="d-flex flex-column gap-4">
+        <header class="d-flex flex-column gap-3 flex-sm-row align-items-sm-center justify-content-sm-between">
+            <div class="d-flex flex-column gap-1">
+                <h1>Profil mahasiswa</h1>
+                <p class="text-body-secondary">Cerita tentang kamu, skill, dan karya terbaikmu.</p>
             </div>
-            <x-button variant="secondary" :href="route('mahasiswa.profil.edit')" class="w-full sm:w-auto">Edit profil</x-button>
+            <x-button variant="secondary" :href="route('mahasiswa.profil.edit')" class="w-100 w-sm-auto">Edit profil</x-button>
         </header>
 
         <x-flash />

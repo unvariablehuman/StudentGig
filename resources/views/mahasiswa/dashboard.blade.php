@@ -7,116 +7,128 @@
 
     $firstName = strtok(auth()->user()->name, ' ');
     $profileComplete = $profileCompleteness >= 100;
-
-    $columns = 'md:grid md:grid-cols-[minmax(0,1fr)_8rem_7rem] md:items-center md:gap-6';
 @endphp
 
 @section('content')
-    <div class="flex flex-col gap-8">
-        <section class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-            <div class="flex flex-col gap-1">
-                <h1 class="text-24 font-extrabold text-ink md:text-30">Halo, {{ $firstName }}!</h1>
-                <p class="text-15 text-muted">Siap mengambil langkah baru untuk kariermu?</p>
+    <div class="d-flex flex-column gap-4">
+        <section class="d-flex flex-column gap-3 flex-sm-row align-items-sm-center justify-content-sm-between">
+            <div class="d-flex flex-column gap-1">
+                <h1>Halo, {{ $firstName }}!</h1>
+                <p class="text-body-secondary">Siap mengambil langkah baru untuk kariermu?</p>
             </div>
-            <x-button variant="secondary" :href="$cariLowongan" class="w-full sm:w-auto">
+            <x-button variant="secondary" :href="$cariLowongan" class="w-100 w-sm-auto">
                 Cari peluang baru
-                <x-icon name="arrow-up-right" class="size-2.5 shrink-0" />
+                <x-icon name="arrow-up-right" />
             </x-button>
         </section>
 
-        <section aria-label="Ringkasan lamaran" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
-            <x-stat-card
-                label="Lamaran terkirim"
-                :value="$stats['total']"
-                :note="$stats['thisWeek'] > 0 ? '+'.$stats['thisWeek'].' minggu ini' : 'Belum ada lamaran minggu ini'"
-            />
-            <x-stat-card label="Dalam proses" :value="$stats['proses']" note="Ditinjau HR atau masuk shortlist" />
-            <x-stat-card label="Wawancara" :value="$stats['wawancara']" note="Siapkan cerita terbaikmu" />
-            <x-stat-card label="Diterima" :value="$stats['diterima']" :note="$stats['diterima'] > 0 ? 'Selamat, kamu diterima!' : 'Kabar baik akan muncul di sini'" />
+        <section aria-label="Ringkasan lamaran" class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3">
+            <div class="col">
+                <x-stat-card
+                    label="Lamaran terkirim"
+                    :value="$stats['total']"
+                    :note="$stats['thisWeek'] > 0 ? '+'.$stats['thisWeek'].' minggu ini' : 'Belum ada lamaran minggu ini'"
+                />
+            </div>
+            <div class="col">
+                <x-stat-card label="Dalam proses" :value="$stats['proses']" note="Ditinjau HR atau masuk shortlist" />
+            </div>
+            <div class="col">
+                <x-stat-card label="Wawancara" :value="$stats['wawancara']" note="Siapkan cerita terbaikmu" />
+            </div>
+            <div class="col">
+                <x-stat-card label="Diterima" :value="$stats['diterima']" :note="$stats['diterima'] > 0 ? 'Selamat, kamu diterima!' : 'Kabar baik akan muncul di sini'" />
+            </div>
         </section>
 
-        <section class="flex flex-col gap-5 rounded-16 bg-aqua p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-            <div class="flex max-w-170 min-w-0 flex-1 flex-col gap-2">
-                <h2 class="text-20 font-bold text-ink">Profil bagus, peluang lebih luas.</h2>
+        <section class="card card-body border-0 gap-4 bg-info-subtle p-4 flex-lg-row align-items-lg-center justify-content-lg-between">
+            <div class="d-flex text-measure min-w-0 flex-fill flex-column gap-2">
+                <h2 class="h5">Profil bagus, peluang lebih luas.</h2>
                 @if ($profileComplete)
-                    <p class="text-15 text-ink">Profilmu sudah lengkap. Perbarui portofolio agar perusahaan melihat karya terbarumu.</p>
+                    <p>Profilmu sudah lengkap. Perbarui portofolio agar perusahaan melihat karya terbarumu.</p>
                 @else
-                    <p class="text-15 text-ink">Profilmu sudah {{ $profileCompleteness }}% lengkap. Lengkapi supaya perusahaan lebih mengenalmu.</p>
+                    <p>Profilmu sudah {{ $profileCompleteness }}% lengkap. Lengkapi supaya perusahaan lebih mengenalmu.</p>
                     <div
-                        class="mt-2 h-2 w-full overflow-hidden rounded-full bg-white"
+                        class="progress mt-2 bg-white"
                         role="progressbar"
                         aria-label="Kelengkapan profil"
                         aria-valuemin="0"
                         aria-valuemax="100"
                         aria-valuenow="{{ $profileCompleteness }}"
                     >
-                        <div class="h-full rounded-full bg-dark" style="width: {{ $profileCompleteness }}%"></div>
+                        <div class="progress-bar" style="width: {{ $profileCompleteness }}%"></div>
                     </div>
                 @endif
             </div>
 
             @if ($profileComplete)
-                <x-button variant="secondary" :href="route('mahasiswa.profil')" class="w-full shrink-0 lg:w-auto">
+                <x-button variant="secondary" :href="route('mahasiswa.profil')" class="w-100 flex-shrink-0 w-lg-auto">
                     Lihat profil
                 </x-button>
             @else
-                <x-button variant="primary" :href="route('mahasiswa.profil.edit')" class="w-full shrink-0 lg:w-auto">
+                <x-button variant="primary" :href="route('mahasiswa.profil.edit')" class="w-100 flex-shrink-0 w-lg-auto">
                     Lengkapi profil
                 </x-button>
             @endif
         </section>
 
-        <div class="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <section class="flex min-w-0 flex-col rounded-16 bg-white p-6">
-                <div class="flex flex-wrap items-center justify-between gap-x-4">
-                    <h2 class="text-20 font-bold text-ink">Lamaran terbaru</h2>
-                    @if ($recentApplications->isNotEmpty())
-                        <a href="{{ route('mahasiswa.lamaran') }}" class="inline-flex items-center gap-1.5 rounded-8 py-3 text-14 font-bold whitespace-nowrap text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
-                            Lihat semua lamaran <x-icon name="arrow-right" class="h-2.5 w-3 shrink-0" />
-                        </a>
+        <div class="row align-items-start g-4">
+            <div class="col-xl-8">
+                <section class="card card-body border-0 min-w-0 p-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between column-gap-3">
+                        <h2 class="h5">Lamaran terbaru</h2>
+                        @if ($recentApplications->isNotEmpty())
+                            <a href="{{ route('mahasiswa.lamaran') }}" class="d-inline-flex align-items-center gap-2 py-2 small fw-bold text-nowrap">
+                                Lihat semua lamaran <x-icon name="arrow-right" />
+                            </a>
+                        @endif
+                    </div>
+
+                    @if ($recentApplications->isEmpty())
+                        <div class="d-flex flex-column gap-1 py-4">
+                            <p class="fs-6 fw-bold">Belum ada lamaran</p>
+                            <p class="text-body-secondary">Lamaran yang kamu kirim akan muncul di sini.</p>
+                        </div>
+                    @else
+                        <div class="row gx-3 d-none d-md-flex mt-2 border-bottom pb-2 small fw-bold text-body-secondary text-uppercase" aria-hidden="true">
+                            <span class="col-md-6">Posisi & perusahaan</span>
+                            <span class="col-md-3">Status</span>
+                            <span class="col-md-3 text-end">Tanggal</span>
+                        </div>
+
+                        <ul class="list-unstyled list-rows">
+                            @foreach ($recentApplications as $application)
+                                <li class="row gx-3 row-gap-2 align-items-center py-3">
+                                    <div class="col-md-6">
+                                        <a href="{{ route('lowongan.show', $application->jobPosting) }}" class="d-block text-truncate fw-bold link-body-emphasis">{{ $application->jobPosting->title }}</a>
+                                        <p class="text-truncate small text-body-secondary">{{ $application->jobPosting->company->name }}</p>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <x-application-status :status="$application->status" side="mahasiswa" />
+                                    </div>
+                                    <div class="col-6 col-md-3 text-end">
+                                        <p class="small text-nowrap text-body-secondary">
+                                            <span class="visually-hidden">Dikirim </span>{{ $application->created_at->translatedFormat('j M Y') }}
+                                        </p>
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ul>
                     @endif
-                </div>
+                </section>
+            </div>
 
-                @if ($recentApplications->isEmpty())
-                    <div class="flex flex-col gap-1 py-6">
-                        <p class="text-16 font-bold text-ink">Belum ada lamaran</p>
-                        <p class="text-15 text-muted">Lamaran yang kamu kirim akan muncul di sini.</p>
-                    </div>
-                @else
-                    <div class="mt-4 hidden border-b border-line pb-3 text-12 font-bold tracking-wide text-muted uppercase {{ $columns }}" aria-hidden="true">
-                        <span>Posisi & perusahaan</span>
-                        <span>Status</span>
-                        <span class="text-right">Tanggal</span>
-                    </div>
-
-                    <ul class="mt-2 divide-y divide-line md:mt-0">
-                        @foreach ($recentApplications as $application)
-                            <li class="flex flex-col gap-3 py-4 {{ $columns }}">
-                                <div class="min-w-0">
-                                    <a href="{{ route('lowongan.show', $application->jobPosting) }}" class="block truncate rounded-8 text-15 font-bold text-ink hover:text-dark hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark md:text-16">{{ $application->jobPosting->title }}</a>
-                                    <p class="truncate text-13 text-muted md:text-14">{{ $application->jobPosting->company->name }}</p>
-                                </div>
-                                <div class="flex items-center justify-between gap-4 md:contents">
-                                    <x-application-status :status="$application->status" side="mahasiswa" class="md:justify-self-start" />
-                                    <p class="text-13 whitespace-nowrap text-muted md:text-right md:text-14">
-                                        <span class="sr-only">Dikirim </span>{{ $application->created_at->translatedFormat('j M Y') }}
-                                    </p>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ul>
-                @endif
-            </section>
-
-            <section class="flex flex-col gap-3 rounded-16 bg-cream p-6">
-                <p class="text-12 font-bold tracking-wide text-dark uppercase">Catatan karier</p>
-                <p class="text-20 font-bold text-ink md:text-24">Pengalaman pertama dimulai dari keberanian.</p>
-                <p class="text-15 text-muted">Portofolio kecil pun bisa bercerita besar.</p>
-                <x-button variant="outline" :href="$cariLowongan" class="mt-2 w-full">
-                    Jelajahi peluang
-                    <x-icon name="arrow-up-right" class="size-2.5 shrink-0" />
-                </x-button>
-            </section>
+            <div class="col-xl-4">
+                <section class="card card-body border-0 gap-3 bg-warning-subtle p-4">
+                    <p class="small fw-bold text-primary text-uppercase">Catatan karier</p>
+                    <p class="h5">Pengalaman pertama dimulai dari keberanian.</p>
+                    <p class="text-body-secondary">Portofolio kecil pun bisa bercerita besar.</p>
+                    <x-button variant="outline" :href="$cariLowongan" class="mt-2 w-100">
+                        Jelajahi peluang
+                        <x-icon name="arrow-up-right" />
+                    </x-button>
+                </section>
+            </div>
         </div>
     </div>
 @endsection

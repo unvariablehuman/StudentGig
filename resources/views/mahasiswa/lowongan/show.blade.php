@@ -15,110 +15,110 @@
 @endphp
 
 @section('content')
-    <div class="flex flex-col gap-6">
+    <div class="d-flex flex-column gap-4">
         {{-- Breadcrumb --}}
-        <nav aria-label="Breadcrumb" class="flex min-w-0 items-center gap-2 text-14">
-            <a href="{{ route('lowongan.index') }}" class="inline-flex shrink-0 items-center gap-1.5 rounded-8 py-3 font-bold text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
-                <x-icon name="arrow-left" class="h-2.5 w-3 shrink-0" />
+        <nav aria-label="Breadcrumb" class="d-flex min-w-0 align-items-center gap-2 small">
+            <a href="{{ route('lowongan.index') }}" class="d-inline-flex flex-shrink-0 align-items-center gap-2 py-2 fw-bold">
+                <x-icon name="arrow-left" />
                 Cari lowongan
             </a>
-            <span class="text-muted" aria-hidden="true">/</span>
-            <span class="truncate text-muted" aria-current="page">{{ $job->title }}</span>
+            <span class="text-body-secondary" aria-hidden="true">/</span>
+            <span class="text-truncate text-body-secondary" aria-current="page">{{ $job->title }}</span>
         </nav>
 
         <x-flash />
 
         {{-- Ringkasan --}}
-        <section class="flex flex-col gap-5 rounded-24 bg-white p-6 md:p-8">
-            <div class="flex items-start gap-4">
+        <section class="card card-body border-0 rounded-5 gap-4 p-4">
+            <div class="d-flex align-items-start gap-3">
                 <x-company-logo :name="$job->company->name" :src="$profile?->logoUrl()" />
-                <div class="flex min-w-0 flex-col gap-1">
-                    <h1 class="text-24 font-extrabold text-ink md:text-30">{{ $job->title }}</h1>
-                    <p class="text-15 text-muted">{{ $job->company->name }} · {{ $job->location }}</p>
+                <div class="d-flex min-w-0 flex-column gap-1">
+                    <h1>{{ $job->title }}</h1>
+                    <p class="text-body-secondary">{{ $job->company->name }} · {{ $job->location }}</p>
                 </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
                 <x-job-status :status="$job->status" />
                 <x-badge>{{ $job->typeLabel() }}</x-badge>
                 <x-badge>{{ $job->workModeLabel() }}</x-badge>
-                <span class="ml-1 text-13 text-muted">Diposting {{ $posted }}</span>
+                <span class="ms-1 small text-body-secondary">Diposting {{ $posted }}</span>
             </div>
         </section>
 
-        <div class="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_28rem] xl:grid-rows-[auto_1fr] xl:gap-8">
+        <div class="job-detail">
             {{-- Lamar & hubungi (satu-satunya blok gelap) --}}
-            <section class="flex flex-col gap-4 rounded-16 bg-ink p-6 md:p-8 xl:col-start-2 xl:row-start-1" aria-labelledby="lamar-heading">
-                <h2 id="lamar-heading" class="text-13 font-medium text-mint">Kompensasi</h2>
+            <section class="card card-body border-0 gap-3 bg-dark p-4" aria-labelledby="lamar-heading">
+                <h2 id="lamar-heading" class="small fw-medium text-info">Kompensasi</h2>
                 @if ($salaryAmount)
-                    <div class="flex flex-col gap-1">
-                        <p class="text-24 font-extrabold text-white">{{ $salaryAmount }}</p>
+                    <div class="d-flex flex-column gap-1">
+                        <p class="h2 text-white">{{ $salaryAmount }}</p>
                         @if ($compensationNote)
-                            <p class="text-14 text-aqua">{{ $compensationNote }}</p>
+                            <p class="small text-info">{{ $compensationNote }}</p>
                         @endif
                     </div>
                 @else
-                    <p class="text-15 text-aqua">Kompensasi dibicarakan langsung dengan perusahaan.</p>
+                    <p class="text-info">Kompensasi dibicarakan langsung dengan perusahaan.</p>
                 @endif
 
-                <div class="mt-2 flex flex-col gap-3">
+                <div class="mt-2 d-flex flex-column gap-3">
                     @if ($application)
-                        <div class="flex flex-wrap items-center justify-between gap-3 rounded-12 bg-white p-4">
-                            <p class="text-15 font-semibold text-ink">Kamu sudah melamar</p>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 rounded-3 bg-white p-3">
+                            <p class="fw-semibold">Kamu sudah melamar</p>
                             <x-application-status :status="$application->status" side="mahasiswa" />
                         </div>
                     @elseif (! $job->isOpen())
-                        <p class="rounded-12 bg-white p-4 text-15 font-semibold text-ink">Lowongan ini sudah ditutup.</p>
+                        <p class="rounded-3 bg-white p-3 fw-semibold">Lowongan ini sudah ditutup.</p>
                     @else
                         <form method="POST" action="{{ route('lowongan.lamar', $job) }}">
                             @csrf
-                            <x-button type="submit" variant="primary" class="w-full">
+                            <x-button type="submit" variant="primary" class="w-100">
                                 Lamar sekarang
-                                <x-icon name="arrow-up-right" class="size-2.5 shrink-0" />
+                                <x-icon name="arrow-up-right" />
                             </x-button>
                         </form>
-                        <p class="text-13 text-aqua">Lengkapi skill dan portofolio di profilmu sebelum melamar.</p>
+                        <p class="small text-info">Lengkapi skill dan portofolio di profilmu sebelum melamar.</p>
                     @endif
 
                     @error('lowongan')
-                        <p class="text-14 font-semibold text-white" role="alert">{{ $message }}</p>
+                        <p class="small fw-semibold text-white" role="alert">{{ $message }}</p>
                     @enderror
                 </div>
 
-                <div class="mt-2 flex flex-col gap-3 border-t border-white/15 pt-5">
-                    <p class="text-15 font-semibold text-white">Ingin bertanya dulu?</p>
+                <div class="mt-2 d-flex flex-column gap-3 border-top border-white border-opacity-25 pt-4">
+                    <p class="fw-semibold text-white">Ingin bertanya dulu?</p>
                     @if ($contact['whatsapp'])
-                        <x-button variant="outline" :href="$contact['whatsapp']" target="_blank" rel="noopener" class="w-full">
+                        <x-button variant="outline" :href="$contact['whatsapp']" target="_blank" rel="noopener" class="w-100">
                             Hubungi via WhatsApp
                         </x-button>
                     @endif
-                    <x-button variant="outline" :href="$contact['email']" class="w-full">Kirim email</x-button>
+                    <x-button variant="outline" :href="$contact['email']" class="w-100">Kirim email</x-button>
                 </div>
             </section>
 
             {{-- Deskripsi --}}
-            <x-job-description :job="$job" class="xl:col-start-1 xl:row-span-2 xl:row-start-1" />
+            <x-job-description :job="$job" />
 
             {{-- Tentang perusahaan (kredibilitas) --}}
-            <section class="flex flex-col gap-4 rounded-16 bg-white p-6 xl:col-start-2 xl:row-start-2" aria-labelledby="perusahaan-heading">
-                <h2 id="perusahaan-heading" class="text-12 font-bold tracking-wide text-muted uppercase">Tentang perusahaan</h2>
-                <div class="flex items-center gap-3">
+            <section class="card card-body border-0 gap-3 p-4" aria-labelledby="perusahaan-heading">
+                <h2 id="perusahaan-heading" class="small fw-bold text-body-secondary text-uppercase">Tentang perusahaan</h2>
+                <div class="d-flex align-items-center gap-3">
                     <x-company-logo :name="$job->company->name" :src="$profile?->logoUrl()" />
-                    <p class="min-w-0 text-16 font-bold text-ink">{{ $job->company->name }}</p>
+                    <p class="min-w-0 fs-6 fw-bold">{{ $job->company->name }}</p>
                 </div>
 
                 @if ($profile)
-                    <dl class="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 gap-y-2 text-14">
-                        <dt class="text-muted">Bidang</dt>
-                        <dd class="text-ink">{{ $profile->industry }}</dd>
-                        <dt class="text-muted">Alamat</dt>
-                        <dd class="text-ink">{{ $profile->address }}</dd>
-                        <dt class="text-muted">Legalitas</dt>
-                        <dd class="text-ink">NIB {{ $profile->nib }}</dd>
+                    <dl class="row row-gap-2 small">
+                        <dt class="col-4 text-body-secondary">Bidang</dt>
+                        <dd class="col-8">{{ $profile->industry }}</dd>
+                        <dt class="col-4 text-body-secondary">Alamat</dt>
+                        <dd class="col-8">{{ $profile->address }}</dd>
+                        <dt class="col-4 text-body-secondary">Legalitas</dt>
+                        <dd class="col-8">NIB {{ $profile->nib }}</dd>
                     </dl>
                 @endif
 
-                <a href="{{ route('perusahaan.publik', $job->company) }}" class="inline-flex items-center gap-1.5 self-start rounded-8 py-3 text-14 font-bold text-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark">
-                    Lihat profil perusahaan <x-icon name="arrow-right" class="h-2.5 w-3 shrink-0" />
+                <a href="{{ route('perusahaan.publik', $job->company) }}" class="d-inline-flex align-items-center gap-2 align-self-start py-2 small fw-bold">
+                    Lihat profil perusahaan <x-icon name="arrow-right" />
                 </a>
             </section>
         </div>
